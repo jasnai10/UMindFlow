@@ -1,0 +1,36 @@
+# Repositorio independiente de implementación
+/implementation/
+
+# Configuración personal
+.vscode/
+.idea/
+.codex/
+
+# Variables y credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Archivos temporales
+*.tmp
+*.log
+*~
+.DS_Store
+Thumbs.db
+# Herramientas y datos locales
+.agents/
+.aws/
+__pycache__/
+*.pyc
+node_modules/
+target/
+dist/
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+.envrc

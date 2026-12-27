@@ -1,0 +1,318 @@
+<!-- INICIO DE ARCHIVO 00_GOVERNANCE/PROJECT_STATE.md -->
+
+# Estado actual de U-MindFlow
+
+| Campo | Valor |
+|---|---|
+| Identificador | `UMF-PROJECT-STATE` |
+| Edición | 0.10 |
+| Fecha de referencia | 2026-12-22 |
+| Base documental | `000_UMindFlow_v0.4.md` |
+| Etapa general | Prototipo 0.7.0. Doce laboratorios con evidencia experimental. Aceptación de la entrega pendiente |
+| Fuentes | Inspección local, directrices operativas y registro de decisiones |
+
+## 1. Finalidad
+
+Este documento permite recuperar la situación efectiva de U-MindFlow sin reconstruir la totalidad de sus conversaciones y documentos históricos.
+
+Deberá actualizarse cuando ocurra un cambio relevante en el desarrollo, se cierre una incertidumbre, se produzca una verificación importante o se modifique la prioridad del trabajo.
+
+Su información deberá corresponder a hechos identificables.
+
+Cuando un elemento todavía no haya sido inspeccionado o comprobado, se indicará expresamente.
+
+## 2. Situación general
+
+U-MindFlow dispone de una memoria fundacional extensa que desarrolla las motivaciones del producto, la perspectiva del estudiante, la naturaleza del entendimiento, la estructuración del conocimiento, el versionado, la asistencia de inteligencia artificial y las posibilidades de evolución de la plataforma.
+
+El responsable ha considerado que la edición 0.4 constituye una base suficiente para continuar con el desarrollo de los documentos especializados.
+
+El árbol documental se ha inspeccionado directamente. Conviene distinguir la existencia de una propuesta de su aceptación. Rigen DEC-0001 a DEC-0008 y DEC-0014 a DEC-0017. Las cinco propuestas generales intermedias mantienen su estado formal. Las directrices operativas sobre autonomía, historia e incertidumbre se aplican desde ahora.
+
+## 3. Estado por ámbito
+
+| Ámbito | Situación a la fecha de referencia | Próxima evidencia |
+|---|---|---|
+| Gobierno | Ocho documentos presentes, aprobación parcial | Revisión de A00 y responsables |
+| Fundamentos | Catorce documentos, resoluciones reconstruidas desde el final de FR-012 | Revisión conceptual independiente |
+| Requisitos | Diecisiete documentos, 313 requisitos funcionales, 76 de calidad y 38 restricciones | Resultados por criterio |
+| Arquitectura | Veinte ADR propuestos y evidencia de LAB-01 a LAB-12 | Revisar límites de escala y experiencia educativa |
+| Diseño y planificación | IPC v1, 54 operaciones, 102 muestras, documentos v1 a v3 y SQL v6 | Usabilidad del editor y criterios REL pendientes |
+| Sistemas | 0.7.0 integra contrastes revisables, borradores y recuperación independiente | Prueba de uso en contextos distintos |
+| Verificación | Fourier y unidades con datos sintéticos, una consulta real a GPT y mediciones de S1 a S3 | Accesibilidad, fallos físicos y validación educativa |
+| Investigación y operaciones | Paquete experimental probado en contenedor. Sin estudios educativos ni publicación | Piloto y pruebas de recuperación posteriores |
+| Espacio de trabajo | Preguntas auxiliares y compilaciones regenerables | Comparación con originales tras cada cambio |
+
+La base documental está en `master` sobre `9b14e67`. La implementación independiente está en `main` sobre `41e3374`. El avance hasta 0.7.0 está en los árboles de trabajo locales, incluidos archivos nuevos sin seguimiento. Para recuperar el estado completo conservar ambos árboles. Consultar el [registro operativo](../09_OPERATIONS/ENGINEERING_ENVIRONMENT.md) y la [identificación de 0.7.0](../07_VERIFICATION/LAB10_12_RESULTS.md).
+
+La apertura inicial de 0.7.0 crea `lab12/lab.sqlite`. Si hay una base anterior cerrada se copia en orden de preferencia desde `lab09`, `studio`, `lab07`, `lab05`, `lab03` o `b00`. Migra la copia a SQL v6. Las bases evolucionan por separado. Almacenamiento local y copias sin cifrado. Las verificaciones se hacen con datos sintéticos.
+
+## 4. Actividad actual
+
+### 4.1. Fase principal
+
+Se revisó el corpus frente a la experiencia de Electromagnetismo. El [informe transversal](../07_VERIFICATION/SCIENTIFIC_WORKSPACE_REVIEW.md) identifica brechas, propuestas y límites del ensayo. El corte 0.7.0 permite volver al intento desde una pregunta de contraste, retomar la edición protegida y abrir una copia en otra ventana. A00 conserva pendientes de gobierno.
+
+### 4.2. Objetivo inmediato
+
+LAB-06 incluye una propuesta sintética real con GPT-5.4 mini, pendiente de decisión y sin envío de apuntes del estudiante. Claude y Gemini conservan adaptadores sin prueba externa. La inferencia sigue siendo opcional y externa. La instalación de modelos locales queda excluida. Consultar [operaciones](../09_OPERATIONS/ENGINEERING_ENVIRONMENT.md).
+
+Conservar las regresiones de LAB-10 a LAB-12. Completar el inventario de criterios REL, la revisión de teclado y la prueba de uso con estudiantes. El [estudio comparativo](../08_RESEARCH/SCIENTIFIC_WRITING_STUDY.md) sigue propuesto, sin datos de participantes.
+
+### 4.3. Entregables disponibles
+
+Consultar el [diseño](../04_DESIGN/README.md), la [secuencia](../05_ROADMAP/README.md), el [protocolo](../07_VERIFICATION/README.md) y el [registro de auditoría](../07_VERIFICATION/RECONCILIATION.md). Los ocho documentos de gobierno existen localmente. Su inclusión en una versión distribuida sigue pendiente.
+
+### 4.4. Condiciones pendientes de A00
+
+- [ ] Revisar el mandato.
+- [ ] Revisar las fronteras del alcance.
+- [ ] Confirmar el tratamiento de los principios P-01 a P-16.
+- [ ] Confirmar las responsabilidades de aprobación.
+- [ ] Revisar las convenciones adicionales propuestas.
+- [ ] Resolver el estado de DEC-0009 a DEC-0013.
+- [x] Comprobar los enlaces locales de los documentos especializados.
+- [ ] Ejecutar la prueba de interpretación independiente.
+- [ ] Registrar el resultado de la prueba.
+- [ ] Determinar el nivel de madurez necesario para continuar.
+
+Las decisiones arquitectónicas propuestas podrán permanecer abiertas si su resolución no condiciona el siguiente trabajo conceptual.
+
+Resolver su estado puede consistir en aceptar, rechazar o postergar explícitamente la propuesta.
+
+## 5. Decisiones consolidadas
+
+Se dispone de las siguientes orientaciones expresamente comunicadas por el responsable.
+
+- Denominación U-MindFlow.
+- Utilización de la edición 0.4 como referencia de trabajo.
+- Desarrollo del proyecto con independencia de condiciones de competición.
+- Concentración inicial en estudiantes universitarios.
+- Preferencia por dominios estructurados de Ciencias e Ingeniería.
+- Especial interés por Matemáticas.
+- Reconocimiento de la estructuración como actividad potencialmente educativa.
+- Orientación de largo plazo frente a la preparación inmediata de exámenes.
+- Nombres de archivos y código en inglés.
+- Comentarios y documentación en español.
+- Conservación de la estructura principal y separación de documentación interna e implementación.
+- Primera experiencia de seis capacidades con IA transversal en un horizonte orientativo de cuatro semanas.
+- El sistema económico de créditos y la colaboración simultánea quedan excluidos de implementación. Solo se reconsiderarán una vez terminado todo el resto del proyecto y con decisión expresa del responsable (DEC-0017).
+- Autorización para experimentar con escritorio modular local, sin aprobar el conjunto tecnológico definitivo.
+
+Los fundamentos correspondientes se encuentran en `DECISION_LOG.md`.
+
+## 6. Propuestas e inclinaciones todavía abiertas
+
+### 6.1. Plataforma de escritorio
+
+Existe una preferencia por explorar una aplicación de escritorio.
+
+Todavía deberá determinarse qué capacidades exigen realmente una integración local y cuáles pueden resolverse mediante otras alternativas.
+
+### 6.2. Persistencia local
+
+La conservación y recuperación del trabajo personal favorecen el estudio de una estrategia local.
+
+Permanecen abiertas las decisiones sobre almacenamiento, sincronización, concurrencia, recuperación y formatos.
+
+### 6.3. Arquitectura híbrida
+
+Existe interés por evitar restricciones que dificulten el crecimiento posterior.
+
+Deberán examinarse los límites entre módulos locales, servicios remotos y responsabilidades distribuidas.
+
+La intención de permitir evolución futura deberá contrastarse con el coste de introducir distribución prematuramente.
+
+### 6.4. Tecnologías candidatas
+
+Se han considerado tecnologías como Rust, Tauri, React, TypeScript, SQLite, Python y otras herramientas relacionadas.
+
+Su presencia en la memoria fundacional constituye un antecedente de análisis.
+
+La selección de una tecnología deberá realizarse dentro de las decisiones arquitectónicas correspondientes.
+
+### 6.5. Inteligencia artificial
+
+Existe interés por utilizar inicialmente modelos GPT mediante API y conservar la posibilidad de evaluar alternativas.
+
+Permanecen abiertas las decisiones sobre selección de modelos, límites de asistencia, costes, tratamiento de información y sustitución.
+
+### 6.6. Integraciones con Google
+
+Se consideran potencialmente útiles determinadas integraciones con herramientas de Google.
+
+Todavía deberá establecerse qué necesidad concreta resuelve cada integración y qué permisos requiere.
+
+### 6.7. Incentivos económicos
+
+La propuesta histórica queda aplazada por DEC-0017. No realizar ensayos de incentivos ni vincular saldos al registro de actividades.
+
+### 6.8. Modalidades de evaluación
+
+Se han considerado actividades escritas, orales, audiovisuales, manuscritas, prácticas y de enseñanza.
+
+LAB-09 utiliza criterios acotados de resultado y signo y permite autoevaluación declarada. Quedan por validar sus instrumentos y condiciones de interpretación con estudiantes.
+
+## 7. Incertidumbres prioritarias
+
+### QST-0001 — Unidad de conocimiento
+
+¿Qué identidad debe conservar un elemento cuando cambia su nombre, clasificación, representación o interpretación?
+
+Esta cuestión condicionará el versionado, la búsqueda, la interoperabilidad y la comparación histórica.
+
+### QST-0002 — Unidad de evidencia
+
+¿Qué actividad mínima permite construir una afirmación suficientemente precisa sobre una capacidad?
+
+Deberá examinarse la relación entre actividad, resultado, asistencia, contexto e interpretación.
+
+### QST-0003 — Granularidad de las versiones
+
+¿Qué modificaciones merecen conservarse como operaciones internas y cuáles deben presentarse al estudiante como acontecimientos intelectualmente significativos?
+
+La conservación indiscriminada de cambios puede dificultar la comprensión del historial.
+
+### QST-0004 — Autoridad sobre las estructuras
+
+¿En qué situaciones debería la plataforma proponer una organización completa, ofrecer opciones parciales o dejar al estudiante construirla de manera independiente?
+
+### QST-0005 — Independencia de las representaciones
+
+¿Cómo permitir que una misma idea aparezca en distintas perspectivas sin duplicar innecesariamente su contenido ni forzar una identidad conceptual incorrecta?
+
+### QST-0006 — Diagnóstico de dificultades
+
+¿Qué observaciones permitirían distinguir un error conceptual persistente de un error operativo circunstancial?
+
+### QST-0007 — Asistencia y autonomía
+
+¿Cómo reconocer si una persona desarrolla mayor autonomía cuando la dificultad de sus actividades también cambia con el tiempo?
+
+### QST-0008 — Valor diferencial
+
+¿Qué experiencia concreta justificaría que un estudiante incorpore U-MindFlow a un conjunto de herramientas que ya utiliza?
+
+### QST-0009 — Continuidad histórica
+
+¿Qué información será necesario conservar desde la primera implementación para evitar pérdidas irreparables cuando se incorporen capacidades futuras?
+
+### QST-0010 — Coste de administración
+
+¿Qué actividades de organización contribuyen al aprendizaje y cuáles representan una carga que la plataforma debería reducir?
+
+### QST-0011 — Portabilidad
+
+¿Qué tendría que contener una exportación para que el estudiante pueda recuperar sus materiales, relaciones, interpretaciones y antecedentes fuera de U-MindFlow?
+
+### QST-0012 — Evolución arquitectónica
+
+¿Qué decisiones tempranas permitirían incorporar clientes y servicios adicionales sin introducir desde el comienzo una complejidad distribuida injustificada?
+
+Estas preguntas constituyen un conjunto inicial de continuidad.
+
+Se conservan como antecedentes. Consultar [preguntas abiertas](../01_FOUNDATIONS/OPEN_QUESTIONS.md) para su seguimiento y [resoluciones de trabajo](../01_FOUNDATIONS/FOUNDATIONAL_RESOLUTIONS.md) para las hipótesis adoptadas.
+
+## 8. Riesgos iniciales identificados
+
+| Riesgo | Consecuencia potencial | Tratamiento inicial |
+|---|---|---|
+| Confundir contenido con comprensión | Valoraciones injustificadas. | Separar los modelos y establecer actividades de contraste. |
+| Automatizar todo el proceso de estructuración | Reducción de oportunidades formativas. | Investigar modalidades de asistencia. |
+| Sobrecargar al estudiante con administración | Abandono del producto. | Observar recorridos reales y mecanismos de registro natural. |
+| Construir grafos ilegibles | Pérdida de utilidad de exploración. | Diseñar perspectivas, niveles de detalle y filtros. |
+| Introducir dependencia de un proveedor | Dificultades de migración. | Analizar límites de integración y portabilidad. |
+| Distribuir prematuramente el sistema | Complejidad operativa innecesaria. | Exigir una necesidad concreta para cada separación. |
+| Diseñar sin contrastar con estudiantes | Construcción de una solución poco utilizada. | Incorporar investigación de necesidades y prototipos. |
+| Sobreinterpretar resultados de IA | Falsa confianza o diagnósticos incorrectos. | Conservar evidencia, incertidumbre y revisión. |
+| Exponer información intelectual privada | Pérdida de confianza y perjuicio personal. | Diseñar permisos y control de datos desde el inicio. |
+| Convertir la documentación en un fin autónomo | Retraso del aprendizaje experimental. | Relacionar cada documento con decisiones que permita resolver. |
+| Introducir incentivos manipulables | Actividades artificiales y dependencia económica. | Mantener la exclusión de DEC-0017. |
+
+La tabla contiene riesgos plausibles derivados del análisis inicial.
+
+Su probabilidad y magnitud todavía no han sido estimadas mediante evidencia específica del producto.
+
+## 9. Siguiente frente de trabajo recomendado
+
+Mantener los recorridos hasta LAB-12 como regresiones. Seguir el [perfil de diseño](../04_DESIGN/README.md) y la [secuencia](../05_ROADMAP/README.md) para comprobar los criterios de entrega. Conservar Fourier y la conversión de unidades como casos de referencia.
+
+## 10. Caso inicial de continuidad
+
+Se propone utilizar una página de aprendizaje que permita observar varias dificultades simultáneamente.
+
+Un estudiante incorpora una primera explicación sobre una propiedad matemática.
+
+Posteriormente encuentra una segunda explicación que corrige una condición de validez y añade una interpretación que la primera omitía.
+
+El estudiante desea conservar su ejemplo original, incorporar la condición nueva, rechazar una analogía que considera incorrecta y mantener una pregunta abierta.
+
+Después resuelve una actividad diferente y descubre que todavía tiene dificultades para reconocer cuándo aplicar la propiedad.
+
+El caso deberá permitir distinguir los siguientes elementos.
+
+- Material original.
+- Aportación externa.
+- Identidad de los contenidos.
+- Integración parcial.
+- Procedencia.
+- Conflicto.
+- Pregunta abierta.
+- Resultado documental.
+- Resultado de la actividad.
+- Asistencia.
+- Evidencia.
+- Interpretación revisable.
+
+La misma página podrá utilizarse para desarrollar decisiones de A01, A02, A03, A04 y A08.
+
+Su utilización compartida facilitará detectar incompatibilidades entre los modelos antes de construir subsistemas independientes.
+
+## 11. Registro de verificaciones
+
+El [informe B00](../07_VERIFICATION/B00_RESULTS.md) registra versiones, resultados por caso, correcciones, límites y reproducción. La entrega de las seis capacidades y los estudios educativos siguen pendientes.
+
+| Verificación | Estado | Evidencia |
+|---|---|---|
+| Interpretación independiente del mandato | Pendiente | Sin ejecutar |
+| Coherencia entre documentos de gobierno | Reconciliación documental interna | Pendiente de revisión independiente |
+| Prototipo de escritorio | Ejecutado en Xvfb y paquete instalado sin red | B00-01, 02, 10, 11 y 13 |
+| Editor de contenido científico | Verificado en el subconjunto definido con subsecciones, listas, encabezados, fórmulas y Markdown | [LAB-03](../07_VERIFICATION/LAB03_RESULTS.md) |
+| Cuaderno científico | Pruebas de clasificación, selección visual, figuras, publicación y recuperación. La prueba posterior de 0.7.0 protege borradores del editor. Las fuentes externas completas siguen abiertas | [0.5.0](../07_VERIFICATION/STUDIO_RESULTS.md) |
+| Comparación de revisiones | Verificada por identidad, texto, orden y cambios de tipo | REL-006 en B00 y pruebas de LAB-03 |
+| Integración selectiva | Reemplazo y retirada por bloque, edición manual, rechazo y recuperación | [LAB-04](../07_VERIFICATION/LAB04_05_RESULTS.md) |
+| Conflicto temporal | Respuesta de prueba sobre R12, edición en R13 y conciliación en R14. Dos escritores ensayados | [LAB-05](../07_VERIFICATION/LAB04_05_RESULTS.md) |
+| Asistencia | Prueba determinista, fallos, cancelación y respuesta tardía. Una inferencia real en 0.7.0 | [LAB-06](../07_VERIFICATION/LAB06_07_RESULTS.md) |
+| Grafo | Cursos, proyecto, sección compartida y curso aislado, relación, reorganización y reapertura | [LAB-07](../07_VERIFICATION/LAB06_07_RESULTS.md) |
+| Consecuencias | Rutas directas e indirectas, límites, retiro, decisión y reapertura | [LAB-08](../07_VERIFICATION/LAB08_09_RESULTS.md) |
+| Separación entre documento y evidencia | Corrección controlada, perfil sin inferencias, respuesta, ayuda, objeción y revaloración | [LAB-09](../07_VERIFICATION/LAB08_09_RESULTS.md) |
+| Diagnóstico | Contrastes con fundamento y retorno, interpretación revisable e indeterminación | [LAB-10](../07_VERIFICATION/LAB10_12_RESULTS.md) |
+| Recuperación | Copia consistente y restauración independiente de datos sintéticos, comprobación de daños y borradores | [LAB-11](../07_VERIFICATION/LAB10_12_RESULTS.md) |
+| Rendimiento | Tiempo, memoria y espacio en disco en S1, S2 y S3 | [LAB-12](../07_VERIFICATION/LAB10_12_RESULTS.md) |
+| Recuperación después de reinicio | Verificada para revisiones confirmadas y tarea interrumpida | B00-03, 11 a 14 |
+| Efectividad educativa | Sin estudio acreditado | Sin informe |
+
+## 12. Protocolo de actualización
+
+Al finalizar una intervención relevante deberá revisarse si cambió alguno de los siguientes aspectos.
+
+- Actividad actual.
+- Documentos incorporados.
+- Decisiones aprobadas.
+- Madurez de diseño.
+- Estado de implementación.
+- Verificaciones realizadas.
+- Incertidumbres resueltas.
+- Riesgos nuevos.
+- Bloqueos.
+- Siguiente actividad recomendada.
+
+Las actividades terminadas dejarán de figurar como pendientes.
+
+Las preguntas resueltas deberán conservar una referencia a su resolución.
+
+La historia detallada de decisiones permanecerá en sus registros correspondientes.
+
+Este documento deberá conservar una extensión que permita recuperar el contexto con rapidez.
+
+<!-- FIN DE ARCHIVO 00_GOVERNANCE/PROJECT_STATE.md -->
