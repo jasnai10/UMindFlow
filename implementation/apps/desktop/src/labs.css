@@ -1,0 +1,237 @@
+#knowledge-map {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 18px;
+  color: var(--blue);
+  padding: 10px 8px;
+  font-size: 13px;
+  text-align: left;
+}
+#knowledge-map svg {
+  flex-shrink: 0;
+}
+#queries {
+  margin-bottom: 16px;
+  color: var(--blue);
+  background: #f1f6ff;
+}
+dialog.lab-dialog {
+  padding: 0 24px 24px;
+  color: inherit;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 70px #14284933;
+  border-radius: 16px;
+  max-height: 90vh;
+  width: min(700px, 94vw);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+dialog.lab-dialog::backdrop {
+  background: #11234552;
+}
+dialog.map-dialog {
+  width: min(990px, 94vw);
+}
+.dialog-title {
+  padding: 16px 0;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+}
+.dialog-title h2 {
+  font-size: 21px;
+}
+.lab-dialog h3 {
+  margin: 12px 0;
+  font-size: 16px;
+}
+.lab-dialog :is(input, select, textarea) {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  border: 1px solid #c4d2e7;
+  border-radius: 7px;
+  background: white;
+  min-width: 0;
+  padding: 9px 10px;
+}
+.lab-dialog textarea {
+  resize: vertical;
+}
+.lab-form,
+.lab-form label,
+.map-body {
+  display: grid;
+  gap: 14px;
+}
+.lab-form label {
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.lab-form .consent {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+.lab-form .consent input {
+  width: 17px;
+  height: 17px;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.lab-dialog .fragment,
+.provider-note,
+.inspector,
+.matches {
+  padding: 14px;
+  background: #f3f7fc;
+  border-radius: 10px;
+}
+.lab-dialog .fragment {
+  white-space: pre-wrap;
+  font-size: 14px;
+  overflow: auto;
+  max-height: 180px;
+}
+.answer {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  display: grid;
+  gap: 8px;
+}
+.answer button {
+  justify-self: start;
+}
+.answer details[open] summary {
+  margin-bottom: 6px;
+}
+.lab-dialog [role="alert"] {
+  margin: 8px 0;
+  padding: 10px;
+}
+.map-body {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.map-line,
+.chips,
+.edge,
+.matches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.map-line :is(input, select) {
+  flex: 1;
+  max-width: 100%;
+}
+.map-line select[name="index"] {
+  flex: 1.6;
+}
+.map-body button {
+  font-size: 13px;
+}
+.map-head,
+.map-plot {
+  display: grid;
+  grid-template-columns: 40% 40%;
+  justify-content: space-between;
+}
+.map-scroll {
+  max-height: max(256px, 34vh);
+  overflow: auto;
+  background:
+    radial-gradient(#dbe5f6 0.85px, transparent 1px) 0 0 / 14px 14px,
+    #f7faff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.map-plot {
+  position: relative;
+}
+.map-plot > div {
+  display: grid;
+  grid-auto-rows: 58px;
+  align-items: center;
+}
+.map-plot svg {
+  position: absolute;
+  left: 40%;
+  width: 20%;
+  height: 100%;
+}
+.map-plot path {
+  stroke-width: 1.8;
+  fill: none;
+  stroke: #9aaed0;
+}
+.map-plot path.lit {
+  stroke: #2255bf;
+  stroke-width: 3;
+}
+.map-plot button {
+  display: grid;
+  text-align: left;
+  padding: 6px 13px;
+  min-width: 0;
+}
+.map-plot button[aria-pressed="true"] {
+  background: #e5eeff;
+  border-color: var(--blue);
+  color: #154493;
+}
+.map-plot small,
+.map-plot strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.map-plot small {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 12px;
+}
+.map-plot strong {
+  font-size: 14px;
+}
+.inspector h3 {
+  margin: 0;
+}
+.inspector > * + * {
+  margin-top: 10px;
+}
+.chips button,
+.edge button,
+.matches button {
+  padding: 6px 10px;
+}
+.edge {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 14px;
+}
+.edge p,
+.matches p,
+.matches .label {
+  width: 100%;
+}
+.edge .link {
+  margin-left: auto;
+}
+.matches {
+  max-height: 180px;
+  overflow: auto;
+}

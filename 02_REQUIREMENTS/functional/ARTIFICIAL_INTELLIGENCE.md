@@ -10,6 +10,8 @@ El producto deberá conservar la posibilidad de utilizar proveedores y mecanismo
 
 La participación de una IA deberá poder distinguirse de la actuación del estudiante cuando esa diferencia sea relevante.
 
+**Orientación de uso.** DEC-0019 y DEC-0020 sitúan la asistencia en la actividad del estudiante. Los [recorridos del mentor](../../04_DESIGN/CONVERSATIONAL_MENTOR.md) ilustran cómo aprovechar una selección, graduar la ayuda y alternar voz y chat. La conversación continua queda pendiente de diseño técnico y verificación. Siguen vigentes los límites de contexto y autorización de [REQ-0304 a REQ-0307](SCIENTIFIC_WORKSPACE.md).
+
 ## 2. Contexto de intervención
 
 | ID | Prioridad | Requisito |

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "U-MindFlow",
+  "version": "0.15.1",
+  "identifier": "org.umindflow.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "U-MindFlow",
+        "width": 1140,
+        "minWidth": 760,
+        "height": 740,
+        "minHeight": 520
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; media-src blob:; style-src 'self'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "shortDescription": "Cuaderno local experimental de U-MindFlow",
+    "longDescription": "Laboratorio de edición, historial y recuperación de revisiones con datos sintéticos.",
+    "targets": ["deb"],
+    "icon": ["icons/icon.png"]
+  }
+}

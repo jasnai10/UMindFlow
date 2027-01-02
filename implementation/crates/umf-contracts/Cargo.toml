@@ -1,0 +1,9 @@
+[package]
+name = "umf-contracts"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+jsonschema = { version = "0.33", default-features = false }

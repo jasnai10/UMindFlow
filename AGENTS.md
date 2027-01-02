@@ -213,6 +213,20 @@ cancelaciones y conflictos.
 
 Las restauraciones deben conservar la historia recuperable.
 
+### 6.10. Facilidad de uso y acompañamiento
+
+- Estructurar también es aprender. Preservar la posibilidad de decidir
+  qué distinguir, cómo relacionarlo y por qué. Ahorrar tareas mecánicas
+  usando el contexto autorizado. Evitar pedir datos conocidos o saturar
+  la vista con formularios, botones y recuadros, especialmente en la
+  asistencia y el mapa. Mantener accesible el trabajo manual.
+- Diseñar la IA como un mentor con quien se pueda hablar y escuchar en
+  tiempo real o escribir por chat en la misma conversación. El estudiante
+  decide cuándo pedir una pista, debatir, recibir más guía o trabajar en
+  silencio. Conservar la autoría, los permisos y el control de versiones.
+
+Consultar DEC-0019 y DEC-0020 y los [recorridos de diseño](04_DESIGN/CONVERSATIONAL_MENTOR.md).
+
 ## 7. Prioridades actuales
 
 El primer periodo de implementación se concentra en seis capacidades.

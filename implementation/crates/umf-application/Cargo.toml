@@ -1,0 +1,17 @@
+[package]
+name = "umf-application"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+png = "0.18"
+uuid.workspace = true
+umf-domain = { path = "../umf-domain" }
+umf-storage = { path = "../umf-storage" }
+umf-providers = { path = "../umf-providers" }
+umf-contracts = { path = "../umf-contracts" }
+
+[dev-dependencies]
+rusqlite = { version = "0.44", features = ["bundled"] }

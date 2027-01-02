@@ -1,0 +1,22 @@
+[package]
+name = "umf-desktop"
+version = "0.15.1"
+edition.workspace = true
+rust-version.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde_json.workspace = true
+serde.workspace = true
+base64 = "0.22"
+uuid.workspace = true
+umf-application = { path = "../../../crates/umf-application" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[features]
+native-test = []

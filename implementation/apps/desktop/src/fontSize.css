@@ -1,0 +1,202 @@
+/* El número se escribe directamente. Solo la flecha abre la lista nativa. */
+.desk .measure-control {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 30px;
+  gap: 2px;
+  margin: 0 3px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--aside);
+  color: var(--ink);
+  font: 500 13px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.desk .measure-control.zoom-size {
+  width: 70px;
+  margin: 0;
+  height: 25px;
+  font-size: 12px;
+  background: var(--canvas);
+}
+.desk .source-proof .source-strip .measure-control.zoom-size {
+  height: 29px;
+}
+.desk .measure-control > input[type="text"] {
+  flex: 1 1 auto;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: inherit;
+  text-align: right;
+  outline: none;
+}
+.desk .measure-control > span[aria-hidden] {
+  color: var(--muted);
+  font-size: 12px;
+}
+.desk .measure-control .measure-list {
+  position: relative;
+  display: grid;
+  flex: 0 0 20px;
+  place-items: center;
+  height: 100%;
+  overflow: hidden;
+}
+.desk .measure-control .measure-list select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  opacity: 0;
+  cursor: pointer;
+}
+.desk .measure-control:is(:hover, :focus-within) {
+  border-color: var(--purple);
+}
+.desk .measure-control .measure-list:is(:hover, :focus-within) {
+  color: var(--purple);
+  background: var(--tint);
+}
+.desk .measure-control:has(input[aria-invalid="true"]) {
+  border-color: var(--red);
+}
+.desk .measure-control:has(input:disabled) {
+  color: var(--muted);
+  border-color: var(--line);
+  cursor: help;
+}
+.desk .measure-control :disabled {
+  pointer-events: none;
+}
+.desk .heading-sizes .level-size {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 5px 0;
+}
+.desk .level-size .measure-control,
+.desk .page-label-tools .measure-control {
+  margin: 0;
+  width: auto;
+  min-width: 62px;
+}
+.desk .level-size .measure-control {
+  width: 82px;
+}
+@container editor (max-width: 920px) {
+  .desk .writing-tools > .font-size {
+    margin: 0 1px;
+    gap: 1px;
+    width: 58px;
+  }
+}
+@container editor (min-width: 851px) and (max-width: 920px) {
+  .desk .editor-tools:has(.font-size) {
+    padding-inline: 10px;
+  }
+  .desk .editor-tools .writing-tools > button {
+    width: 28px;
+  }
+}
+@container editor (max-width: 739px) {
+  .desk .editor-tools .writing-tools .fast-insert {
+    display: none;
+  }
+}
+@container editor (max-width: 635px) {
+  .desk .editor-tools .writing-tools .bullet-tool {
+    display: none;
+  }
+}
+@container editor (max-width: 599px) {
+  .desk .editor-tools .writing-bar .document-tools > details > summary > svg,
+  .desk .editor-tools .mode-group svg {
+    display: none;
+  }
+}
+
+.desk .editor-tools .writing-tools button[aria-pressed="true"] {
+  color: var(--purple);
+  background: var(--tint);
+}
+.desk .writing-tools .paragraph-menu .tool-popup {
+  max-height: min(580px, calc(100vh - 160px));
+  overflow-y: auto;
+}
+.desk .writing-tools .current-block-tools:not(:empty) {
+  margin-block: 5px;
+  padding: 5px 0;
+  border-block: 1px solid var(--line);
+}
+.desk .writing-tools .current-block-tools .block-tools {
+  display: flex;
+  width: auto;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0;
+  gap: 4px;
+  background: transparent;
+}
+.desk .writing-tools .current-block-tools .block-tools select {
+  max-width: 100%;
+  margin-right: auto;
+}
+.desk .current-block-tools .block-tools button {
+  width: auto;
+  padding: 0 6px;
+}
+.desk .writing-bar .paragraph-menu .type-tools {
+  justify-content: space-between;
+}
+@container editor (max-width: 960px) {
+  .desk .writing-tools .fast-insert {
+    display: none;
+  }
+}
+@container editor (max-width: 685px) {
+  .desk .writing-tools .bullet-tool {
+    display: none;
+  }
+}
+@container editor (max-width: 570px) {
+  .desk .editor-tools .mode-group #source-mode {
+    font-size: 0;
+    gap: 0;
+  }
+  .desk .editor-tools .mode-group #source-mode svg {
+    display: inline;
+  }
+  .desk .writing-bar fieldset:before {
+    margin: 0 2px;
+  }
+}
+
+.desk .workspace .sheet .writing span[style*="color"] strong {
+  color: inherit;
+}
+
+@container editor (min-width: 605px) and (max-width: 675px) {
+  .desk .editor-tools .writing-tools .quick-align {
+    display: grid;
+  }
+}

@@ -4618,6 +4618,46 @@ Se estudiarán expresamente las operaciones de:
 
 Una copia deberá recibir una identidad distinta cuando se convierta en un elemento independiente.
 
+### Proyección experimental por perfil en 0.8.0
+
+El [diseño de escritura](../../04_DESIGN/WRITING_PROFILES.md) separa la revisión almacenada, la selección de vista y la composición. La edición visual y la fuente usan el mismo borrador local. La disposición editorial se conserva por revisión. Al editar una sección, el adaptador reconoce construcciones representables y exige igualdad al regenerar su fuente. La fuente libre queda identificada. En 0.8.0 el árbol de archivos se derivaba del índice. La pertenencia al mapa permanece vinculada a identidades, incluso si cambia el nombre exportado de una sección.
+
+El proceso local de composición prepara una raíz privada y devuelve un identificador de resultado. La vista y el PDF exportado consultan la misma composición. El medio completo se almacena por cuaderno. Inicio y fin pertenecen al bloque de cada revisión. Exportar una referencia temporal no debe interpretarse como anonimización ni como eliminación de los segundos restantes.
+
+### Biblioteca y proyectos en 0.9.0
+
+La biblioteca agrupa ubicaciones del cuaderno. Cambiar el nombre comprueba el nombre esperado y conserva la identidad. Una sección numerada tiene identidad independiente de la ruta de un archivo. Para admitir escritura desde el primer carácter, el editor prepara un cuerpo inicial con `isBody`. Su rótulo interno se excluye del índice y de las salidas. Abrir la hoja vacía no crea una revisión. Las secciones numeradas existentes conservan sus identidades y su contenido.
+
+La instantánea v5 mantiene SQL v7 y admite lectura de v1 a v4. Conserva estilos por línea, título impreso opcional y entradas de proyecto en `layout.entries`. La proyección de los bloques en el principal conserva los límites de las secciones con identidad. Los archivos auxiliares pertenecen al proyecto y las imágenes referencian recursos del cuaderno. Comparación, borradores, composición, copia y recuperación consumen estos datos. El contrato v1 incorpora `rename_notebook` y amplía operaciones existentes. El esquema cerrado, los tipos y los adaptadores deben actualizarse juntos.
+
+El dominio valida padres, rutas relativas únicas, extensiones y nombres reservados. Se admiten 512 entradas, 16 niveles, 240 bytes por ruta y 8 MiB en textos auxiliares con hasta 1 MiB por archivo. El adaptador vuelve a validar antes de materializar la raíz. La compilación Typst parte de `main.typ`. Solo una referencia explícita incorpora un archivo al resultado. La edición de libro se compone desde los bloques visuales. Ver [ensayos y límites](../../07_VERIFICATION/LIBRARY_RESULTS.md).
+
+### Divisiones y composición en 0.10.0
+
+La instantánea v6 amplía el diseño sin cambiar SQL v7. La división inicial se corresponde con las secciones sin `divisionId` y admite un separador opcional `baseTab`. Cada entrada de `layout.divisions` contiene un identificador estable, nombre, color y configuración editorial propia. Un único lote puede crear la división y su primer texto. Al cerrarlo, el dominio exige que cada referencia tenga destino. El orden de hermanos, los padres y el cuerpo libre pertenecen a la misma división. Los identificadores de sección y bloque siguen siendo comunes al cuaderno.
+
+El editor filtra el documento activo, reúne sus operaciones con las de las demás divisiones y guarda el conjunto en un borrador o una revisión. Se conservan las identidades anteriores sin fusionar cuadernos. Las imágenes y los medios se resuelven contra el propietario del cuaderno. La comparación distingue rutas iguales por división. El PDF y la carpeta del proyecto se generan desde la división activa. La recuperación privada abarca el espacio.
+
+En 0.10.1 la lectura opcional `list_notebooks` con `withDivisions` proyecta desde SQLite los rótulos de la división inicial y de las adicionales en su orden documental. Para cada cuaderno se usa el borrador que corresponde a la cabecera o la revisión vigente. El árbol identifica el destino mediante el cuaderno y su división. La hoja inicial se identifica dentro del cuaderno, aunque varios compartan el rótulo «General». La petición del mapa con `withSections` sigue consultando el texto confirmado por separado. El árbol se reconstruye sin guardar otra copia de su contenido.
+
+### Carpetas de biblioteca en 0.11.0
+
+La biblioteca guarda cada carpeta como una identidad, un nombre y una referencia opcional a su padre. Cada cuaderno tiene una ubicación opcional en ese árbol. Las asociaciones académicas continúan en `notebook_locations` y admiten múltiples perspectivas. El proyecto de fuentes pertenece al documento de una división. Ningún nombre de carpeta de biblioteca se interpreta como ruta del equipo.
+
+La consulta `list_notebooks` con `withFolders` incluye carpetas vacías y la referencia de los libros ubicados. `create_notebook` admite una carpeta inicial dentro de la misma transacción que la clasificación académica opcional. `organize_library` comprueba el padre esperado y, al cambiar una carpeta existente, su nombre anterior. Las operaciones conservan los identificadores y el historial de contenido. La consulta de ascendientes impide ciclos. En 0.11.0 solo se retiran carpetas vacías. La apertura comprueba que todas sean alcanzables desde la raíz, también en copias de recuperación.
+
+El espacio `shelves` de SQL v8 parte de una copia del espacio anterior. La migración conserva como carpetas los grupos inequívocos de varios cuadernos. El mapa mantiene sus asociaciones. Una modificación posterior de la biblioteca no altera esas clasificaciones.
+
+### Papelera de la biblioteca en 0.12.0
+
+La primera apertura de `shelves-v2` utiliza la copia verificada de `shelves` si está disponible. SQL v9 conserva los identificadores y separa el retiro de una rama de la edición del contenido. Una fila de `library_trash` identifica cada eliminación por su propia clave, la raíz retirada y la fecha. El campo `trash_id` relaciona los cuadernos y carpetas con esa acción. Una consulta recursiva se detiene ante ramas retiradas con anterioridad. El nombre, la ubicación y los recuentos esperados se comprueban en la transacción que marca la rama y escribe el recibo.
+
+Los catálogos activos, los vínculos visibles del mapa y el análisis de consecuencias omiten los elementos de la papelera. Las copias incluyen tanto los datos como las marcas. La apertura valida la raíz de cada lote y la coherencia de las referencias, además de la comprobación de ciclos. Al restaurar se valida el destino, se comprueban los nombres de carpetas hermanas y se retira únicamente la marca correspondiente a esa eliminación. La recuperación de un cuaderno conserva su historial y el borrador que se protegió antes de retirarlo. El borrado definitivo queda fuera de esta operación.
+
+### Composición del documento
+
+La lectura visual de un recurso Typst exige que la regeneración reproduzca su fuente exacta bajo las convenciones actuales o las de 0.9.0. La proyección no crea una edición. Las instrucciones fuera de cobertura conservan la fuente. Las columnas locales se codifican en el estilo de línea y las páginas preliminares en `front`. Visual y Código fuente comparten el compilador y el control de vigencia del resultado. Ver [pruebas y límites](../../07_VERIFICATION/FOLIO_RESULTS.md).
+
 ## 5. Markdown
 
 La primera entrega utilizará un subconjunto documentado de Markdown para importación y exportación.
@@ -4646,11 +4686,11 @@ Se diferenciará:
 5. Compilación.
 6. Exportación.
 
-La primera entrega se concentrará en los dos primeros niveles.
+La primera entrega se concentra en los dos primeros niveles. El [incremento de escritura](../../07_VERIFICATION/WRITER_RESULTS.md) experimenta además con edición de secciones y exportación. No se incluye compilación TeX ni importación arbitraria.
 
 ## 7. Typst
 
-Se considera una tecnología especialmente relevante para la composición científica futura.
+Se recomienda Typst para los cuadernos nuevos. El ensayo de 0.8.0 exploró los niveles 2 y 3 y parte del nivel 4 sobre secciones generadas. En 0.9.0 se pueden incorporar archivos sueltos y organizar el proyecto. El nivel 1 para archivos externos y la interoperabilidad general siguen en evaluación.
 
 Su incorporación podrá desarrollarse progresivamente.
 

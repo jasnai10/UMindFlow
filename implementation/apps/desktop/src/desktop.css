@@ -1,0 +1,1070 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  --canvas: #fff;
+  --aside: #f6f7fb;
+  --panel: #fcfcff;
+  --line: #e3e5ed;
+  --edge: #d8dce7;
+  --hover: #eff1f8;
+  --ink: #1b2036;
+  --text: #33394e;
+  --muted: #656d83;
+  --faded: #848ca3;
+  --purple: #544bc9;
+  --primary: #5950d8;
+  --violet: #7464ec;
+  --tint: #eceafe;
+  --pale: #f3f2ff;
+  --bubble: #eeedfc;
+  --fig: #f8f9fe;
+  --dots: #d7dbee;
+  --lineField: #777acf;
+  --arrow: #5055ae;
+  --green: #117962;
+  --greenBg: #dff6ed;
+  --red: #ab4750;
+  --redBg: #fbe6e9;
+  --yellow: #fff0c7;
+  --shade: 0 10px 32px #20234a14, 0 2px 6px #20234a09;
+  --soft: 0 1px 4px #2526500c;
+  --font: "Lato", "Segoe UI", Arial, sans-serif;
+  --serif: "Noto Serif", Georgia, serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #1b1c26;
+  --aside: #161720;
+  --panel: #1d1e2a;
+  --line: #313344;
+  --edge: #424452;
+  --hover: #282a3b;
+  --ink: #f5f5fe;
+  --text: #dcdfee;
+  --muted: #b0b4cb;
+  --faded: #a2a6be;
+  --purple: #b2a6ff;
+  --primary: #6e59e5;
+  --violet: #b2a1ff;
+  --tint: #353052;
+  --pale: #28263e;
+  --bubble: #33304e;
+  --fig: #212434;
+  --dots: #393d56;
+  --lineField: #9391fc;
+  --arrow: #c1bcff;
+  --green: #82e5bf;
+  --greenBg: #1b4039;
+  --red: #ffb4ba;
+  --redBg: #542b39;
+  --yellow: #564732;
+  --shade: 0 10px 35px #06061066;
+  --soft: 0 1px 4px #06061033;
+}
+/* La biblioteca y el panel de consulta tienen desplazamiento independiente. */
+:root {
+  --blue: var(--purple);
+  --teal: var(--green);
+  --wash: var(--greenBg);
+  color: var(--ink);
+  background: var(--canvas);
+  font: 15px/1.5 var(--font);
+}
+.desk [hidden] {
+  display: none !important;
+}
+.shell.desk {
+  --library: clamp(240px, 18vw, 295px);
+  --top: 64px;
+  --tools-height: 54px;
+  --bottom: 31px;
+  --height: calc(100vh - var(--top) - var(--bottom));
+  grid-template-columns: var(--library) minmax(0, 1fr);
+  grid-template-rows: var(--top) minmax(0, 1fr) var(--bottom);
+  overflow: hidden;
+  scrollbar-color: var(--edge) transparent;
+}
+.shell.desk.has-side {
+  grid-template-columns: var(--library) minmax(0, 1fr) var(
+      --side-width,
+      clamp(342px, 26vw, 435px)
+    );
+}
+.desk > aside {
+  grid-area: 1/1/-1/2;
+  min-width: 0;
+  padding: 0 14px;
+  background: var(--aside);
+  scrollbar-width: thin;
+}
+.desk > main {
+  grid-area: 2/2;
+  min-width: 0;
+  scrollbar-width: thin;
+  container: editor / inline-size;
+}
+.desk-top,
+.desk-status {
+  grid-column: 2/-1;
+  background: var(--canvas);
+  gap: 6px;
+  padding: 0 18px;
+  min-width: 0;
+}
+.desk-top {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.desk .desk-status {
+  grid-row: 3;
+  padding-block: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  font: 12px var(--font);
+  gap: 18px;
+}
+.desk-status > *,
+.desk-status #notice {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mentor-slot,
+.rail-slot {
+  grid-area: 2 / -2 / 3 / -1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--panel);
+}
+.mentor-slot {
+  overflow: hidden;
+}
+.desk:is(.library-hidden, .focus-mode) {
+  --library: 0px;
+}
+.desk:is(.library-hidden, .focus-mode) > aside,
+.desk:not(.library-hidden, .focus-mode) .desk-top .library-toggle {
+  display: none;
+}
+.desk .desk-top svg,
+.library-actions svg,
+.desk header svg,
+.editor-tools svg,
+.finder svg {
+  flex-shrink: 0;
+}
+.desk > aside header,
+.desk .library-actions,
+.desk .title-row,
+.desk-top button,
+.desk .book-name,
+.desk-action,
+.library-actions button,
+.desk .library-toggle,
+.desk .editor-tools > button,
+.desk .mode-group button,
+.rail-head,
+.finder button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.desk > aside header {
+  height: var(--top);
+  flex: none;
+  gap: 10px;
+  padding: 0 4px;
+  margin: 0;
+  letter-spacing: -0.7px;
+  font-size: 20px;
+}
+.desk .library-toggle,
+.desk-top button,
+.desk .history .close-side {
+  background: transparent;
+  border: 0;
+  min-height: 33px;
+  padding: 5px 8px;
+  justify-content: center;
+  color: var(--text);
+  font: 600 14px var(--font);
+}
+.desk-top button {
+  flex-shrink: 0;
+}
+.desk .library-toggle {
+  margin-left: auto;
+  color: var(--muted);
+}
+.desk-top .library-toggle {
+  margin: 0;
+}
+.desk .title-row,
+.desk-label {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+}
+.desk .title-row > svg {
+  color: var(--purple);
+}
+.desk .title-row .book-name {
+  flex: 1;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.desk-top h1,
+.desk-top .tab-tag {
+  font: 700 16px/1.5 var(--font);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  margin: 0;
+  letter-spacing: -0.15px;
+}
+.desk-top .tab-tag {
+  font-size: 14px;
+  font-weight: 500;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  padding: 0;
+}
+.desk-top #rename-book {
+  padding: 0 5px;
+  color: var(--muted);
+}
+.desk-top .rename-book {
+  flex: 1;
+  min-width: 0;
+}
+.desk-top .rename-book input {
+  min-width: 0;
+  background: var(--panel);
+}
+.desk-top b,
+.desk .label span:not(.division-context) {
+  font: 700 12px var(--font);
+  background: var(--tint);
+  color: var(--purple);
+  border-radius: 5px;
+  padding: 3px 6px;
+}
+.desk-top button[aria-pressed="true"],
+.desk-top #queries {
+  background: var(--pale);
+  color: var(--purple);
+}
+.desk-top #queries {
+  padding: 7px 14px;
+  font-weight: 700;
+  border: 1px solid var(--tint);
+  margin-left: 4px;
+}
+.desk-top #queries i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+button.primary,
+.desk-top #queries[aria-pressed="true"] {
+  background: var(--primary);
+  color: white;
+  border-color: transparent;
+}
+.desk-top #save:disabled {
+  background: transparent;
+  color: var(--muted);
+}
+.desk button.primary:enabled:hover,
+.desk-top #queries[aria-pressed="true"]:hover {
+  background: #5144c6;
+  color: white;
+}
+.desk-top button:hover:enabled,
+.desk .library-toggle:hover,
+.desk .editor-tools button:hover:enabled,
+.desk .writing-bar button:hover:enabled,
+.desk .history button:hover:enabled,
+.desk .finder button:hover:enabled {
+  background: var(--hover);
+  color: var(--purple);
+}
+.desk :focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: -2px;
+}
+.desk ::selection {
+  background: color-mix(in srgb, var(--violet) 25%, transparent);
+}
+.desk :is(button, input, textarea, select) {
+  font-family: var(--font);
+}
+.desk :is(input, textarea, select):not(.primary) {
+  border-color: var(--edge);
+}
+.desk
+  :is(
+    button.link,
+    nav button,
+    .history button,
+    .editor-tools button,
+    .writing-bar button
+  ) {
+  border-color: transparent;
+}
+.desk .library-actions {
+  gap: 8px;
+  margin: 9px 0;
+}
+.library-actions button {
+  background: var(--canvas);
+  font-size: 14px;
+  min-height: 36px;
+  box-shadow: var(--soft);
+  color: var(--muted);
+  padding: 6px 10px;
+}
+.library-actions #find-book {
+  flex: 1;
+}
+.library-actions kbd {
+  font: 11px var(--font);
+  margin-left: auto;
+}
+.desk .library-panel {
+  margin: 5px 0 10px;
+}
+.desk .label {
+  font: 800 11px/1.6 var(--font);
+  letter-spacing: 1.35px;
+  color: var(--muted);
+}
+.desk .library-panel > .library {
+  padding: 0;
+  margin: 0 0 3px;
+  scrollbar-width: thin;
+}
+.desk .collection > summary,
+.desk .library button {
+  color: var(--text);
+  font-size: 14px;
+}
+.desk .book-row[data-active="true"] {
+  color: var(--purple);
+  background: var(--tint);
+}
+.desk .book-row .chosen {
+  color: var(--purple);
+}
+.desk .library .shelf-action,
+.desk .library .add-tab {
+  color: var(--muted);
+}
+.desk .library .shelf-options {
+  font-size: 10px;
+}
+.desk .library :is(.collection > summary, .book-row, .shelf-action):hover {
+  color: var(--purple);
+  background: var(--hover);
+}
+.desk .finder {
+  display: grid;
+  gap: 4px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.desk .finder input {
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  padding: 12px;
+  margin: 0 0 8px;
+}
+.desk .finder button {
+  background: none;
+  border: none;
+  text-align: left;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.desk .finder small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+/* Edición continua y vista de publicación. El papel generado conserva sus colores. */
+.desk .workspace {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100%;
+}
+.desk .workspace > article {
+  width: 100%;
+  padding: 0 0 50px;
+  margin: 0;
+}
+.desk .editor-tools :is(button, summary, .format-choice, select),
+.desk .writing-bar :is(button, summary, select, .color-tool) {
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  background: transparent;
+}
+.desk .mode-group {
+  border: 1px solid var(--line);
+  background: var(--aside);
+}
+.desk .editor-tools .mode-group [aria-pressed="true"] {
+  background: var(--canvas);
+  color: var(--purple);
+  font-weight: 700;
+  box-shadow: var(--soft);
+}
+.desk .writing-bar fieldset {
+  padding: 0;
+  gap: 2px;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  position: static;
+  background: none;
+}
+.desk .writing-bar :is(button, summary, select) {
+  padding: 5px 6px;
+  white-space: nowrap;
+}
+.desk .writing-bar :is(strong, em, u) {
+  color: var(--ink);
+}
+.desk .writing-bar button[aria-pressed="true"],
+.desk .writing-bar summary:hover,
+.desk .writing-bar details[open] > summary {
+  color: var(--purple);
+  background: var(--tint);
+}
+.desk .writing-bar .paragraph-menu summary {
+  font-weight: 600;
+  list-style: none;
+}
+.desk .writing-bar .tool-popup,
+.desk .writer-more .tool-popup {
+  background: var(--canvas);
+  color: var(--text);
+  border-color: var(--line);
+  box-shadow: var(--shade);
+}
+.desk .writing-bar .paragraph-menu .tool-popup {
+  width: 226px;
+  left: auto;
+  right: 0;
+  padding: 12px;
+  display: grid;
+  gap: 9px;
+}
+.desk .paragraph-menu :is(label, .paragraph-tools, .indent-tools) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  gap: 4px;
+}
+.desk .paragraph-menu .tool-popup button {
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.desk .editor-tools .tool-popup button,
+.desk .writing-bar .tool-popup button {
+  text-align: left;
+}
+.desk .writing-bar .document-tools #view-pages {
+  margin-left: 0;
+  color: var(--purple);
+}
+.desk .workspace .sheet .arrows button {
+  background: none;
+  border: 0;
+  color: var(--muted);
+}
+.desk .writing-surface .writing {
+  background: none;
+}
+.desk.sourcing .workspace > article {
+  padding-bottom: 0;
+}
+.desk .workspace.with-pages {
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 1fr);
+}
+.desk .live-preview {
+  height: var(--height);
+}
+.desk .rail-slot {
+  border-left: 1px solid var(--line);
+  border-top: 0;
+  overflow: auto;
+  padding: 0 18px 24px;
+  scrollbar-width: thin;
+}
+.desk .rail-head {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  z-index: 3;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+  height: 57px;
+  justify-content: space-between;
+  font-size: 17px;
+}
+.desk .history .close-side {
+  margin: 0;
+  width: auto;
+}
+.desk .rail-slot .label {
+  margin: 0 0 12px;
+}
+.desk .history :is(#compare, #new-proposal) {
+  background: var(--canvas);
+  border: 1px solid var(--edge);
+  text-align: center;
+  color: var(--purple);
+  margin-bottom: 18px;
+}
+.desk .history :is(button span, time) {
+  color: var(--muted);
+  font-size: 13px;
+}
+.restore-actions {
+  margin-top: 24px;
+}
+@media (max-width: 1050px) {
+  .shell.desk.has-side,
+  .shell.desk:has(.with-pages) {
+    --library: 0px;
+  }
+  .desk.has-side > aside,
+  .desk:has(.with-pages) > aside {
+    display: none;
+  }
+  .desk.has-side .desk-top .library-toggle,
+  .desk:has(.with-pages) .desk-top .library-toggle {
+    display: flex;
+  }
+  .desk .desk-top #save span {
+    display: none;
+  }
+}
+@media (max-width: 940px) {
+  .shell.desk {
+    --library: 218px;
+  }
+  .desk .desk-top .desk-action span,
+  .desk .desk-top #save span {
+    display: none;
+  }
+  .desk .desk-top {
+    gap: 3px;
+    padding: 0 9px;
+  }
+  .desk .desk-top #queries {
+    padding: 6px 8px;
+  }
+  .desk .desk-top h1 {
+    font-size: 14px;
+  }
+}
+.mentor-slot {
+  border-left: 1px solid var(--line);
+}
+
+.desk :is(.proposal-panel, .comparison, .index-page) h1 {
+  font: 700 30px var(--serif);
+  margin: 6px 0 12px;
+}
+.desk .comparison .difference h2 {
+  font: 700 19px var(--font);
+  color: var(--ink);
+}
+.desk
+  :is(
+    .candidate,
+    .panel-actions,
+    .sides > div,
+    .selectors,
+    .branch:is(.selected, :hover),
+    .fragment,
+    .inline-preview,
+    .merged-preview,
+    .note,
+    .lab-form,
+    .project-tree [aria-current="true"]
+  ) {
+  background: var(--aside);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.desk .sides p,
+.desk .sheet .text,
+.desk .sheet .text strong,
+.desk .sheet li strong,
+.desk .sheet li,
+.desk .jump,
+.desk .candidate h2,
+.desk .dialog-title,
+.desk .template-form,
+.desk .tab-form,
+.desk .review .excerpt,
+.desk .selectors select {
+  color: var(--ink);
+}
+.desk :is(.sides .before:has(mark), .candidate .badge.reject) {
+  background: var(--redBg);
+  color: var(--red);
+}
+.desk :is(.sides .after:has(mark), .candidate .badge.accept) {
+  background: var(--greenBg);
+  color: var(--green);
+}
+.desk .before mark {
+  background: color-mix(in srgb, var(--red) 22%, var(--redBg));
+}
+.desk .after mark {
+  background: color-mix(in srgb, var(--green) 22%, var(--greenBg));
+}
+.desk
+  :is(
+    .project-tree [aria-current="true"],
+    .mode button[aria-pressed="true"],
+    .options button[aria-pressed="true"]
+  ) {
+  color: var(--purple);
+  background: var(--pale);
+  border-color: var(--violet);
+}
+dialog.lab-dialog {
+  color: var(--ink);
+  background: var(--canvas);
+  box-shadow: var(--shade);
+  border: 1px solid var(--edge);
+}
+.lab-dialog .dialog-title {
+  background: var(--canvas);
+  border-color: var(--line);
+}
+.lab-dialog .dialog-title h2 {
+  font: 700 21px/1.3 var(--font);
+}
+.lab-dialog .dialog-title button {
+  font-size: 13px;
+  padding: 7px 11px;
+}
+.lab-dialog .dialog-title button:hover {
+  background: var(--hover);
+  color: var(--purple);
+}
+.desk .writing-bar .color-tool {
+  background: transparent;
+}
+.desk .sheet .writing.blank p:first-child:before {
+  color: var(--muted);
+  font: 400 17px var(--serif);
+}
+.desk .sheet .writing.blank p:first-child {
+  min-height: 36px;
+}
+.desk .editor-tools option,
+.desk .writing-bar option {
+  background: var(--canvas);
+  color: var(--text);
+}
+.desk .library .tab-row [aria-current="page"] {
+  color: var(--purple);
+}
+.desk .library .tab-row:has([aria-current="page"]) {
+  background: var(--tint);
+}
+.desk .desk-top #theme {
+  color: var(--muted);
+}
+.desk .sheet .ProseMirror:focus-visible {
+  outline: none;
+}
+.desk #discard-draft:hover,
+.desk
+  .library-panel
+  :is(.new-folder, .new-book > summary, .organize, .open-trash):hover,
+.desk .library-footer button:hover:enabled {
+  color: var(--purple);
+  background: var(--hover);
+}
+:root[data-theme="dark"]
+  :is(
+    input:not([type="color"]),
+    select,
+    textarea:not(.writing-surface textarea),
+    button:not(
+      .primary,
+      .desk-top button,
+      .mentor-panel button,
+      .writing-bar button,
+      .editor-tools button,
+      .source-strip button,
+      .index-nav button,
+      .library-footer button,
+      .revision-view button,
+      .library-toggle
+    )
+  ) {
+  color: var(--text);
+  background-color: var(--panel);
+  border-color: var(--edge);
+}
+:root[data-theme="dark"]
+  .desk
+  :is(
+    .book-row,
+    .library,
+    .desk-top,
+    .writing-bar,
+    .editor-tools,
+    .history,
+    .source-strip
+  )
+  button:where(:not(.primary, [aria-pressed="true"], #queries, .send)) {
+  background-color: transparent;
+}
+:root[data-theme="dark"] .desk button:not(.primary):hover:enabled {
+  background-color: var(--hover);
+  color: var(--purple);
+}
+:root[data-theme="dark"]
+  .desk
+  :is(
+    .library .shelf-action,
+    .editor-tools .mode-group button,
+    .source-strip button,
+    .writing-tools button,
+    .history button
+  ) {
+  border-color: transparent;
+}
+:root[data-theme="dark"]
+  .desk
+  :is(
+    .tab-form,
+    .template-form,
+    .academic,
+    .placement,
+    .book-destination,
+    .folder-menu,
+    .library-menu,
+    .create,
+    .folder-form,
+    .folder-dialog,
+    .lab-dialog,
+    .confirmation,
+    .diagnosis,
+    .panel-actions,
+    .note,
+    .card,
+    .edge,
+    .material-grid,
+    .grid-actions,
+    .material-player,
+    .location-tags,
+    .file-explorer,
+    .folder-path,
+    .study-actions,
+    .inbox,
+    .tab-tag,
+    .equation,
+    .block-tools,
+    .sheet,
+    .block-menu,
+    .branch,
+    .folder-tree,
+    .lab-tools,
+    .index-nav,
+    .archive-link,
+    .sheet :is(.text, li, .inline-preview),
+    .inline-preview .text,
+    .figure figcaption,
+    .block-tools button,
+    .index-page,
+    .read-grid,
+    .file-explorer summary,
+    .candidate,
+    .project-tree
+  ) {
+  color: var(--text);
+  border-color: var(--line);
+}
+:root[data-theme="dark"]
+  .desk
+  :is(
+    .book-destination,
+    .lab-form,
+    .tool-popup,
+    .block-tools,
+    .card,
+    .map-body .matches,
+    .map-body .matches button,
+    .folder-form,
+    .folder-menu,
+    .library-menu,
+    .material-player,
+    .folder-dialog,
+    .sheet .edit-block[data-format="note"],
+    .material-grid th,
+    .note,
+    .inline-preview,
+    .file-explorer form,
+    .tab-form,
+    .create .academic,
+    .impact-report,
+    .confirmation,
+    .study-actions,
+    .file-explorer > details,
+    .publication-tools,
+    .chapter,
+    .proof,
+    .fragment,
+    .divergence,
+    .merged-preview,
+    .diagnosis,
+    .manual-result,
+    .review .fragment,
+    .review .excerpt
+  ) {
+  background: var(--panel);
+}
+:root[data-theme="dark"]
+  .desk
+  :is(
+    .sheet :is(h2, h3, li, .equation, .note strong),
+    .candidate strong,
+    .history button strong,
+    .map-body h3,
+    .impact-report h3,
+    .lab-dialog h3,
+    .inbox strong,
+    .fragments .fragment,
+    .editor-tools .tool-popup button,
+    .jump small,
+    .branch .jump,
+    .material-grid td,
+    .tab-form,
+    .template-form,
+    .writer-more summary,
+    .desk-top button,
+    .library-panel .collection > summary
+  ) {
+  color: var(--text);
+}
+:root[data-theme="dark"]
+  .desk
+  :is(
+    .editor-tools .mode-group .chosen,
+    .editor-tools .mode-group button[aria-pressed="true"],
+    .placement button[aria-pressed="true"],
+    .library .tab-row [aria-current="page"],
+    .history [data-revision].chosen,
+    .file-explorer [aria-current="true"],
+    .branch:hover
+  ) {
+  background: var(--tint);
+  color: var(--purple);
+}
+:root[data-theme="dark"]
+  .desk
+  :is(.warning, [role="alert"], .source-error, .history .warning) {
+  background: var(--redBg);
+  color: var(--red);
+}
+:root[data-theme="dark"] .desk .library-panel .collection > summary:hover {
+  background: var(--hover);
+}
+:root[data-theme="dark"] .desk .mentor-panel button.primary {
+  background-color: var(--primary);
+  color: white;
+}
+:root[data-theme="dark"] .desk .lab-dialog :is(input, textarea, select) {
+  background: var(--panel);
+  color: var(--text);
+}
+:root[data-theme="dark"] .desk .desk-top #queries[aria-pressed="true"] {
+  background: var(--primary);
+  color: white;
+}
+.desk .file-explorer .tree-root,
+.desk .main-file small {
+  color: var(--muted);
+}
+.desk .file-explorer > .row button,
+.desk .library-actions button {
+  background: var(--canvas);
+  color: var(--text);
+}
+.desk .file-explorer [aria-current="true"] small {
+  color: inherit;
+}
+.desk .material-grid th {
+  background: var(--pale);
+  color: var(--purple);
+}
+.desk .material-grid :is(th, td) {
+  border-color: var(--edge);
+}
+.desk .grid-actions button {
+  color: var(--purple);
+}
+.desk .sheet .writing .ProseMirror:focus-visible,
+.desk .cm-content:focus-visible {
+  outline: none;
+}
+.desk .writing-bar :is(select, button:not(.primary)),
+.desk .editor-tools button:not(.primary),
+.desk .source-strip button {
+  border-color: transparent;
+}
+.desk .sheet-actions :is(button, .add-image) {
+  color: var(--purple);
+}
+.desk .file-explorer .file-row button,
+.desk .file-explorer .main-file {
+  color: var(--text);
+  border-color: transparent;
+}
+.desk .file-explorer :is(.file-row, .main-file) [aria-current="true"],
+.desk .file-explorer .main-file[aria-current="true"] {
+  color: var(--purple);
+  background: var(--tint);
+}
+.desk .block-tools .assist,
+.desk .block-tools .bold-tool {
+  color: var(--purple);
+}
+.desk .source-strip,
+.desk .source-strip button {
+  font-size: 12px;
+}
+.desk .desk-top button:disabled:not(.primary) {
+  color: var(--muted);
+}
+:root[data-theme="dark"] .desk .sheet .material-grid input {
+  background: none;
+}
+:root[data-theme="dark"] .desk .library-footer button:not(.primary),
+:root[data-theme="dark"] .desk .library-panel > button:not(.primary) {
+  background: transparent;
+  color: var(--muted);
+}
+:root[data-theme="dark"] .desk .file-explorer > .row button {
+  color: var(--text);
+  background: var(--panel);
+}
+:root[data-theme="dark"]
+  .desk
+  :is(
+    .node-menu > div,
+    .file-form,
+    .shelf-menu,
+    .sheet-actions button,
+    .sheet-actions .add-image
+  ) {
+  background: var(--panel);
+  color: var(--text);
+}
+:root[data-theme="dark"] .desk .sheet .inline-preview .text {
+  color: var(--text);
+}
+@media (max-width: 1000px) {
+  .shell.desk.sourcing:is(.library-hidden, .has-side) > aside {
+    display: none;
+  }
+}
+/* Diálogos y menús que también se montan fuera del árbol del escritorio. */
+:root
+  .lab-dialog
+  :is(
+    .template-form,
+    .template-form label,
+    .template-actions,
+    .template-form legend
+  ) {
+  color: var(--ink);
+}
+:root .lab-dialog :is(.dialog-title, .template-actions) {
+  background: var(--canvas);
+}
+:root .lab-dialog .template-form input:not([type="checkbox"]),
+:root .lab-dialog .template-form :is(textarea, select) {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--edge);
+}
+:root .library-menu {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--edge);
+  box-shadow: var(--shade);
+}
+:root .library-menu :is(small, kbd) {
+  color: var(--muted);
+}
+:root .library-menu button:is(:hover, :focus) {
+  background: var(--hover);
+  color: var(--purple);
+}
+:root .library-menu button[data-action="delete"] {
+  color: var(--red);
+}
+:root .library-menu button[data-action="delete"]:is(:hover, :focus) {
+  background: var(--redBg);
+}
+.desk
+  .lab-dialog
+  :is(.library-subject, .trash-list li, .folder-form .folder-path) {
+  background: var(--pale);
+  color: var(--ink);
+}
+.desk .lab-dialog .folder-form .danger {
+  background: #b73341;
+  color: white;
+}
+.desk .sheet .edit-block:has(.editable-formula),
+.desk .sheet .equation {
+  background: var(--fig);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.desk .sheet .editable-formula:hover {
+  background: var(--hover);
+}
+.desk .editable-formula .equation {
+  background: transparent;
+}
+.desk .sheet .invalid-math {
+  color: var(--red);
+}
+.desk
+  :is(.open-trash span, .block-menu[open] summary, .block-menu summary:hover) {
+  background: var(--tint);
+  color: var(--purple);
+}
+:root[data-theme="dark"] .desk :is(.library, .index-nav) button:not(.primary) {
+  border-color: transparent;
+}
+.desk .library-panel .shelf-options {
+  opacity: 0.7;
+}
+.desk .library-panel .shelf-options:is(:hover, :focus-visible) {
+  opacity: 1;
+}

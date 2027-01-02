@@ -5,8 +5,8 @@
 | Campo | Valor |
 |---|---|
 | Identificador | `UMF-DECISION-LOG` |
-| Versión documental | 0.2 |
-| Estado | Registro actualizado el 2026-12-22 |
+| Versión documental | 0.3 |
+| Estado | Registro actualizado el 2026-12-29 |
 | Procedimiento aplicable | `GOVERNANCE.md` |
 
 ## 1. Propósito
@@ -66,6 +66,9 @@ Las fechas históricas que no puedan reconstruirse con precisión permanecerán 
 | DEC-0015 | Integrar seis capacidades en una primera experiencia experimental. | `ACCEPTED` |
 | DEC-0016 | Autorizar una base experimental local de escritorio. | `ACCEPTED` |
 | DEC-0017 | Reservar la posible reconsideración de créditos y colaboración simultánea para el final del proyecto. | `ACCEPTED` |
+| DEC-0018 | Separar la forma de escribir, el perfil del documento y la publicación. | `PROPOSED` |
+| DEC-0019 | Preservar el aprendizaje al estructurar y reducir las tareas mecánicas de la interfaz. | `ACCEPTED` |
+| DEC-0020 | Orientar la asistencia a una conversación con un mentor por voz en tiempo real y por chat. | `ACCEPTED` |
 
 ## 4. Decisiones registradas
 
@@ -547,6 +550,40 @@ Autoriza ensayar Tauri, React, TypeScript, Rust y SQLite en una aplicación modu
 Precisa DEC-0015. El sistema económico de créditos y la colaboración simultánea quedan fuera de implementación. Solo se considerará si conviene incorporar alguna de las dos capacidades cuando se haya terminado todo el resto del proyecto. Completar los laboratorios o la primera entrega es insuficiente para abrir esa revisión. Incluso al final, incorporar cualquiera de las dos requerirá una decisión expresa del responsable.
 
 Mantenerlas fuera de las tareas activas, los experimentos, los criterios de aceptación y las dependencias del producto. Los intentos y las pistas se conservan para interpretar el aprendizaje. Los conflictos de revisión protegen el trabajo individual. La facturación de proveedores externos es independiente del sistema de créditos de U-MindFlow.
+
+### DEC-0018 — Escritura visual y fuente por perfil
+
+**Estado** `PROPOSED` · 2026-12-22 · El responsable autorizó el inicio del prototipo. La aceptación de la solución y su conveniencia educativa siguen abiertas.
+
+**Motivación.** Una estudiante puede necesitar la sencillez de un procesador de textos, el control editorial de un informe y recursos interactivos durante el estudio. Exigir sintaxis para una lista o convertir cualquier cambio tipográfico en una nueva sección perjudica esas tres tareas.
+
+**Propuesta.** Separar Visual y Código fuente de la elección del formato. Recomendar Typst, ofrecer Markdown para lectura continua y LaTeX para intercambio especializado. Mantener identidad e historia en el cuaderno, separar la clasificación de la biblioteca, el índice del texto y la jerarquía de archivos y declarar los límites de ida y vuelta. Evitar que el perfil de escritura decida qué sabe el estudiante o en qué cursos puede reutilizar su explicación.
+
+**Consecuencias.** Se mantienen adaptadores por formato y pruebas de correspondencia. La incorporación de nuevas construcciones depende de que se conserve la fuente ante un error. La interfaz indica cuándo el resultado es estructural y cuándo muestra un PDF compilado. Se descarta por ahora una interfaz independiente por lenguaje que duplicaría la historia de edición. Ver [diseño](../04_DESIGN/WRITING_PROFILES.md) y los ensayos de [perfiles](../07_VERIFICATION/WRITER_RESULTS.md) y [biblioteca y proyectos](../07_VERIFICATION/LIBRARY_RESULTS.md).
+
+**Revisión del prototipo 0.9.0.** El ensayo de Redes de Computadoras mostró el coste de pedir dos nombres, exigir una sección y vincular carpetas al índice. El nombre basta para crear el cuaderno. Clasificarlo, imprimir un título, numerar una sección o incluir otro archivo son acciones independientes. El formato del párrafo pertenece a la revisión. Queda pendiente evaluar esta interacción con estudiantes.
+
+**Revisión del prototipo 0.10.0.** El signo **+** se interpretó como una división interna tanto en un curso como en un cuaderno sin clasificar. Se ensaya un separador con nombre y color por documento, un proyecto e índice propios y un único historial para el cuaderno. Los cuadernos previos se conservan. La creación de otro cuaderno requiere elegir **Nuevo cuaderno**. La revisión sigue abierta a evaluación. El [ensayo de composición](../07_VERIFICATION/FOLIO_RESULTS.md) añade plantillas voluntarias, columnas por párrafo y comprobaciones del retorno a Visual.
+
+**Revisión del prototipo 0.11.0.** El responsable describió dos formas de ordenar sus materiales, por tema («Física» y «Electromagnetismo») o por periodo («Sexto ciclo»). La [prueba](../07_VERIFICATION/FOLDERS_RESULTS.md) separa la carpeta elegida en la biblioteca de las clasificaciones del mapa. Se ensaya una ubicación opcional por cuaderno y múltiples asociaciones académicas. Se mantiene el carácter propuesto de DEC-0018.
+
+**Revisión del prototipo 0.12.0.** La petición de eliminar y arrastrar cuadernos y carpetas amplía el ensayo de biblioteca. El [ensayo de recuperación](../07_VERIFICATION/TRASH_RESULTS.md) trata la eliminación como retirada reversible. Se revisa la limitación de 0.11.0 que exigía vaciar cada carpeta. El estudiante puede comprobar el alcance antes de retirar una rama y volver a elegir destino al restaurarla. El borrado definitivo por privacidad requiere un tratamiento propio de referencias históricas y copias. DEC-0018 sigue propuesta.
+
+### DEC-0019 — Estructurar también es aprender
+
+**Estado** `ACCEPTED` · 2026-12-29 · Directriz de experiencia de uso del responsable tras revisar la asistencia y el mapa.
+
+El responsable precisó que construir, comparar y revisar estructuras puede ser el centro de una sesión de estudio. Leer juntos los capítulos [13](../000_UMindFlow_v0.4.md#c13) y [54](../000_UMindFlow_v0.4.md#c54). El estudiante decide cuánto quiere construir por sí mismo y qué ayuda desea. El tiempo dedicado a razonar sobre una estructura tiene valor propio.
+
+Reducir los pasos que solo exige la interfaz. Aprovechar el contexto autorizado, evitar pedir datos conocidos y mostrar los controles pertinentes a la tarea. Conservar formularios cuando ayuden a comparar opciones o precisar valores. Las sugerencias se pueden discutir, editar o rechazar antes de incorporarlas. Evaluar por separado el esfuerzo de pensar y el de operar la herramienta en los [recorridos de asistencia y mapa](../04_DESIGN/CONVERSATIONAL_MENTOR.md).
+
+### DEC-0020 — Conversar con un mentor por voz y por escrito
+
+**Estado** `ACCEPTED` · 2026-12-29 · Directriz de experiencia de uso del responsable sobre el acompañamiento en el cuaderno.
+
+Facilitar el diálogo hablado en tiempo real para acelerar el intercambio de ideas y ofrecer un chat completo. El estudiante puede alternar ambos canales, cuestionar al mentor, pedir orientación más cercana, interrumpirlo o seguir por su cuenta. Respetar la ayuda solicitada y distinguir la ayuda recibida de lo que hizo por sí mismo, conforme al [capítulo 24](../000_UMindFlow_v0.4.md#c24).
+
+La decisión fija el objetivo de interacción. El [diseño de la conversación](../04_DESIGN/CONVERSATIONAL_MENTOR.md) queda propuesto. Siguen abiertos el proveedor, la gestión del audio, la latencia y el coste. Se mantienen las autorizaciones vigentes para envíos externos y el control del estudiante sobre las revisiones.
 
 ## 5. Plantilla para decisiones futuras
 

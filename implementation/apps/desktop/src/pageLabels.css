@@ -1,0 +1,59 @@
+/* Un solo grupo de formato abierto mantiene el resto del diseño al alcance. */
+.desk .page-label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 4px;
+}
+.desk .page-label > label {
+  padding: 0;
+  white-space: normal;
+}
+.desk .page-label > input,
+.desk .page-label-tools {
+  grid-column: 1 / -1;
+  min-width: 0;
+  font: 400 13px/1.4 var(--font);
+}
+.desk .page-label > .label-format,
+.desk .page-label-tools > button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  padding: 0 5px;
+  min-height: 28px;
+}
+.desk .page-label > .label-format {
+  color: var(--purple);
+  font-weight: 700;
+}
+.desk .page-label > .label-format[aria-expanded="true"] {
+  background: var(--tint);
+}
+.desk .page-label > .label-format[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.desk .page-label-tools {
+  display: grid;
+  grid-template-columns: minmax(64px, 1fr) repeat(4, 30px);
+  align-items: center;
+  gap: 5px 3px;
+  padding: 3px 0 7px;
+  border-bottom: 1px solid var(--line);
+}
+.desk .page-label-tools > select {
+  width: 100%;
+  padding: 4px;
+  height: 30px;
+  border-radius: 5px;
+}
+.desk .page-label-tools > .label-alignment {
+  grid-column: span 2;
+}
+.desk .page-label-tools > .label-reset {
+  grid-column: span 3;
+  color: var(--purple);
+  font-size: 12px;
+}

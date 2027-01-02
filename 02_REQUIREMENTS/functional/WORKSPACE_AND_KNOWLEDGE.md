@@ -53,6 +53,8 @@
 
 ## 5. Relaciones
 
+**Criterio de interacción de DEC-0019.** Elegir qué elementos conectar y explicar el vínculo puede ser el objetivo del estudio. Conservar la posibilidad de construirlo sin sugerencias. Si el estudiante ya señaló los extremos, aprovechar esa selección y permitir rectificarla sin obligarlo a completar dos fichas. Ver el [recorrido del mapa](../../04_DESIGN/CONVERSATIONAL_MENTOR.md).
+
 | ID | Prioridad | Requisito |
 |---|---|---|
 | REQ-0030 | P0 | El estudiante deberá poder establecer una relación explícita entre elementos compatibles. |

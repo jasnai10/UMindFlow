@@ -1,0 +1,652 @@
+/* Comparar y revisar usan la superficie del documento, con la misma paleta del cuaderno. */
+.desk main > article.revision-view {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  --review-bar: 54px;
+}
+.desk .revision-view > :is(.revision-bar, .revision-navigation) {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--canvas);
+}
+.desk .revision-view .revision-bar {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  white-space: nowrap;
+  height: var(--review-bar);
+  border-bottom: 1px solid var(--line);
+  padding: 0 24px;
+  gap: 16px;
+  font-size: 14px;
+}
+.desk .revision-view .revision-bar button {
+  width: auto;
+  flex: none;
+}
+.desk .revision-bar > span {
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+.revision-bar small {
+  margin: 0 0 0 auto;
+  font: 400 13px/1.5 var(--font);
+  color: var(--muted);
+}
+.desk .revision-view button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.desk .revision-view button:not(.primary) {
+  background: var(--canvas);
+  color: var(--text);
+  border-color: var(--edge);
+}
+:root
+  .desk
+  .revision-view
+  :is(
+    .revision-bar button,
+    .discard-proposal,
+    .preview-title button,
+    .decision-title button
+  ) {
+  border-color: transparent;
+  color: var(--muted);
+  background: transparent;
+  padding: 6px 8px;
+}
+:root .desk .revision-view button:not(.primary):hover:enabled {
+  color: var(--purple);
+  background: var(--hover);
+}
+.revision-navigation [role="alert"] {
+  margin: 0;
+  border-radius: 0;
+}
+.desk .revision-spread,
+.desk .review-paper {
+  width: 92%;
+  max-width: 1280px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(24px, 4vh, 58px) 0 46px;
+}
+.desk .revision-view .review-paper {
+  width: calc(100% - clamp(64px, 8cqw, 138px));
+  max-width: 816px;
+  padding-top: clamp(30px, 3.6cqw, 60px);
+}
+.revision-kicker,
+.review-label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font: 800 12px/1.5 var(--font);
+  text-transform: uppercase;
+  letter-spacing: 1.35px;
+  color: var(--purple);
+}
+.revision-kicker i {
+  width: 20px;
+  height: 1px;
+  background: var(--violet);
+  flex: none;
+}
+.conflict-kicker {
+  color: var(--red);
+}
+.desk .revision-view :is(.revision-spread, .review-paper) h1 {
+  font: 700 clamp(29px, 3.3cqw, 38px)/1.21 var(--serif);
+  margin: 10px 0;
+  letter-spacing: -1.2px;
+}
+.desk .revision-view .revision-lead {
+  margin: 11px 0 25px;
+  font: 16px/1.6 var(--font);
+  color: var(--muted);
+}
+.desk .review-paper p.revision-lead {
+  font-size: 17px;
+  margin-bottom: 31px;
+}
+.revision-view .draft-notice {
+  margin: -11px 0 18px;
+  color: var(--muted);
+}
+/* Los selectores nativos ocupan las cabeceras completas de ambas revisiones. */
+.revision-view .revision-pair {
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: var(--soft);
+  overflow: clip;
+}
+.desk .revision-view .selectors,
+.desk .revision-view .sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+}
+.desk .revision-view .selectors {
+  position: sticky;
+  top: var(--review-bar);
+  z-index: 2;
+  align-items: stretch;
+  background: var(--aside);
+}
+.desk .revision-view .selectors label,
+.revision-view .side-header {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 11px;
+  min-height: 49px;
+  padding: 10px 26px;
+  color: var(--ink);
+  background: var(--aside);
+  font-size: 15px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+}
+.desk .revision-view .selectors label:last-child {
+  border-left: 1px solid var(--edge);
+}
+.desk .revision-view .selectors label:hover {
+  background: var(--hover);
+}
+.revision-view .selectors label:focus-within {
+  outline: 2px solid var(--violet);
+  outline-offset: -3px;
+}
+.revision-view .revision-chip {
+  font: 700 12px/1.2 var(--font);
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--tint);
+  color: var(--purple);
+}
+.desk .revision-view .selectors select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.desk .revision-view #swap {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  min-height: 30px;
+  height: 32px;
+  width: 35px;
+  padding: 2px;
+  font-size: 18px;
+  color: var(--purple);
+}
+.desk .revision-view .difference {
+  margin: 0;
+}
+.desk .revision-view .difference + .difference {
+  border-top: 1px solid var(--line);
+}
+.desk .comparison.revision-view .difference h2 {
+  font: 750 11px/1.5 var(--font);
+  color: var(--muted);
+  margin: 0;
+  padding: 11px 3.5% 0;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+.revision-view .paragraph-comparison :is(h2, .change-location) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.desk .revision-view .revision-pair .sides > div {
+  overflow-wrap: anywhere;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 10px 7% 22px;
+  background: transparent;
+  color: var(--text);
+  align-self: stretch;
+}
+.desk .revision-view .revision-pair .sides > div + div {
+  border-left: 1px solid var(--edge);
+}
+.desk .revision-view .revision-pair .sides > div.revision-side {
+  padding: 0;
+}
+.desk .revision-view .revision-pair .paragraph-comparison .sides > div,
+.revision-view .side-content {
+  padding: clamp(22px, 3.8vh, 52px) 7%;
+}
+.revision-view .change-location {
+  margin: 3px 0;
+  font: 700 15px/1.5 var(--font);
+  color: var(--ink);
+}
+.desk .revision-view .sides .section-name {
+  font: 700 27px/1.34 var(--serif);
+  letter-spacing: -0.8px;
+  color: var(--ink);
+  margin: 0 0 20px;
+  text-transform: none;
+  padding: 0;
+}
+.desk .revision-view .sides h3:not(.section-name) {
+  margin-bottom: 9px;
+  color: var(--ink);
+  font: 700 17px/1.5 var(--font);
+}
+.desk .revision-view .sides :is(span, p) {
+  color: inherit;
+  font-size: inherit;
+}
+.desk .revision-view .sides .revision-chip {
+  color: var(--purple);
+  font-size: 12px;
+}
+.desk .revision-view .sides :is(p, li, .fragment) {
+  font: 400 17px/1.85 var(--serif);
+  color: var(--text);
+  white-space: pre-wrap;
+  letter-spacing: -0.18px;
+}
+.desk .revision-view .sides .figure {
+  margin: 23px auto 25px;
+}
+.desk .revision-view .sides .figure img {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  max-height: 32vh;
+  object-fit: contain;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+}
+.desk .revision-view .sides .figure figcaption {
+  margin-top: 10px;
+  font: 400 12px/1.5 var(--font);
+}
+.desk .revision-view pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 340px;
+  overflow: auto;
+}
+.desk .revision-view :is(ins, del) {
+  padding: 2px 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.revision-view ins {
+  color: var(--green);
+  background: var(--greenBg);
+  text-decoration: none;
+}
+.revision-view del {
+  color: var(--red);
+  background: var(--redBg);
+}
+.desk .revision-actions,
+.desk .review-controls,
+.desk .preview-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.revision-actions .primary {
+  margin-left: auto;
+}
+.desk .revision-view .revision-actions button {
+  min-height: 40px;
+  box-shadow: var(--soft);
+}
+/* La revisión comparte la lectura continua con una columna fija de decisiones. */
+.desk .revision-view.split-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 28cqw, 460px);
+  grid-template-rows: auto 1fr;
+  min-height: var(--height);
+}
+.revision-view .decision-column {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: start;
+  height: var(--height);
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  min-width: 0;
+}
+.decision-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 14px 14px 22px;
+}
+.decision-title > svg {
+  color: var(--purple);
+}
+.decision-title h2 {
+  font-size: 19px;
+  letter-spacing: -0.45px;
+}
+.decision-title button {
+  margin-left: auto;
+}
+.decision-parts {
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 18px 22px;
+  flex: 1;
+}
+.decision-parts .label {
+  margin-bottom: 20px;
+}
+.desk .revision-view button.decision-part {
+  width: 100%;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 18px 16px;
+  margin-bottom: 15px;
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  gap: 14px;
+  background: transparent;
+  color: var(--ink);
+}
+.decision-part span:first-child {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex: none;
+  border: 1px solid var(--faded);
+  border-radius: 5px;
+}
+.decision-part strong {
+  display: block;
+  font-size: 16px;
+}
+.decision-part small {
+  display: block;
+  font: 400 14px/1.55 var(--font);
+  color: var(--muted);
+  margin-top: 5px;
+}
+.desk .revision-view button.decision-part[aria-pressed="true"],
+.desk .revision-view .review .options button[aria-pressed="true"] {
+  background: var(--pale);
+  border-color: var(--violet);
+  color: var(--ink);
+}
+.decision-part[aria-pressed="true"] span:first-child {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+.desk .revision-view details > summary {
+  font: 650 14px/1.55 var(--font);
+  color: var(--purple);
+  cursor: pointer;
+}
+.desk .revision-view .provenance :is(p, code, .fragment) {
+  display: block;
+  margin: 10px 0;
+  white-space: pre-wrap;
+  font-size: 13px;
+}
+.desk .revision-view .review.candidate {
+  margin: 0;
+  padding: 25px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  scroll-margin-top: var(--review-bar);
+}
+.desk .revision-view .review:not(.conflicting) {
+  border-top: 1px solid var(--line);
+}
+.desk .revision-view .review.conflicting {
+  padding: 0 0 20px;
+}
+.desk .revision-view .review-label h2 {
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+}
+.review-label h2 span {
+  margin-right: 12px;
+}
+.desk .revision-view .inline-difference :is(ins, del) strong {
+  color: inherit;
+}
+.review-label .badge,
+.conflicting .badge {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.review .badge.edit {
+  background: var(--pale);
+  color: var(--purple);
+}
+.inline-difference {
+  font: 400 18px/1.85 var(--serif);
+  color: var(--text);
+  white-space: pre-wrap;
+  letter-spacing: -0.18px;
+  margin-top: 15px;
+}
+.inline-difference del + ins {
+  margin-left: 5px;
+}
+.desk .revision-view .review .options {
+  margin: 12px 0 0;
+  gap: 6px;
+}
+.desk .revision-view .review .options button {
+  padding: 5px 10px;
+  min-height: 30px;
+  font-size: 13px;
+}
+.desk .revision-view .review label {
+  display: block;
+  margin-top: 12px;
+}
+.desk .revision-view .manual-result {
+  min-height: 80px;
+  font: 400 16px/1.55 var(--serif);
+  color: var(--ink);
+}
+:root .desk .revision-view .review .change-reason .warning {
+  background: transparent;
+  color: var(--red);
+  padding: 0;
+  font-size: 14px;
+}
+.desk .revision-view .review .change-reason {
+  margin: 14px 0 6px;
+  color: var(--muted);
+}
+.desk .revision-view .review .original-text {
+  margin-right: auto;
+}
+.desk .revision-view .review .original-text[open] {
+  flex-basis: 100%;
+}
+.desk .revision-view .review .original-text .fragment {
+  margin: 10px 0;
+}
+:root .desk .revision-view .review.conflicting .sides .fragment {
+  background: transparent;
+  padding: 0;
+}
+.desk .revision-view .conflicting .options {
+  justify-content: flex-end;
+}
+.desk .revision-view .conflicting .options button {
+  min-height: 40px;
+  font-size: 14px;
+  padding: 8px 14px;
+}
+.desk .revision-view .review.conflicting .options button[data-choice="edit"] {
+  color: white;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.desk .revision-view .review-controls {
+  margin-top: 12px;
+  justify-content: flex-end;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.desk .revision-view .review-controls p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-right: auto;
+}
+.desk .revision-view .decision-column .review-controls {
+  padding: 15px 20px;
+  gap: 7px;
+}
+.desk .revision-view .decision-column .review-controls > * {
+  width: 100%;
+  text-align: center;
+}
+.desk .revision-view .review-controls button.primary {
+  min-height: 40px;
+}
+.desk .revision-view .review-controls [role="alert"] {
+  white-space: normal;
+  display: block;
+  color: var(--red);
+  background: var(--redBg);
+  margin: 0;
+}
+.desk .revision-view .resolved {
+  background: var(--greenBg);
+  color: var(--green);
+}
+:root .desk .revision-view .merged-preview {
+  background: var(--pale);
+  padding: 24px 29px;
+  border: 0;
+  border-radius: 12px;
+  scroll-margin-top: calc(var(--review-bar) + 12px);
+}
+.desk .revision-view .preview-title {
+  justify-content: space-between;
+  color: var(--purple);
+  margin: 0 0 8px;
+}
+.desk .revision-view .preview-title h2 {
+  font-size: 16px;
+}
+.desk .revision-view .merged-preview .sheet {
+  border-color: var(--edge);
+}
+@media (max-height: 800px) {
+  .desk .revision-view {
+    --review-bar: 46px;
+  }
+  .desk .revision-spread,
+  .desk .revision-view .review-paper {
+    padding-top: 21px;
+  }
+  .desk .revision-view .revision-lead {
+    margin: 8px 0 18px;
+  }
+  .desk .revision-view .review.candidate:not(.conflicting) {
+    padding: 17px 0;
+  }
+  .desk .revision-view .revision-pair .paragraph-comparison .sides > div,
+  .desk .revision-view .side-content {
+    padding: 18px 7%;
+  }
+  .desk .revision-view .sides :is(p, li, .fragment) {
+    font-size: 16px;
+  }
+  .desk .revision-view .inline-difference {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  .desk .revision-view .decision-parts {
+    padding-top: 8px;
+  }
+  .desk .revision-view button.decision-part {
+    padding: 13px 14px;
+    margin-bottom: 10px;
+  }
+}
+@container editor (max-width:800px) {
+  .desk .revision-view.split-review {
+    display: block;
+  }
+  .revision-view .decision-column {
+    position: static;
+    height: auto;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .desk .revision-view .review-paper {
+    width: 92%;
+  }
+  .desk .revision-view .revision-bar {
+    padding: 0 10px;
+    gap: 7px;
+  }
+  .desk .revision-view .revision-bar > span {
+    padding-left: 9px;
+  }
+}
+@container editor (max-width:570px) {
+  .desk .revision-view .revision-bar > span {
+    display: none;
+  }
+  .desk .revision-view .selectors label {
+    padding: 8px 18px 8px 6px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .desk .revision-view .selectors label:last-child {
+    padding: 8px 6px 8px 20px;
+  }
+  .desk .revision-view .sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk .revision-view .revision-pair .sides > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--edge);
+  }
+}

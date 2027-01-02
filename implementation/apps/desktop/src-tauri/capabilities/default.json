@@ -1,0 +1,6 @@
+{
+  "identifier": "main-window",
+  "description": "Edición local y cierre con advertencia.",
+  "windows": ["main"],
+  "permissions": ["core:default", "core:window:allow-destroy"]
+}

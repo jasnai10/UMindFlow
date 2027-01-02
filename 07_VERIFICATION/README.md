@@ -1,5 +1,23 @@
 # Verificación experimental
 
+La [auditoría de diseño del 30 de diciembre](audits/study_2026_12_30/README.md) contrasta el escritorio 0.15.1 con la memoria y los planes. Incluye [28 decisiones de interfaz](audits/study_2026_12_30/SURFACES.md), [trazabilidad de fuentes y mentor](audits/study_2026_12_30/TRACEABILITY.md) y [una alternativa navegable](../04_DESIGN/study_mockups/index.html). La propuesta se evalúa aparte del producto.
+
+El [informe de 0.15.0 y 0.15.1](COMPOSER_RESULTS.md) recoge la barra vertical plegable, la construcción por arrastre, los controles contextuales y las columnas por alcance.
+
+El [informe de 0.14.2](TOOLBAR_RESULTS.md) recoge las verificaciones de la barra de formato, Insertar y la tipografía.
+
+El [informe de 0.14.1](TYPOGRAPHY_RESULTS.md) cubre el movimiento entre secciones, la eliminación reversible, la entrada de medidas y la jerarquía del PDF de Typst.
+
+El [informe de 0.14.0](STYLE_RESULTS.md) cubre la edición de títulos y sus estilos, la paleta, la separación entre las páginas de escritura y la composición de Typst y la copia de la biblioteca.
+
+El [informe de 0.13.3](LAYOUT_RESULTS.md) recoge la comparación de tamaños, los controles de párrafo, los separadores móviles y el desplazamiento horizontal.
+
+El [informe de 0.13.2](PAPER_RESULTS.md) recoge el recorrido por la estructura del documento, los bordes, las hojas editables y el zoom.
+
+El [informe de 0.13.1](DESKTOP_RESULTS.md) contrasta las maquetas con ventanas de la aplicación y documenta las pruebas del paquete y las diferencias pendientes.
+
+El [informe de 0.13.0](MENTOR_RESULTS.md) recoge los ensayos del mentor, los dos temas, los tres perfiles de escritura, la conservación de estilos y la compatibilidad con versiones anteriores.
+
 El [informe de ejecución B00](B00_RESULTS.md) registra los 16 resultados y la comparación de revisiones. Ver [hallazgos documentales](RECONCILIATION.md), [criterios de entrega](../02_REQUIREMENTS/management/INITIAL_RELEASE_SCOPE.md), [cobertura](../02_REQUIREMENTS/management/RELEASE_COVERAGE.md) y [laboratorios](../03_ARCHITECTURE/decisions/ARCHITECTURE_VALIDATION.md).
 
 El [informe de LAB-03](LAB03_RESULTS.md) registra la transición desde B00, las subsecciones, las operaciones sobre bloques, el renderizado matemático y el intercambio Markdown. El [informe de LAB-04 y LAB-05](LAB04_05_RESULTS.md) registra la selección, la procedencia y la conciliación ante respuestas tardías. El [informe de LAB-06 y LAB-07](LAB06_07_RESULTS.md) cubre la asistencia determinista, las condiciones de fallo y las perspectivas del mapa.
@@ -9,6 +27,18 @@ La [revisión de la experiencia científica](SCIENTIFIC_WORKSPACE_REVIEW.md) cub
 El [informe de LAB-08 y LAB-09](LAB08_09_RESULTS.md) documenta el paso a 0.6.0, los resultados por criterio y las limitaciones de las rutas, de la evidencia y de las reglas.
 
 El [informe de LAB-10 a LAB-12](LAB10_12_RESULTS.md) reúne la evidencia de 0.7.0, una inferencia real de LAB-06, los dos casos integrados con transporte controlado, la recuperación sin red y las mediciones en tres volúmenes. La aceptación del producto y su eficacia educativa continúan abiertas.
+
+El [informe de perfiles de escritura](WRITER_RESULTS.md) distingue la edición visual, el proyecto por secciones y la verificación de la salida paginada en 0.8.0.
+
+El [informe de biblioteca y proyectos](LIBRARY_RESULTS.md) registra el inicio sin sección, el formato de párrafos, los volúmenes, los archivos Typst y la actualización de 0.8.0 a 0.9.0.
+
+El [informe de divisiones y publicación](FOLIO_RESULTS.md) registra el retorno a Visual, las columnas locales, las páginas de Typst, las plantillas y el paso de 0.9.0 a 0.10.0.
+
+El [informe del árbol de cuadernos](TREE_RESULTS.md) registra el acceso directo a las divisiones, los borradores y la continuidad del mismo espacio de trabajo de 0.10.0 a 0.10.1.
+
+El [informe de reorganización y papelera](TRASH_RESULTS.md) registra las pruebas de arrastre en el escritorio, recuperación de carpetas y actualización a 0.12.0.
+
+El [informe de carpetas opcionales](FOLDERS_RESULTS.md) comprueba la separación entre biblioteca y mapa, la gestión de subcarpetas y la actualización a 0.11.0.
 
 ## B00 — Laboratorio de escritorio
 

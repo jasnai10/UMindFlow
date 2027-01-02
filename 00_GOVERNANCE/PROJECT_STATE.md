@@ -5,10 +5,10 @@
 | Campo | Valor |
 |---|---|
 | Identificador | `UMF-PROJECT-STATE` |
-| Edición | 0.10 |
-| Fecha de referencia | 2026-12-22 |
+| Edición | 0.23 |
+| Fecha de referencia | 2026-12-30 |
 | Base documental | `000_UMindFlow_v0.4.md` |
-| Etapa general | Prototipo 0.7.0. Doce laboratorios con evidencia experimental. Aceptación de la entrega pendiente |
+| Etapa general | Prototipo 0.15.1. Doce laboratorios con evidencia experimental. Aceptación de la entrega pendiente |
 | Fuentes | Inspección local, directrices operativas y registro de decisiones |
 
 ## 1. Finalidad
@@ -27,7 +27,7 @@ U-MindFlow dispone de una memoria fundacional extensa que desarrolla las motivac
 
 El responsable ha considerado que la edición 0.4 constituye una base suficiente para continuar con el desarrollo de los documentos especializados.
 
-El árbol documental se ha inspeccionado directamente. Conviene distinguir la existencia de una propuesta de su aceptación. Rigen DEC-0001 a DEC-0008 y DEC-0014 a DEC-0017. Las cinco propuestas generales intermedias mantienen su estado formal. Las directrices operativas sobre autonomía, historia e incertidumbre se aplican desde ahora.
+El árbol documental se ha inspeccionado directamente. Rigen DEC-0001 a DEC-0008, DEC-0014 a DEC-0017, DEC-0019 y DEC-0020. DEC-0009 a DEC-0013 y DEC-0018 siguen propuestas. Las directrices operativas sobre autonomía, historia e incertidumbre se aplican desde ahora.
 
 ## 3. Estado por ámbito
 
@@ -35,25 +35,41 @@ El árbol documental se ha inspeccionado directamente. Conviene distinguir la ex
 |---|---|---|
 | Gobierno | Ocho documentos presentes, aprobación parcial | Revisión de A00 y responsables |
 | Fundamentos | Catorce documentos, resoluciones reconstruidas desde el final de FR-012 | Revisión conceptual independiente |
-| Requisitos | Diecisiete documentos, 313 requisitos funcionales, 76 de calidad y 38 restricciones | Resultados por criterio |
+| Requisitos | Diecisiete documentos, 328 requisitos funcionales, 76 de calidad y 38 restricciones | Resultados por criterio |
 | Arquitectura | Veinte ADR propuestos y evidencia de LAB-01 a LAB-12 | Revisar límites de escala y experiencia educativa |
-| Diseño y planificación | IPC v1, 54 operaciones, 102 muestras, documentos v1 a v3 y SQL v6 | Usabilidad del editor y criterios REL pendientes |
-| Sistemas | 0.7.0 integra contrastes revisables, borradores y recuperación independiente | Prueba de uso en contextos distintos |
+| Diseño y planificación | IPC v1, 56 operaciones, 153 muestras, documentos v1 a v8 y SQL v9 | Usabilidad del editor y criterios REL pendientes |
+| Sistemas | 0.14.1 permite reorganizar bloques, retirar ramas y conservar la jerarquía de títulos al componer el cuaderno Typst | Prueba de uso en contextos distintos |
 | Verificación | Fourier y unidades con datos sintéticos, una consulta real a GPT y mediciones de S1 a S3 | Accesibilidad, fallos físicos y validación educativa |
 | Investigación y operaciones | Paquete experimental probado en contenedor. Sin estudios educativos ni publicación | Piloto y pruebas de recuperación posteriores |
 | Espacio de trabajo | Preguntas auxiliares y compilaciones regenerables | Comparación con originales tras cada cambio |
 
-La base documental está en `master` sobre `9b14e67`. La implementación independiente está en `main` sobre `41e3374`. El avance hasta 0.7.0 está en los árboles de trabajo locales, incluidos archivos nuevos sin seguimiento. Para recuperar el estado completo conservar ambos árboles. Consultar el [registro operativo](../09_OPERATIONS/ENGINEERING_ENVIRONMENT.md) y la [identificación de 0.7.0](../07_VERIFICATION/LAB10_12_RESULTS.md).
+La base documental está en `master` sobre `9b14e67`. La implementación independiente está en `main` sobre `41e3374`. El avance hasta 0.15.1 está en los árboles de trabajo locales, incluidos archivos nuevos sin seguimiento. Para recuperar el estado completo conservar ambos árboles. Consultar el [registro operativo](../09_OPERATIONS/ENGINEERING_ENVIRONMENT.md) y la [identificación de 0.14.1](../07_VERIFICATION/TYPOGRAPHY_RESULTS.md).
 
-La apertura inicial de 0.7.0 crea `lab12/lab.sqlite`. Si hay una base anterior cerrada se copia en orden de preferencia desde `lab09`, `studio`, `lab07`, `lab05`, `lab03` o `b00`. Migra la copia a SQL v6. Las bases evolucionan por separado. Almacenamiento local y copias sin cifrado. Las verificaciones se hacen con datos sintéticos.
+En 0.14.0, al faltar la base de la biblioteca principal en `shelves-v3`, la aplicación copia primero la de `shelves-v2` si está disponible. Conserva el original. Los cambios que se hagan después en cada biblioteca son independientes. Una revisión que incluye estilos de títulos, encabezado o pie usa una instantánea v7. Sin esos estilos se escribe v6. Ver las [precauciones para el cambio de versión](../09_OPERATIONS/ENGINEERING_ENVIRONMENT.md).
+
+Las versiones 0.12.0, 0.13.0, 0.13.1, 0.13.2 y 0.13.3 comparten `shelves-v2/lab.sqlite`. Si falta ese espacio y hay una base anterior cerrada se copia en orden de preferencia desde `shelves`, `folio`, `library`, `writer`, `lab12`, `lab09`, `studio`, `lab07`, `lab05`, `lab03` o `b00`. En esas versiones el escritorio usa SQL v9 y escribe las revisiones nuevas en instantáneas v6. La copia y su origen anterior a 0.12.0 evolucionan por separado. Almacenamiento local y copias sin cifrado. Las verificaciones se hacen con datos sintéticos.
 
 ## 4. Actividad actual
 
 ### 4.1. Fase principal
 
-Se revisó el corpus frente a la experiencia de Electromagnetismo. El [informe transversal](../07_VERIFICATION/SCIENTIFIC_WORKSPACE_REVIEW.md) identifica brechas, propuestas y límites del ensayo. El corte 0.7.0 permite volver al intento desde una pregunta de contraste, retomar la edición protegida y abrir una copia en otra ventana. A00 conserva pendientes de gobierno.
+Se revisó el corpus frente a la experiencia de Electromagnetismo. El [informe transversal](../07_VERIFICATION/SCIENTIFIC_WORKSPACE_REVIEW.md) identifica brechas, propuestas y límites del ensayo. El corte 0.7.0 permite volver al intento desde una pregunta de contraste, retomar la edición protegida y abrir una copia en otra ventana. El incremento 0.8.0 desarrolla la [escritura visual y por fuente](../04_DESIGN/WRITING_PROFILES.md), con Typst recomendado y perfiles Markdown y LaTeX. El incremento 0.9.0 separa la biblioteca, el índice y los archivos. La primera página se abre en blanco y el título impreso es opcional. En 0.10.0 cada división del cuaderno admite un proyecto y una publicación propios bajo una revisión común. El panel de plantillas y las páginas compiladas se alternan en Visual. En 0.10.1 se pueden desplegar varios cuadernos a la vez y abrir directamente una división. Los cuadernos anteriores conservan sus historiales independientes. En 0.11.0 las carpetas de la biblioteca admiten nombres libres, subcarpetas y libros. La clasificación académica permanece en el mapa. En 0.12.0 el menú contextual ofrece cambio de nombre, traslado y eliminación. La papelera conserva borradores e historiales y permite restituir una rama sin recuperar elementos retirados en otra operación. El arrastre y el selector comparten las reglas de destino. La vista estructural de LaTeX no equivale a una compilación TeX. Continúan pendientes la evaluación con estudiantes, la importación de proyectos libres y la revisión de fidelidad. A00 conserva pendientes de gobierno.
 
 ### 4.2. Objetivo inmediato
+
+El 29 de diciembre se fijaron dos directrices para simplificar la asistencia y el mapa y acompañar al estudiante por voz y chat. El [recorrido del mentor](../04_DESIGN/CONVERSATIONAL_MENTOR.md) cuenta con una primera implementación por texto. La voz y la validación de la experiencia con estudiantes siguen pendientes. La [auditoría de gteran](../07_VERIFICATION/audits/gteran_2026_12_29/README.md) distingue las ideas visuales de V5 del producto local 0.12.0, que aún utiliza consultas de texto individuales.
+
+La revisión visual toma como referencia las [catorce maquetas del cuaderno, mentor y versiones](../04_DESIGN/notebook_mockups/README.md) en dos temas. La participación automática se ensaya como alternativa al cambio manual entre cuatro preferencias. Los ejemplos son simulaciones independientes del producto. Por indicación del responsable, el mapa será el último frente de rediseño entre las seis capacidades prioritarias.
+
+En [0.15.0](../07_VERIFICATION/COMPOSER_RESULTS.md) la construcción del cuaderno se organiza en Estructuras, Plantillas y Página. En 0.15.1 los accesos pasan a una barra vertical que se abre a la izquierda de la hoja y comienza recogida. El editor acepta arrastre y acciones con clic. El diseño por división, hoja o selección distingue herencia de una columna explícita. Las revisiones con más de dos columnas generales requieren un lector compatible con v8.
+
+En [0.14.2](../07_VERIFICATION/TOOLBAR_RESULTS.md) la barra de escritura muestra la distribución del texto y permite cambiar la familia por párrafo y título. Insertar agrupa las acciones de escritura, estructura, ciencia y recursos. La edición de documentos previos conserva los estilos heredados.
+
+En [0.14.1](../07_VERIFICATION/TYPOGRAPHY_RESULTS.md), el estudiante puede escribir antes de la primera sección, mover un bloque entre secciones de la misma división y eliminar una rama con confirmación. Los títulos en la sintaxis generada por el editor recuperan su presentación al volver de Fuente. Las medidas se introducen directamente. La vista paralela se abre en la barra superior y se cierra en el panel. La aplicación comparte `shelves-v3` con 0.14.0. Usar 0.14.1 para reanudar borradores que contengan las operaciones nuevas.
+
+El [escritorio 0.14.0](../07_VERIFICATION/STYLE_RESULTS.md) recupera la jerarquía visual anterior a 0.13.3. El tamaño, color, peso y alineación de un título se pueden cambiar sin afectar a títulos vecinos. Vista paginada refleja el editor y PDF de Typst muestra lo que se va a publicar.
+
+Desde [0.13.3](../07_VERIFICATION/LAYOUT_RESULTS.md) se puede escribir en una hoja continua o en varias páginas y acercar o alejar el documento sin crear una revisión. Al comparar el texto con la prueba de Typst, ambas vistas comparten escala física de referencia. Se pueden ajustar los paneles laterales y cambiar el tamaño de los títulos por nivel en Typst. El árbol se muestra solo cuando hay títulos navegables. Se puede estudiar en claro u oscuro, consultar al mentor al lado del texto y distinguir la conversación del historial del cuaderno. Auto y las cuatro preferencias orientan cada petición. El usuario revisa el fragmento, puede añadir una cita y autoriza cada envío remoto. La siguiente comprobación observará si puede pedir una pista, detenerse, retomar su razonamiento y discutir una propuesta sin perder el hilo. Queda pendiente decidir cómo representar los turnos de una conversación duradera antes de abordar la voz.
 
 LAB-06 incluye una propuesta sintética real con GPT-5.4 mini, pendiente de decisión y sin envío de apuntes del estudiante. Claude y Gemini conservan adaptadores sin prueba externa. La inferencia sigue siendo opcional y externa. La instalación de modelos locales queda excluida. Consultar [operaciones](../09_OPERATIONS/ENGINEERING_ENVIRONMENT.md).
 
@@ -98,6 +114,8 @@ Se dispone de las siguientes orientaciones expresamente comunicadas por el respo
 - Primera experiencia de seis capacidades con IA transversal en un horizonte orientativo de cuatro semanas.
 - El sistema económico de créditos y la colaboración simultánea quedan excluidos de implementación. Solo se reconsiderarán una vez terminado todo el resto del proyecto y con decisión expresa del responsable (DEC-0017).
 - Autorización para experimentar con escritorio modular local, sin aprobar el conjunto tecnológico definitivo.
+- Proteger el valor educativo de construir estructuras y simplificar los pasos mecánicos y la presentación de controles (DEC-0019).
+- Ofrecer acompañamiento regulable mediante voz en tiempo real y chat escrito (DEC-0020).
 
 Los fundamentos correspondientes se encuentran en `DECISION_LOG.md`.
 

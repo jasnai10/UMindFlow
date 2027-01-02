@@ -2,6 +2,8 @@
 
 **Corte 0.5.0.** Véanse [especificación](../02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md), [casos de contraste](../07_VERIFICATION/SCIENTIFIC_WORKSPACE_REVIEW.md) y [evidencia](../07_VERIFICATION/STUDIO_RESULTS.md). Las elecciones de implementación son experimentales.
 
+Para la evolución posterior de esta experiencia, consultar [escritura y publicación por perfiles](WRITING_PROFILES.md). Se actualizan la barra de edición, las fuentes, la configuración editorial y los recursos. Las observaciones del ensayo inicial se conservan aquí.
+
 ## Una decisión por tarea
 
 Al empezar, una persona puede elegir «Curso» y escribir «Electromagnetismo» una sola vez. Si el título del material es «Ejercicios», puede usar ese título y escribir un nombre de curso distinto. La opción «Cuaderno independiente» evita exigir una clasificación a quien solo quiere empezar a escribir. Los documentos antiguos conservan su posición independiente hasta una decisión explícita.

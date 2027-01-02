@@ -1,0 +1,390 @@
+/* Escritura y navegación */
+:root {
+  --teal: #12645f;
+  --wash: #eef7f6;
+}
+.shell.focus-mode,
+.focus-mode .workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+.focus-mode aside,
+.focus-mode .history {
+  display: none;
+}
+.focus-mode article {
+  width: min(940px, 100%);
+  margin: auto;
+}
+.shell aside header {
+  margin-bottom: 20px;
+}
+.create select,
+.edit-block > select {
+  font: inherit;
+  font-size: 14px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #cad5e4;
+  background: white;
+  border-radius: 8px;
+  color: inherit;
+}
+.organize {
+  font-size: 12px;
+  text-align: left;
+  color: var(--teal);
+  border: 0;
+  background: none;
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+}
+aside .create {
+  margin: 14px 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#book {
+  color: var(--teal);
+  background: var(--wash);
+  border-color: #badfd7;
+}
+.editor-tools {
+  gap: 5px;
+}
+.sheet-actions {
+  gap: 4px 13px;
+  margin: 9px 0 0;
+}
+.sheet-actions .link,
+.add-image {
+  font-size: 12px;
+  font-weight: 550;
+  color: #416080;
+  cursor: pointer;
+}
+.sheet-actions .link:nth-child(2) {
+  color: var(--blue);
+}
+.add-image {
+  position: relative;
+  padding: 5px 0;
+  overflow: hidden;
+}
+.add-image input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  padding: 0;
+}
+.add-image:focus-within {
+  outline: 2px solid #9fbeff;
+}
+.figure {
+  text-align: center;
+  margin: 12px 0;
+}
+.figure img {
+  max-width: 95%;
+  max-height: 390px;
+}
+.figure figcaption {
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.note,
+.edit-block[data-format="note"] {
+  border-left: 3px solid var(--teal);
+  background: var(--wash);
+  padding: 14px;
+  margin: 16px 0;
+  border-radius: 0 8px 8px 0;
+}
+.note strong,
+.edit-block[data-format="note"] > select {
+  color: var(--teal);
+}
+.edit-block {
+  margin: 10px 0;
+}
+.edit-block[data-format="typst"] textarea {
+  font: 14px/1.5 monospace;
+}
+.equation {
+  text-align: center;
+}
+.writing {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.writing:focus-within {
+  border-color: #769ee6;
+  box-shadow: 0 0 0 2px #e5eeff;
+}
+.writing .ProseMirror {
+  min-height: 60px;
+  padding: 13px 16px;
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.writing.blank p:first-child:before {
+  content: "Escribe una explicación…";
+  color: #8494a8;
+  pointer-events: none;
+  position: absolute;
+}
+.writing p {
+  position: relative;
+  margin: 0;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1.72;
+}
+.writing p:not([data-prefix=""]) {
+  padding-left: 1.45em;
+}
+.writing p:not([data-prefix=""]):before {
+  position: absolute;
+  left: 0.3em;
+  content: "•";
+  color: var(--teal);
+  font-weight: bold;
+}
+.visual-tools,
+.quick,
+.map-notebooks form,
+.location-tags {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.visual-tools,
+.quick {
+  margin-top: 5px;
+}
+.visual-tools button,
+.quick button,
+.location-tags button {
+  border: 1px solid var(--line);
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+.visual-tools button {
+  color: #2b4e79;
+}
+.edit-block:has(.visual) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+.visual {
+  display: contents;
+}
+.writing {
+  width: 100%;
+}
+.edit-block:has(.visual) .block-tools {
+  flex: auto;
+}
+.edit-block:has(.visual) .block-tools button {
+  font-size: 12px;
+}
+.equation-tools small {
+  color: var(--muted);
+}
+/* Organización y revisión guiada */
+.lab-form,
+.publication-tools {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.lab-form,
+.lab-form label,
+.map-notebooks {
+  grid-template-columns: minmax(0, 1fr);
+}
+.lab-form .consent {
+  display: flex;
+  cursor: pointer;
+  color: #142f55;
+  font-weight: 600;
+}
+.lab-form .consent input[type="checkbox"] {
+  appearance: auto;
+  accent-color: var(--blue);
+  padding: 0;
+  flex: none;
+}
+.map-notebooks {
+  display: grid;
+  gap: 10px;
+  background: #f3f7fc;
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+.map-notebooks h3 {
+  margin: 0;
+}
+.map-notebooks form :is(input, select) {
+  flex: 1;
+}
+.location-tags > span {
+  display: inline-flex;
+  max-width: 100%;
+}
+.location-tags button {
+  color: var(--teal);
+  overflow-wrap: anywhere;
+}
+.map-body h3 {
+  margin: 3px 0;
+}
+.lab-dialog:has(.publication) {
+  width: min(1200px, 96vw);
+  max-height: 96vh;
+}
+.publication {
+  display: grid;
+  grid-template-columns: 254px minmax(0, 1fr);
+  gap: 20px;
+}
+.publication-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: calc(93vh - 125px);
+  overflow: auto;
+  padding: 3px 6px;
+}
+.publication-tools label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.publication-tools :is(p, span, output) {
+  font-size: 12px;
+}
+.proof {
+  min-width: 0;
+}
+.proof .row {
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.proof button {
+  padding: 4px 12px;
+}
+.folio {
+  height: calc(93vh - 170px);
+  background: #e3e9ef;
+  border-radius: 8px;
+  overflow: auto;
+  display: flex;
+  padding: 12px;
+}
+.folio img {
+  margin: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  box-shadow: 0 2px 8px #21384b22;
+}
+.folio .zoom {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 950px) {
+  .shell:not(.focus-mode) {
+    grid-template-columns: 205px minmax(0, 1fr);
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 162px;
+  }
+  .history {
+    padding: 14px 9px;
+  }
+  .sheet.nested {
+    margin-left: 5px;
+    padding-left: 10px;
+  }
+  .workspace article {
+    padding: 18px 14px;
+  }
+  .row.meta,
+  .sheet-title {
+    flex-wrap: wrap;
+  }
+  .publication {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+}
+
+.editor-heading {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 3;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+.editor-heading h1 {
+  font-size: clamp(22px, 2.15vw, 30px);
+}
+.workspace .history {
+  height: calc(100vh - 2px);
+  overflow: auto;
+  position: sticky;
+  top: 0;
+}
+.sheet,
+.edit-block,
+.add {
+  scroll-margin-top: 118px;
+}
+.sheet :is(textarea, .ProseMirror) {
+  scroll-margin-top: 118px;
+}
+.editor-heading:has(#save:enabled) h1:after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b65a12;
+  margin-left: 12px;
+}
+.map-outline > button {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.map-outline {
+  max-height: 210px;
+  overflow: auto;
+}
+.map-outline summary,
+.new-collection summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 550;
+  font-size: 14px;
+}
+.new-collection[open] summary {
+  margin-bottom: 8px;
+}
+@media (max-height: 620px) {
+  .editor-heading {
+    position: static;
+  }
+}

@@ -1,0 +1,122 @@
+.color-palette {
+  flex: none;
+  display: inline-flex;
+}
+.desk .color-palette button.palette-trigger {
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  display: grid;
+  place-content: center;
+  gap: 1px;
+  padding: 0;
+  font: 700 16px/1 var(--font);
+  border: 0;
+  border-radius: 6px;
+}
+.desk .color-palette button.palette-trigger[aria-expanded="true"] {
+  background: var(--tint);
+  color: var(--purple);
+}
+.color-palette i {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #75778a55;
+}
+.color-palette .palette-trigger i {
+  height: 4px;
+  border-radius: 2px;
+}
+.palette-popover {
+  position: fixed;
+  inset: auto;
+  z-index: 20;
+  margin: 0;
+  width: min(228px, 100vw - 16px);
+  max-height: calc(100vh - 16px);
+  padding: 9px;
+  background: var(--canvas);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shade);
+  overflow: auto;
+}
+.desk .color-palette .palette-popover :is(button, .palette-custom) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 5px;
+  gap: 9px;
+  font: 500 13px/1.4 var(--font);
+  border-radius: 6px;
+  border: 0;
+  color: var(--text);
+  cursor: pointer;
+  background: transparent;
+}
+.palette-auto i {
+  background: var(--ink);
+}
+.palette-auto[aria-pressed="true"]::after {
+  content: "✓";
+  margin-left: auto;
+  color: var(--purple);
+}
+.palette-swatches {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  row-gap: 2px;
+  padding: 8px 0;
+  margin-block: 4px;
+  border-block: 1px solid var(--line);
+}
+.desk .color-palette .palette-popover .palette-swatches button {
+  height: 25px;
+  padding: 0;
+  justify-content: center;
+}
+.palette-swatches button:is([aria-pressed="true"], :hover) i {
+  outline: 2px solid var(--purple);
+  outline-offset: 1px;
+}
+.desk .color-palette .palette-popover .palette-custom {
+  position: relative;
+  background: transparent;
+}
+.desk .color-palette .palette-popover .palette-custom input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.palette-custom::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #e73a5a,
+    #f6ae30,
+    #40b361,
+    #3587ee,
+    #8847e4,
+    #e73a5a
+  );
+}
+.desk
+  .color-palette
+  .palette-popover
+  :is(.palette-auto, .palette-custom):is(:hover, :focus-within) {
+  background: var(--hover);
+  color: var(--purple);
+}

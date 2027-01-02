@@ -99,3 +99,65 @@ Desde la raíz documental, con la aplicación anterior cerrada y las revisiones 
 Para solicitar IA externa de forma opcional, configurar únicamente el proveedor elegido conforme a la guía `implementation/docs/DEVELOPMENT.md`. El adaptador de OpenAI solicita `gpt-5.4-mini`. La [prueba registrada](../07_VERIFICATION/LAB10_12_RESULTS.md) utilizó una sola propuesta sintética con autorización. Se mantienen el límite del fragmento, la decisión de enviar y el control manual de la propuesta. No se necesitan claves para estudiar ni restaurar.
 
 En **Copias y recuperación**, guardar el archivo `.umf` en Descargas, revisar el resumen y conservarlo en un lugar seguro. La copia carece de cifrado y autenticación. Contiene el contenido académico, las consultas y sus fragmentos. Utilizar solo archivos de confianza. Para recuperar, colocar la copia en Descargas con su nombre original, actualizar la lista y restaurar. El espacio se crea bajo `recovered/<uuid>/` en el directorio de datos. Una nueva ventana permite inspeccionarlo. Si se rechaza una copia dañada, conservar el original y buscar una copia anterior. La aplicación mantiene las figuras sin referencia.
+
+## Paso a 0.8.0
+
+Con las revisiones guardadas y las versiones anteriores cerradas, ejecutar `./implementation/target/writer/umf-desktop` desde la raíz documental. La primera apertura crea `writer/lab.sqlite` a partir de `lab12/lab.sqlite` si existe, o del espacio anterior disponible. La aplicación original y su copia evolucionan por separado. Se mantiene el mismo mecanismo de recuperación por archivo.
+
+Para el proyecto paginado se necesitan Typst y Poppler locales. La lectura estructural de LaTeX permite preparar fuentes para una distribución TeX externa. La carpeta de proyecto incluye los medios originales completos, incluso si en el cuaderno se reproduce solo un intervalo. Revisarla antes de compartirla. La copia privada incluye los medios y el historial. No está cifrada.
+
+## Paso a 0.9.0
+
+Guardar las revisiones y cerrar la versión anterior. Desde la raíz documental, iniciar `./implementation/target/library/umf-desktop`. El [registro de verificación](../07_VERIFICATION/LIBRARY_RESULTS.md) identifica también el paquete para Ubuntu. La instalación en contenedor es independiente del escritorio personal.
+
+La primera apertura crea `library/lab.sqlite` en el directorio de datos de U-MindFlow. Si existe `writer/lab.sqlite` se copia desde allí. A falta de esa base se busca en los espacios previos. Comprobar el último cuaderno y el historial antes de continuar. Las dos bases conservan cambios independientes desde la copia. No intercambiar manualmente sus archivos. Las copias de recuperación siguen sin cifrado.
+
+Para comprobar Typst abrir **Código fuente**, crear un archivo en una carpeta y elegir **Incluir en main**. Esperar a que termine la composición y usar **PDF ↓** para obtener ese resultado. **Libro y PDF** aplica la plantilla de lectura a los bloques del cuaderno. La exportación del proyecto incluye archivos auxiliares aunque no se hayan usado en la página. Revisarlos antes de compartir. Los cambios posteriores en esa carpeta exportada quedan fuera del cuaderno.
+
+## Paso a 0.10.0
+
+Guardar las revisiones de 0.9.0 y cerrar la aplicación. Desde la raíz documental, ejecutar `./implementation/target/folio/umf-desktop`. El [registro de la versión](../07_VERIFICATION/FOLIO_RESULTS.md) identifica el paquete Ubuntu y su ejecutable. Las pruebas de instalación se realizaron en contenedores separados del equipo personal.
+
+Si aún no existe `folio/lab.sqlite`, la primera apertura copia `library/lab.sqlite` o, en su ausencia, la primera base compatible anterior. Los cambios posteriores en una versión no se sincronizan con la otra. Verificar el último cuaderno, los archivos y el historial. No sustituir manualmente bases ni combinar los cuadernos anteriores de manera automática. La copia de recuperación del espacio contiene datos privados sin cifrar.
+
+Usar **+** en un cuaderno para crear una división y **Nuevo cuaderno** para tener historiales separados. **Guardar revisión** registra todas las divisiones. Las plantillas, la vista de páginas y el proyecto que se publica pertenecen solo a la división visible. Para una copia completa usar **Copias y recuperación**.
+
+## Paso a 0.10.1
+
+Guardar los cambios y cerrar la aplicación anterior. Ejecutar `./implementation/target/tree/umf-desktop` desde la raíz documental. Los [resultados de 0.10.1](../07_VERIFICATION/TREE_RESULTS.md) identifican el paquete y las pruebas. Al pasar desde 0.10.0 se sigue trabajando en `folio/lab.sqlite`. Al pasar directamente desde 0.9.0 la primera apertura sin `folio/lab.sqlite` sigue el procedimiento de copia anterior.
+
+Comprobar el recuento de cuadernos. La flecha de cada libro permite consultar sus divisiones. Pulsar una de ellas abre su texto y su índice. Una carpeta con el nombre del curso puede agrupar varios libros de versiones anteriores. Cada uno mantiene su historial. El botón **+** del libro crea una división dentro de él.
+
+## Paso a 0.11.0
+
+Guardar el trabajo y cerrar la aplicación anterior. Desde la raíz documental ejecutar `./implementation/target/shelves/umf-desktop`. La primera apertura crea `shelves/lab.sqlite` a partir de una copia del espacio `folio` si existe, o del primer espacio anterior compatible. La versión anterior y la nueva mantienen cambios independientes después de esa copia. Ver [resultados y artefactos](../07_VERIFICATION/FOLDERS_RESULTS.md).
+
+Comprobar el recuento de libros y abrir los cuadernos utilizados recientemente. Se mantienen como carpetas las agrupaciones inequívocas con varios cuadernos, excluyendo los libros con varias clasificaciones activas. Los demás libros aparecen en el primer nivel. Sus vínculos académicos permanecen en el mapa.
+
+Para colocar la carpeta existente «Electromagnetismo» en «Física», crear «Física» en el primer nivel. En la fila de la carpeta «Electromagnetismo» abrir **•••**, elegir «Física» en **Dentro de** y guardar. Si un libro tiene el mismo nombre, el lápiz junto al título del editor permite renombrarlo de manera independiente.
+
+## Paso a 0.12.0
+
+Guardar el trabajo y cerrar la aplicación anterior. Desde la raíz documental ejecutar `./implementation/target/shelves-v2/umf-desktop`. Cuando falta `shelves-v2/lab.sqlite`, la aplicación copia el espacio `shelves` de 0.11.0 si existe o busca el anterior en el orden indicado en el [estado del proyecto](../00_GOVERNANCE/PROJECT_STATE.md). La base original se conserva. Las modificaciones posteriores en la versión anterior no se sincronizan con la nueva. Ver [resultados y artefactos](../07_VERIFICATION/TRASH_RESULTS.md).
+
+Para anidar «Electromagnetismo» en «Física», arrastrar el nombre de la carpeta a la fila «Física» o usar **••• → Mover a…**. Al mantener el puntero sobre un destino cerrado se despliega el contenido. **Sin carpeta** en la cabecera permite devolver el elemento al primer nivel.
+
+Para recuperar una eliminación, abrir **Papelera** en la biblioteca. Elegir la entrada por nombre, fecha y contenido. Comprobar el destino y pulsar **Restaurar carpeta** o **Restaurar cuaderno**. Si falta la ubicación de origen se ofrece el primer nivel. Los elementos que se retiraron por separado tienen entradas propias. Las copias del espacio incluyen la papelera. Esta versión conserva los datos retirados en disco.
+
+## Paso a 0.13.3
+
+Guardar el trabajo y cerrar la ventana anterior. Desde la raíz documental ejecutar `./implementation/target/layout/umf-desktop`. El [informe de verificación](../07_VERIFICATION/LAYOUT_RESULTS.md) identifica el paquete y las capturas de ejemplo.
+
+La versión 0.13.3 abre la misma base `shelves-v2/lab.sqlite` que 0.12.0, 0.13.0, 0.13.1 y 0.13.2. No se crea una biblioteca independiente al cambiar de ejecutable. Conviene conservar una copia del espacio antes de alternar versiones. El tema y la distribución de los paneles se recuerdan en el escritorio. Un doble clic o Intro en un separador restablece su posición. La vista y el zoom se recuerdan localmente por cuaderno y división. Las consultas remotas siguen requiriendo una credencial disponible en el proceso y autorización para cada envío.
+
+## Paso a 0.14.1
+
+Guardar la revisión y cerrar el proceso anterior. La biblioteca de 0.14.0 se abre en el mismo espacio `shelves-v3` sin migración SQL. Evitar alternar versiones porque 0.14.0 no reconoce los borradores con eliminación de secciones o movimientos entre ellas. Desde versiones anteriores sigue vigente la copia indicada abajo.
+
+Desde la raíz documental se ejecuta `./implementation/target/typography/umf-desktop`. Para comprobar el paquete, la galería y sus límites consultar el [informe](../07_VERIFICATION/TYPOGRAPHY_RESULTS.md). La composición del proyecto Typst utiliza las familias Noto Serif y Lato de las carpetas del sistema de Ubuntu cuando existen. Si faltan puede variar la distribución de líneas.
+
+## Paso a 0.14.0
+
+Guardar el trabajo, conservar una copia y cerrar la versión anterior. Desde la raíz documental ejecutar `./implementation/target/styles/umf-desktop`. Ver la identificación del [ejecutable y su paquete](../07_VERIFICATION/STYLE_RESULTS.md).
+
+En el primer arranque, si falta `shelves-v3/lab.sqlite`, se busca una biblioteca local cerrada dando prioridad a `shelves-v2`. El origen se elige por versión del directorio y se conserva. La copia necesita espacio libre y soporte para enlaces físicos. Comprobar que se vean los cuadernos y revisiones esperados antes de continuar. Las dos bibliotecas evolucionan por separado. Volver a 0.13.3 abre el estado anterior, sin las escrituras de 0.14.0. Los espacios recuperados mantienen una ruta compartida. Después de editar una recuperación con 0.14.0, abrirla con esa versión para que pueda leer los estilos y borradores nuevos.

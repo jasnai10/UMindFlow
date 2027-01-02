@@ -1,0 +1,245 @@
+.inquiry {
+  display: grid;
+  grid-template-columns: minmax(240px, 38%) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 46px);
+  align-items: start;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.origin {
+  background: #f3f7fc;
+  padding: 22px;
+  border-radius: 14px;
+}
+.inquiry h3,
+.inquiry p {
+  margin: 6px 0 14px;
+}
+.inquiry h4 {
+  margin: 18px 0 0;
+  font-size: 14px;
+}
+.inquiry small,
+.inquiry .qualifier,
+.contrast > p,
+.contrast-end label {
+  color: var(--muted);
+  font-size: 14px;
+}
+.inquiry details {
+  margin: 12px 0;
+}
+.inquiry summary {
+  font-size: 14px;
+  color: var(--blue);
+  cursor: pointer;
+  font-weight: 600;
+}
+.inquiry .back-attempt {
+  margin-top: 14px;
+  color: var(--blue);
+  width: 100%;
+}
+.contrast,
+.contrast fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.contrast > legend {
+  font-weight: 700;
+  font-size: 21px;
+}
+.contrast fieldset legend {
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+.contrast fieldset div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.contrast label {
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.contrast label:has(:checked) {
+  background: #eaf1ff;
+  color: #154499;
+  border-color: #769bea;
+}
+.contrast input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.foundation {
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+}
+.contrast-end textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  min-height: 68px;
+  margin: 6px 0 12px;
+  padding: 10px;
+}
+.contrast-end .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.contrast-end select {
+  max-width: 100%;
+}
+.finding {
+  margin: 10px 0 16px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #edf8f6;
+}
+.finding[data-outcome="inconclusive"] {
+  background: #f5f6fa;
+}
+.finding blockquote {
+  margin: 12px 0;
+  padding: 4px 14px;
+  border-left: 3px solid #509084;
+  white-space: pre-wrap;
+}
+.interpretation:focus {
+  outline: none;
+}
+.study-grid .explore {
+  margin: 6px 0 16px;
+  background: #edf3ff;
+  color: #1246a5;
+}
+@media (max-width: 780px) {
+  .inquiry {
+    grid-template-columns: 1fr;
+  }
+}
+aside .archive-link {
+  border: none;
+  background: transparent;
+  color: var(--teal);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 0;
+}
+.archives {
+  line-height: 1.5;
+}
+.archives p {
+  margin: 4px 0 14px;
+}
+.archives fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.archives small {
+  display: block;
+  color: var(--muted);
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.archives .row {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.archives select {
+  padding: 10px;
+  border-radius: 8px;
+  font: inherit;
+  max-width: 100%;
+}
+.archive-action,
+.archive-result {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #f3f6fd;
+}
+.archive-result {
+  background: var(--wash);
+  margin-top: 12px;
+}
+.archives h3 {
+  margin: 20px 0 6px;
+}
+#draft-status {
+  font-size: 14px;
+  color: var(--teal);
+}
+dialog:has(.answer) {
+  width: min(810px, 94vw);
+}
+.answer-meta,
+.answer-reason {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.answer .answer-question {
+  margin: 4px 0;
+  border-left: 3px solid #8eaddd;
+  padding: 3px 12px;
+  line-height: 1.55;
+}
+.answer-content {
+  line-height: 1.68;
+  padding: 18px 24px;
+  margin: 12px 0;
+  color: #162945;
+}
+.answer-content ul {
+  padding-left: 22px;
+  margin: 10px 0;
+}
+.answer-content li + li {
+  margin-top: 10px;
+}
+.answer-content .text {
+  white-space: pre-wrap;
+  margin: 4px 0;
+}
+.answer-content .equation {
+  padding: 10px 0;
+  background: transparent;
+  color: #133768;
+}
+.answer details code {
+  display: block;
+  font-size: 12px;
+  margin: 8px 0;
+  color: var(--muted);
+}
+/* WebKit puede componer los indicadores de desplazamiento encima de un diálogo modal. */
+.shell:has(dialog[open]) :is(aside, main, .index-nav, .history) {
+  scrollbar-width: none;
+}
+.shell:has(dialog[open])
+  :is(aside, main, .index-nav, .history)::-webkit-scrollbar {
+  display: none;
+}
+.archives small,
+.inquiry small {
+  font-family: inherit;
+}
+.inquiry .origin {
+  font-size: 15px;
+}
+.inquiry .origin .text {
+  white-space: pre-wrap;
+}

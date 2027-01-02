@@ -1,8 +1,24 @@
 # Perfil experimental de integración
 
+La [propuesta de inicio y preparación del estudio](study_mockups/README.md) parte de la [auditoría de 0.15.1](../07_VERIFICATION/audits/study_2026_12_30/README.md). Incluye una [maqueta interactiva](study_mockups/index.html) y un [álbum comentado](study_mockups/review.pdf) con materiales sintéticos. Pendiente de validación e implementación en el escritorio.
+
 Decisiones provisionales del 22 de diciembre de 2026. Este documento delimita el laboratorio. Los [ejemplos de intercambio](../03_ARCHITECTURE/application/COMMUNICATION_AND_CONTRACTS.md) describen también operaciones posteriores. El esquema ejecutable local se conserva en el repositorio de implementación, bajo `contracts/schemas/b00.schema.json`, con muestras compartidas y tipos TypeScript generados.
 
 Consultar el [diseño del editor científico](SCIENTIFIC_EDITOR.md) para la interacción y los límites de la versión 0.5.0.
+
+El [diseño del mentor y el mapa](CONVERSATIONAL_MENTOR.md) desarrolla DEC-0019 y DEC-0020. Describe recorridos propuestos para estudiar, conversar y construir relaciones. Los contratos experimentales que siguen conservan su alcance original.
+
+Las [maquetas del cuaderno y del mentor](notebook_mockups/README.md) muestran catorce escenas en claro y oscuro. El [álbum navegable](notebook_mockups/review.pdf) permite comparar ambos temas. Se priorizan el cuaderno, la participación del mentor y la continuidad del historial. El rediseño del mapa queda para el final de las seis capacidades prioritarias.
+
+La [revisión 0.14.1](../07_VERIFICATION/TYPOGRAPHY_RESULTS.md) reúne la reorganización directa, la entrada manual de medidas y la composición de títulos en Typst. Ver el [recorrido de escritura](WRITING_PROFILES.md).
+
+La [revisión 0.14.0](../07_VERIFICATION/STYLE_RESULTS.md) recupera la presentación anterior a 0.13.3 en Visual, añade formato por título y separa la paginación del cuaderno de la prueba de imprenta. Ver el [recorrido de escritura](WRITING_PROFILES.md).
+
+La [revisión 0.13.3](../07_VERIFICATION/LAYOUT_RESULTS.md) acerca las proporciones de Visual a Typst y permite ajustar el espacio de trabajo con el teclado o el ratón.
+
+El [cuaderno 0.13.2](../07_VERIFICATION/PAPER_RESULTS.md) incorpora navegación automática según el contenido y dos vistas de escritura con escala independiente de la publicación.
+
+El [escritorio ajustado a las maquetas](../07_VERIFICATION/DESKTOP_RESULTS.md) se puede probar en 0.13.1. Incluye los tres [perfiles de escritura](WRITING_PROFILES.md), la conversación por texto y la consulta de revisiones. Los estados de voz siguen en las maquetas.
 
 ## Frontera y versión
 
@@ -135,3 +151,7 @@ El indicador del editor pasa de guardando a protegido cuando SQLite confirma la 
 ### Navegación y escritura
 
 El catálogo inicia con títulos y cabeceras. La entrada al mapa añade los títulos y el texto de búsqueda de secciones vigentes. Una página trae como máximo 50 relaciones. Se mantienen la pertenencia múltiple y los filtros al paginar. La lectura de párrafos, la asistencia, la edición visual y la composición reconocen fórmulas centradas de varias líneas. La edición conserva los delimitadores originales. Ver [casos y limitaciones](../07_VERIFICATION/LAB10_12_RESULTS.md).
+
+## Cuaderno científico
+
+[Perfiles de escritura, composición y conservación de la fuente](WRITING_PROFILES.md) recoge la dirección posterior a LAB-12, el flujo de creación de volúmenes, el texto libre y la distinción entre archivos, índice y publicación. La versión 0.10.0 incorpora divisiones por cuaderno, columnas por párrafo, plantillas opcionales y vista de páginas junto al texto. En 0.10.1 cada cuaderno despliega sus propias divisiones en la biblioteca. En 0.11.0 la biblioteca incluye carpetas opcionales que el estudiante organiza independientemente del mapa. En 0.12.0 el menú y el arrastre operan sobre carpetas o cuadernos. La papelera permite restaurar ramas completas. El índice del documento y el árbol de archivos conservan sus funciones.

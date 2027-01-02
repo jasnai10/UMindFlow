@@ -1,0 +1,376 @@
+/* El papel y sus márgenes pertenecen a la vista. La barra, el árbol y la prueba
+   tipográfica conservan su escala propia. */
+.desk .workspace > article:has(.paper-stage) {
+  padding-bottom: 0;
+  background: #eff1f6;
+}
+:root[data-theme="dark"] .desk .workspace > article:has(.paper-stage) {
+  background: #101119;
+}
+.paper-stage {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.paper-document {
+  position: relative;
+  --document-width: calc(
+    var(--page-width) * var(--zoom) + 2 * var(--paper-gap)
+  );
+  width: var(--document-width);
+  height: calc(var(--paper-height, 0px) * var(--zoom) + 2 * var(--paper-gap));
+  margin-inline: auto;
+  overflow: clip;
+}
+.paper-stack {
+  position: absolute;
+  inset: var(--paper-gap) auto auto var(--paper-gap);
+  width: var(--page-width);
+  transform: scale(var(--zoom));
+  transform-origin: top left;
+  isolation: isolate;
+}
+.paper-document[data-view="continuous"] .paper-stack {
+  min-height: calc(
+    (var(--height) - var(--tools-height) - 2 * var(--paper-gap)) / var(--zoom)
+  );
+}
+.paper-document[data-view="paged"] .paper-stack {
+  min-height: var(--page-bottom);
+}
+.paper-leaf {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border: 1px solid #d0d4de;
+  background: var(--canvas);
+  box-shadow:
+    0 2px 6px #1623420b,
+    0 8px 20px #29345808;
+  z-index: -1;
+}
+:root[data-theme="dark"] .paper-leaf {
+  border-color: #404456;
+  box-shadow: 0 3px 16px #0003;
+}
+.paper-leaf span {
+  position: absolute;
+  color: var(--muted);
+  bottom: calc(var(--paper-inset) * 0.32);
+  left: 50%;
+  font: 12px var(--font);
+  user-select: none;
+}
+.paper-flow {
+  padding: var(--paper-inset) var(--paper-pad);
+  display: flow-root;
+}
+/* El atributo de estilo de cada párrafo solo fija las excepciones locales.
+   Los encabezados, las figuras y las tablas conservan el ancho de la hoja. */
+.paper-flow .ProseMirror > p,
+.paper-flow [data-block-index] > :is(.text, .marked-line) {
+  column-count: var(--page-columns);
+  column-gap: 0.95em;
+  column-fill: balance;
+  overflow-wrap: anywhere;
+}
+.desk
+  .paper-flow
+  .writing
+  .ProseMirror
+  > p[data-columns]:not([data-columns="1"]),
+.paper-flow:not([data-columns="1"]) .ProseMirror > p[data-inherit-columns] {
+  column-rule: 1px solid var(--line);
+  hyphens: auto;
+}
+.paper-flow > :is(.writing-surface, .document-body) {
+  display: flex;
+  flex-direction: column;
+}
+.desk
+  .workspace
+  article
+  .paper-flow
+  :is(.writing-surface, .document-body)
+  > .sheet,
+.desk .workspace article .paper-flow .add {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+.desk .workspace article .paper-flow .sheet {
+  display: flow-root;
+}
+.desk .workspace article .paper-flow .sheet:not(:last-of-type) {
+  padding-bottom: 42px;
+}
+.desk .workspace article .paper-flow :is(.sheet, [data-block-index][tabindex]) {
+  scroll-margin: calc(var(--tools-height) + 26px) 0 30px;
+}
+.desk .paper-flow [data-block-index] {
+  display: flow-root;
+}
+.desk .paper-flow [data-block-index]:focus {
+  outline: none;
+}
+.desk .paper-flow [data-block-index]:focus-visible :is(textarea, h3, h4, h5) {
+  box-shadow: -3px 0 var(--violet);
+}
+.desk .paper-flow .writing .ProseMirror {
+  display: flow-root;
+}
+.desk
+  .paper-flow
+  .sheet:only-of-type:not(:has(.sheet-title))
+  > div:only-child
+  .edit-block
+  .ProseMirror {
+  min-height: 31px;
+}
+.desk
+  .paper-flow
+  .sheet:only-of-type:not(:has(.sheet-title))
+  > div:only-child
+  .edit-block
+  .writing.blank
+  .ProseMirror {
+  min-height: min(32vh, calc(var(--page-width) * 0.7));
+}
+.desk .paper-flow .sheet-title {
+  overflow-wrap: anywhere;
+}
+.desk .paper-flow .sheet .figure img {
+  max-height: min(550px, var(--page-width));
+}
+.desk .desk-status #paper-control-host:empty {
+  display: none;
+}
+.desk .desk-status #paper-control-host {
+  flex: none;
+  min-width: 0;
+  overflow: visible;
+}
+.desk .paper-controls,
+.desk .paper-controls label {
+  margin: 0;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  color: var(--muted);
+  font: inherit;
+}
+.desk .paper-controls :is(select, button) {
+  cursor: pointer;
+  margin: 0;
+  border: 0;
+  border-radius: 4px;
+  color: var(--text);
+  background: transparent;
+  height: 24px;
+  min-height: 0;
+  width: auto;
+  padding: 1px 2px;
+  font: inherit;
+}
+.desk .paper-controls select {
+  appearance: none;
+  cursor: pointer;
+  padding-inline: 6px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.desk .paper-controls option {
+  color: var(--text);
+  background: var(--canvas);
+}
+.desk .paper-controls button {
+  font: 17px/1 var(--font);
+  width: 24px;
+}
+.desk .paper-controls button:disabled {
+  opacity: 0.4;
+}
+.desk .paper-controls :is(select, button):hover:enabled {
+  color: var(--purple);
+  background: var(--pale);
+}
+.desk .paper-controls {
+  margin-right: 6px;
+}
+@media (max-width: 1050px) {
+  .desk .desk-status:has(.paper-controls) {
+    padding-inline: 10px;
+    gap: 4px;
+  }
+  .desk .paper-controls {
+    margin-right: 0;
+  }
+  .desk .paper-controls label svg {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .desk .desk-status:has(.paper-controls) .status-format {
+    font-size: 0;
+  }
+  .desk .desk-status:has(.paper-controls) .format-choice {
+    font-size: 12px;
+  }
+  .desk .desk-status:has(.paper-controls) .library-route {
+    flex-shrink: 0;
+    max-width: 30%;
+  }
+  .desk .paper-controls select {
+    padding-inline: 0;
+  }
+}
+
+/* El extremo derecho coincide con el límite del texto, a la altura del rótulo. */
+.desk .workspace .item-actions {
+  position: absolute;
+  right: 0;
+  top: -4px;
+  display: inline-flex;
+  color: var(--muted);
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: var(--canvas);
+  z-index: 1;
+  transform-origin: top right;
+  transform: scale(clamp(0.72, calc(1 / var(--zoom, 1)), 1));
+}
+.desk .workspace .block-movement {
+  top: 1px;
+}
+.desk .paper-flow .writing-surface:focus {
+  outline: none;
+}
+/* Reservar la misma franja en edición y lectura para evitar que controles
+   y contenido se superpongan, incluso con títulos largos o centrados. */
+.desk .paper-flow .writing-surface .edit-block[data-content] {
+  margin-top: 30px;
+}
+.desk .paper-flow .sheet-title:has(+ [data-block-index] [data-content]) {
+  margin-bottom: 0;
+}
+.desk .paper-flow .writing-surface .edit-block[data-format^="h"] textarea {
+  margin-top: 0;
+}
+.desk .paper-flow .edit-block .block-movement {
+  top: -30px;
+}
+.desk .workspace .item-actions button {
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin: 0;
+  font: 17px/1 var(--font);
+  border: 0;
+  border-radius: 5px;
+  color: var(--text);
+  background: transparent;
+}
+.desk .workspace .item-actions button:disabled {
+  opacity: 0.32;
+}
+.desk .workspace .item-actions button:is(:hover, :focus-visible):enabled {
+  background: var(--aside);
+  color: var(--purple);
+}
+.desk
+  .workspace
+  .item-actions
+  :is(.trash-section, .trash-block):is(:hover, :focus-visible):enabled {
+  color: var(--danger, #ba354c);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+#confirm-delete-section {
+  color: white;
+  background: #ad2743;
+  border-color: #ad2743;
+}
+.desk .live-preview .mirror-body {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  background: #eff1f6;
+}
+:root[data-theme="dark"] .desk .live-preview .mirror-body {
+  background: #101119;
+}
+.desk .workspace .printed-title {
+  text-align: center;
+  font: 700 22pt/1.25 var(--paper-font);
+  color: var(--ink);
+  margin-bottom: 1em;
+  overflow-wrap: anywhere;
+}
+.paper-leaf :is(.page-header, .page-footer) {
+  position: absolute;
+  left: var(--paper-pad);
+  right: var(--paper-pad);
+  font: 9pt/1.15 var(--paper-font);
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+.page-header {
+  top: calc(var(--paper-inset) * 0.42);
+  transform: translateY(-50%);
+}
+.page-footer {
+  bottom: calc(var(--paper-inset) * 0.42);
+  transform: translateY(50%);
+}
+.desk .live-preview .source-strip select.page-output {
+  appearance: auto;
+  border: none;
+  padding: 0;
+  margin-right: auto;
+  background: transparent;
+  width: 124px;
+  flex: 0 1 124px;
+  min-width: 72px;
+  color: var(--ink);
+  font: 600 13px var(--font);
+  cursor: pointer;
+}
+.desk .live-preview #mirror-control-host {
+  font: 12px var(--font);
+  margin-left: auto;
+}
+.desk .live-preview #mirror-control-host .paper-controls {
+  gap: 0;
+  margin-right: 0;
+}
+.desk .live-preview #mirror-control-host select {
+  font: 12px var(--font);
+  padding: 0;
+  max-width: 106px;
+}
+.desk .live-preview #mirror-control-host button {
+  min-width: 22px;
+}
+.desk .live-preview .mirror-body .paper-scrollbar {
+  margin-top: -18px;
+}
+.desk .live-preview .mirror-body:has(.paper-scrollbar) .paper-document {
+  margin-bottom: 18px;
+}
+.desk .live-preview .mirror-body .paper-flow {
+  user-select: none;
+}
+.desk .mirror-body .writing-surface .writing.blank p:first-child:before {
+  visibility: hidden;
+}
+.desk .mirror-body textarea::placeholder {
+  color: transparent;
+}

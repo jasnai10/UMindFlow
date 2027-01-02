@@ -18,6 +18,16 @@ Alternar el orden de dos actividades equivalentes entre participantes. Una se ha
 4. Publicar para un docente y señalar qué incluiría una copia personal. Reabrir el trabajo después de una interrupción y localizar la duda por el esquema o el mapa.
 5. En otra sesión plantear una variante con condiciones diferentes. Registrar la explicación del participante y la asistencia utilizada independientemente de la apariencia del documento.
 
+## Tarea adicional de biblioteca y proyecto
+
+Pedir una primera nota sin título impreso y dos volúmenes del mismo curso. Observar si se distingue el curso de la disciplina y de cada volumen sin instrucciones. Proponer un cambio de tema dentro de un párrafo y otro que deba aparecer en el índice. En la variante con Typst pedir un apéndice en un archivo separado y una figura en otra carpeta. Antes de descargar el PDF, preguntar qué texto, imagen y título espera ver. Registrar dudas al elegir la salida, intentos fallidos y tiempo hasta el primer párrafo.
+
+## Estructurar y operar la herramienta
+
+En la tarea del mapa, dejar que la persona decida cómo ordenar dos ideas y explique, si lo desea, qué gana con esa organización. Observar qué campos repite, qué controles distraen y si una sugerencia se adelanta a una decisión que quería tomar a solas. Preguntar al terminar «¿Qué parte volverías a hacer en papel porque te ayudó a pensar?» y «¿Qué parte hiciste solo porque te lo pedía la aplicación?».
+
+Registrar por separado la deliberación sobre el tema, el aprendizaje de la herramienta y los pasos mecánicos. Una sesión más corta puede haber eliminado una oportunidad de razonar. Comparar la autonomía percibida y la posibilidad de cambiar de criterio junto con el tiempo. Ver los [recorridos propuestos](../04_DESIGN/CONVERSATIONAL_MENTOR.md).
+
 ## Observaciones y decisiones
 
 | Observar | Cómo registrar | Qué cambiar si hay dificultades |

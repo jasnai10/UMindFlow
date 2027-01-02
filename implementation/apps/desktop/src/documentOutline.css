@@ -1,0 +1,128 @@
+/* Las guías siguen cada rama de la división, incluidos sus encabezados locales. */
+.desk .document-outline {
+  --step: 15px;
+}
+.desk .document-outline.full {
+  --step: 22px;
+}
+.desk .document-outline .branch {
+  align-items: center;
+}
+.desk .document-outline .branch::before {
+  content: "";
+  align-self: stretch;
+  flex: 0 0 calc(var(--step) * var(--ancestors));
+  background: linear-gradient(
+      to right,
+      transparent 9px,
+      var(--edge) 9px 10px,
+      transparent 10px
+    )
+    0 0 / var(--step) 100%;
+}
+.desk .document-outline .branch :is(.leaf, .fold) {
+  display: grid;
+  place-items: center;
+  flex: 0 0 20px;
+}
+.desk .document-outline .branch button.fold {
+  position: static;
+  width: 20px;
+  padding: 0;
+  height: 27px;
+  opacity: 1;
+  color: var(--muted);
+  background: transparent;
+}
+.desk .document-outline .branch button.fold:hover {
+  background: var(--tint);
+  color: var(--purple);
+}
+.desk .index-nav .document-outline .branch .jump {
+  padding: 6px 5px 6px 2px;
+  line-height: 1.4;
+}
+.desk .index-nav .document-outline .branch .jump small {
+  min-width: 0;
+  margin-right: 7px;
+  flex-shrink: 0;
+}
+.desk .index-nav .document-outline .branch.selected {
+  background: var(--tint);
+  box-shadow: none;
+  border-radius: 7px;
+}
+.desk .document-outline.full .branch {
+  border-color: var(--line);
+}
+.desk .document-outline.full .branch .jump {
+  color: var(--text);
+}
+.desk .document-outline.full .branch.selected,
+.desk .document-outline .branch:hover {
+  background: var(--hover);
+}
+
+.desk .index-nav .structure-root {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  color: var(--purple);
+  background: var(--pale);
+  border-radius: 7px;
+  font: 14px/1.35 var(--font);
+  margin-bottom: 3px;
+}
+.desk .index-nav .structure-root strong {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.desk .index-nav .structure-root svg {
+  flex: none;
+}
+.desk .index-nav .document-outline {
+  margin-left: 15px;
+  border-left: 1px solid var(--edge);
+}
+.desk .index-nav .document-outline .branch .jump span {
+  min-width: 0;
+}
+@media (max-height: 720px) {
+  .desk
+    .library-scroll:has(.index-nav details[open])
+    .library-panel
+    > .library {
+    max-height: calc(27vh - 35px);
+  }
+  .desk .index-nav .structure-root {
+    padding-block: 5px;
+  }
+}
+
+/* La biblioteca y la estructura comparten la altura que dejan sus cabeceras.
+   Si hay pocos cuadernos, el espacio disponible pasa al árbol del documento. */
+@supports (height: 1cqh) {
+  .desk .library-scroll:has(.index-nav details[open]) {
+    display: flex;
+    flex-direction: column;
+    container-type: size;
+  }
+  .desk
+    .library-scroll:has(.index-nav details[open])
+    .library-panel
+    > .library {
+    max-height: calc(46cqh - 44px);
+  }
+  .desk .library-scroll .index-nav:has(details[open]) {
+    flex: 1;
+    margin-bottom: 0;
+    container-type: size;
+  }
+  .desk .library-scroll .index-nav .document-outline {
+    max-height: calc(100cqh - 82px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}

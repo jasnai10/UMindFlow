@@ -1,0 +1,3198 @@
+[
+  {
+    "operation": "open_workspace",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "open-1",
+        "workspaceId": "w1"
+      }
+    }
+  },
+  {
+    "operation": "open_workspace",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "workspaceId": "w1",
+        "schemaVersion": 1,
+        "notebookIds": [
+          "nb-1"
+        ],
+        "lastJobId": "job-1"
+      }
+    }
+  },
+  {
+    "operation": "open_workspace",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "workspaceId": "w1",
+        "schemaVersion": 1,
+        "notebookIds": []
+      }
+    }
+  },
+  {
+    "operation": "open_workspace",
+    "direction": "response",
+    "valid": false,
+    "value": {
+      "status": "success",
+      "data": {
+        "workspaceId": "w1",
+        "schemaVersion": 1,
+        "notebookIds": [],
+        "lastJobId": "local-job"
+      }
+    }
+  },
+  {
+    "operation": "create_notebook",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "create-1",
+        "workspaceId": "w1",
+        "title": "Cuaderno"
+      }
+    }
+  },
+  {
+    "operation": "create_notebook",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "notebookId": "nb-1",
+        "headRevisionId": null
+      }
+    }
+  },
+  {
+    "operation": "get_notebook",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "nb-1"
+      }
+    }
+  },
+  {
+    "operation": "get_notebook",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "notebookId": "nb-1",
+        "title": "Cuaderno",
+        "headRevisionId": "r1",
+        "snapshot": {
+          "schemaVersion": 1,
+          "notebookId": "nb-1",
+          "sections": [
+            {
+              "sectionId": "s1",
+              "title": "Definición",
+              "blocks": [
+                {
+                  "blockId": "p1",
+                  "type": "paragraph",
+                  "content": {
+                    "text": "Primera explicación"
+                  }
+                }
+              ]
+            },
+            {
+              "sectionId": "s2",
+              "title": "Ejemplo",
+              "blocks": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-1",
+        "notebookId": "nb-1",
+        "expectedRevisionId": null,
+        "changes": [
+          {
+            "operation": "createSection",
+            "sectionId": "local-a",
+            "title": "Definición",
+            "parentSectionId": null,
+            "index": 0
+          },
+          {
+            "operation": "createSection",
+            "sectionId": "local-b",
+            "title": "Ejemplo",
+            "parentSectionId": null,
+            "index": 1
+          },
+          {
+            "operation": "insertBlock",
+            "sectionId": "local-a",
+            "blockId": "local-p",
+            "index": 0,
+            "newContent": {
+              "type": "paragraph",
+              "text": "Primera explicación"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "notebookId": "nb-1",
+        "revisionId": "r1",
+        "parentRevisionId": null,
+        "assignedIds": {
+          "local-a": "s1",
+          "local-b": "s2",
+          "local-p": "p1"
+        }
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-1",
+        "notebookId": "nb-1",
+        "changes": [
+          {
+            "operation": "createSection",
+            "sectionId": "local-a",
+            "title": "Definición",
+            "parentSectionId": null,
+            "index": 0
+          },
+          {
+            "operation": "createSection",
+            "sectionId": "local-b",
+            "title": "Ejemplo",
+            "parentSectionId": null,
+            "index": 1
+          },
+          {
+            "operation": "insertBlock",
+            "sectionId": "local-a",
+            "blockId": "local-p",
+            "index": 0,
+            "newContent": {
+              "type": "paragraph",
+              "text": "Primera explicación"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 2,
+      "payload": {
+        "requestId": "req-1",
+        "notebookId": "nb-1",
+        "expectedRevisionId": null,
+        "changes": [
+          {
+            "operation": "createSection",
+            "sectionId": "local-a",
+            "title": "Definición",
+            "parentSectionId": null,
+            "index": 0
+          },
+          {
+            "operation": "createSection",
+            "sectionId": "local-b",
+            "title": "Ejemplo",
+            "parentSectionId": null,
+            "index": 1
+          },
+          {
+            "operation": "insertBlock",
+            "sectionId": "local-a",
+            "blockId": "local-p",
+            "index": 0,
+            "newContent": {
+              "type": "paragraph",
+              "text": "Primera explicación"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-1",
+        "notebookId": "nb-1",
+        "expectedRevisionId": null,
+        "changes": []
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-1",
+        "notebookId": "local-foreign",
+        "expectedRevisionId": null,
+        "changes": [
+          {
+            "operation": "createSection",
+            "sectionId": "local-a",
+            "title": "Definición",
+            "parentSectionId": null,
+            "index": 0
+          },
+          {
+            "operation": "createSection",
+            "sectionId": "local-b",
+            "title": "Ejemplo",
+            "parentSectionId": null,
+            "index": 1
+          },
+          {
+            "operation": "insertBlock",
+            "sectionId": "local-a",
+            "blockId": "local-p",
+            "index": 0,
+            "newContent": {
+              "type": "paragraph",
+              "text": "Primera explicación"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-1",
+        "notebookId": "nb-1",
+        "expectedRevisionId": null,
+        "changes": [
+          {
+            "operation": "deleteEverything"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "error",
+      "error": {
+        "code": "REVISION_CONFLICT",
+        "message": "Operación rechazada",
+        "retryable": false
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "error",
+      "error": {
+        "code": "REQUEST_ID_REUSED",
+        "message": "Operación rechazada",
+        "retryable": false
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "error",
+      "error": {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "message": "Operación rechazada",
+        "retryable": false
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "response",
+    "valid": false,
+    "value": {
+      "status": "error",
+      "error": {
+        "code": "UNKNOWN",
+        "message": "Error",
+        "retryable": false
+      }
+    }
+  },
+  {
+    "operation": "list_revisions",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "nb-1"
+      }
+    }
+  },
+  {
+    "operation": "list_revisions",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "revisions": [
+          {
+            "revisionId": "r1",
+            "parentRevisionId": null,
+            "notebookId": "nb-1",
+            "origin": "manual",
+            "createdAt": "2026-12-22T10:00:00Z"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "get_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "nb-1",
+        "revisionId": "r1"
+      }
+    }
+  },
+  {
+    "operation": "get_revision",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "revision": {
+          "revisionId": "r1",
+          "parentRevisionId": null,
+          "notebookId": "nb-1",
+          "origin": "manual",
+          "createdAt": "2026-12-22T10:00:00Z"
+        },
+        "snapshot": {
+          "schemaVersion": 1,
+          "notebookId": "nb-1",
+          "sections": [
+            {
+              "sectionId": "s1",
+              "title": "Definición",
+              "blocks": [
+                {
+                  "blockId": "p1",
+                  "type": "paragraph",
+                  "content": {
+                    "text": "Primera explicación"
+                  }
+                }
+              ]
+            },
+            {
+              "sectionId": "s2",
+              "title": "Ejemplo",
+              "blocks": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "operation": "restore_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "restore-1",
+        "notebookId": "nb-1",
+        "expectedRevisionId": "r3",
+        "sourceRevisionId": "r1"
+      }
+    }
+  },
+  {
+    "operation": "restore_revision",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "notebookId": "nb-1",
+        "revisionId": "r4",
+        "parentRevisionId": "r3",
+        "restoredFromRevisionId": "r1",
+        "snapshot": {
+          "schemaVersion": 1,
+          "notebookId": "nb-1",
+          "sections": [
+            {
+              "sectionId": "s1",
+              "title": "Definición",
+              "blocks": [
+                {
+                  "blockId": "p1",
+                  "type": "paragraph",
+                  "content": {
+                    "text": "Primera explicación"
+                  }
+                }
+              ]
+            },
+            {
+              "sectionId": "s2",
+              "title": "Ejemplo",
+              "blocks": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "operation": "start_test_job",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "job-1",
+        "durationMs": 10000
+      }
+    }
+  },
+  {
+    "operation": "start_test_job",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "jobId": "job-1",
+        "status": "queued"
+      }
+    }
+  },
+  {
+    "operation": "start_test_job",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "job-2",
+        "durationMs": 30001
+      }
+    }
+  },
+  {
+    "operation": "get_job",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "jobId": "job-1"
+      }
+    }
+  },
+  {
+    "operation": "get_job",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "jobId": "job-1",
+        "status": "running"
+      }
+    }
+  },
+  {
+    "operation": "cancel_job",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "cancel-1",
+        "jobId": "job-1"
+      }
+    }
+  },
+  {
+    "operation": "cancel_job",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "jobId": "job-1",
+        "status": "cancelRequested"
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "edit",
+        "notebookId": "n",
+        "expectedRevisionId": "rev",
+        "changes": [
+          {
+            "operation": "insertBlock",
+            "blockId": "local-0",
+            "sectionId": "s",
+            "index": 0,
+            "newContent": {
+              "type": "heading",
+              "level": 2,
+              "text": "Movimiento"
+            }
+          },
+          {
+            "operation": "insertBlock",
+            "blockId": "local-1",
+            "sectionId": "s",
+            "index": 1,
+            "newContent": {
+              "type": "list",
+              "items": [
+                "Dirección",
+                "Rapidez"
+              ]
+            }
+          },
+          {
+            "operation": "insertBlock",
+            "blockId": "local-2",
+            "sectionId": "s",
+            "index": 2,
+            "newContent": {
+              "type": "equation",
+              "format": "latex",
+              "source": "v=\\frac{d}{t}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "edit",
+        "notebookId": "n",
+        "expectedRevisionId": "rev",
+        "changes": [
+          {
+            "operation": "renameSection",
+            "sectionId": "s",
+            "title": "Mecánica"
+          },
+          {
+            "operation": "moveBlock",
+            "targetBlockId": "b",
+            "index": 0
+          },
+          {
+            "operation": "splitBlock",
+            "targetBlockId": "b",
+            "offset": 2,
+            "leftBlockId": "local-l",
+            "rightBlockId": "local-r"
+          },
+          {
+            "operation": "mergeBlocks",
+            "firstBlockId": "local-l",
+            "secondBlockId": "local-r",
+            "blockId": "local-merged"
+          },
+          {
+            "operation": "removeBlock",
+            "targetBlockId": "local-merged"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "edit",
+        "notebookId": "n",
+        "expectedRevisionId": "rev",
+        "changes": [
+          {
+            "operation": "replaceBlock",
+            "targetBlockId": "b",
+            "newContent": {
+              "type": "heading",
+              "level": 4,
+              "text": "X"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "edit",
+        "notebookId": "n",
+        "expectedRevisionId": "rev",
+        "changes": [
+          {
+            "operation": "replaceBlock",
+            "targetBlockId": "b",
+            "newContent": {
+              "type": "equation",
+              "text": "x"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "edit",
+        "notebookId": "n",
+        "expectedRevisionId": "rev",
+        "changes": [
+          {
+            "operation": "replaceBlock",
+            "targetBlockId": "b",
+            "newContent": {
+              "type": "list",
+              "items": [
+                "a\nb"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "get_notebook",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "notebookId": "n",
+        "title": "Ciencias",
+        "headRevisionId": "r2",
+        "snapshot": {
+          "schemaVersion": 2,
+          "notebookId": "n",
+          "sections": [
+            {
+              "sectionId": "s",
+              "title": "Mecánica",
+              "parentSectionId": null,
+              "blocks": [
+                {
+                  "blockId": "b0",
+                  "type": "heading",
+                  "content": {
+                    "level": 2,
+                    "text": "Movimiento"
+                  }
+                },
+                {
+                  "blockId": "b1",
+                  "type": "list",
+                  "content": {
+                    "items": [
+                      "Dirección",
+                      "Rapidez"
+                    ]
+                  }
+                },
+                {
+                  "blockId": "b2",
+                  "type": "equation",
+                  "content": {
+                    "format": "latex",
+                    "source": "v=\\frac{d}{t}"
+                  }
+                },
+                {
+                  "blockId": "p",
+                  "type": "paragraph",
+                  "content": {
+                    "text": "Texto"
+                  },
+                  "predecessorIds": [
+                    "x",
+                    "y"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "operation": "request_proposal",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "requestId": "req",
+        "baseRevisionId": "r12",
+        "origin": "manual",
+        "changes": [
+          {
+            "changeId": "c1",
+            "targetBlockId": "b",
+            "operation": "removeBlock",
+            "reason": "Abreviar",
+            "requiredChangeIds": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "request_proposal",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "requestId": "req",
+        "baseRevisionId": "r12",
+        "origin": "simulation",
+        "targetBlockIds": [
+          "b"
+        ]
+      }
+    }
+  },
+  {
+    "operation": "request_proposal",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "requestId": "req",
+        "baseRevisionId": "r12",
+        "origin": "ai",
+        "targetBlockIds": [
+          "b"
+        ]
+      }
+    }
+  },
+  {
+    "operation": "request_proposal",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "requestId": "req",
+        "baseRevisionId": "r12",
+        "origin": "manual",
+        "changes": [
+          {
+            "changeId": "c1",
+            "targetBlockId": "b",
+            "operation": "removeBlock",
+            "reason": "Abreviar",
+            "requiredChangeIds": [],
+            "newContent": {
+              "type": "paragraph",
+              "text": "No"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "get_proposal",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "notebookId": "n",
+        "proposalId": "p",
+        "baseRevisionId": "r12",
+        "origin": "manual",
+        "changes": [
+          {
+            "changeId": "c1",
+            "targetBlockId": "b",
+            "operation": "removeBlock",
+            "reason": "Abreviar",
+            "requiredChangeIds": []
+          }
+        ],
+        "targetBlockIds": [
+          "b"
+        ],
+        "status": "pending",
+        "createdAt": "2026-12-22T10:00:00Z"
+      }
+    }
+  },
+  {
+    "operation": "list_proposals",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "proposals": [
+          {
+            "notebookId": "n",
+            "proposalId": "p",
+            "baseRevisionId": "r12",
+            "origin": "manual",
+            "changes": [
+              {
+                "changeId": "c1",
+                "targetBlockId": "b",
+                "operation": "removeBlock",
+                "reason": "Abreviar",
+                "requiredChangeIds": []
+              }
+            ],
+            "targetBlockIds": [
+              "b"
+            ],
+            "status": "pending",
+            "createdAt": "2026-12-22T10:00:00Z"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "receive_proposal",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "proposalId": "p",
+        "requestId": "req2"
+      }
+    }
+  },
+  {
+    "operation": "reject_proposal",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "proposalId": "p",
+        "requestId": "req3"
+      }
+    }
+  },
+  {
+    "operation": "preview_merge",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "proposalId": "p",
+        "expectedRevisionId": "r13",
+        "decisions": [
+          {
+            "changeId": "c1",
+            "action": "edit",
+            "newContent": {
+              "type": "paragraph",
+              "text": "Revisión manual"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "preview_merge",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "proposalId": "p",
+        "expectedRevisionId": "r13",
+        "decisions": [
+          {
+            "changeId": "c1",
+            "action": "edit",
+            "newContent": {
+              "type": "paragraph",
+              "text": "Revisión manual"
+            }
+          }
+        ],
+        "requestId": "w"
+      }
+    }
+  },
+  {
+    "operation": "apply_proposal",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "proposalId": "p",
+        "expectedRevisionId": "r13",
+        "decisions": [
+          {
+            "changeId": "c1",
+            "action": "edit",
+            "newContent": {
+              "type": "paragraph",
+              "text": "Revisión manual"
+            }
+          }
+        ],
+        "requestId": "req4",
+        "reconciliationId": "review"
+      }
+    }
+  },
+  {
+    "operation": "apply_proposal",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "proposalId": "p",
+        "expectedRevisionId": "r13",
+        "decisions": [
+          {
+            "changeId": "c1",
+            "action": "edit"
+          }
+        ],
+        "requestId": "r"
+      }
+    }
+  },
+  {
+    "operation": "reconcile_proposal",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "proposalId": "p",
+        "expectedRevisionId": "r13",
+        "decisions": [
+          {
+            "changeId": "c1",
+            "action": "edit",
+            "newContent": {
+              "type": "paragraph",
+              "text": "Revisión manual"
+            }
+          }
+        ],
+        "requestId": "r",
+        "baseRevisionId": "r12"
+      }
+    }
+  },
+  {
+    "operation": "reconcile_proposal",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "proposalId": "p",
+        "expectedRevisionId": "r13",
+        "decisions": [
+          {
+            "changeId": "c1",
+            "action": "edit",
+            "newContent": {
+              "type": "paragraph",
+              "text": "Revisión manual"
+            }
+          }
+        ],
+        "requestId": "r"
+      }
+    }
+  },
+  {
+    "operation": "open_workspace",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "workspaceId": "b00",
+        "schemaVersion": 2,
+        "notebookIds": []
+      }
+    }
+  },
+  {
+    "operation": "open_workspace",
+    "direction": "response",
+    "valid": false,
+    "value": {
+      "status": "success",
+      "data": {
+        "workspaceId": "b00",
+        "schemaVersion": 10,
+        "notebookIds": []
+      }
+    }
+  },
+  {
+    "operation": "get_providers",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {}
+    }
+  },
+  {
+    "operation": "request_assistance",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "baseRevisionId": "r",
+        "targetBlockId": "b",
+        "provider": "fixture",
+        "operation": "proposeRevision",
+        "start": 0,
+        "fragment": "Magnitud",
+        "instruction": "Precisar",
+        "requestId": "a",
+        "authorized": true
+      }
+    }
+  },
+  {
+    "operation": "request_assistance",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "baseRevisionId": "r",
+        "targetBlockId": "b",
+        "provider": "fixture",
+        "operation": "proposeRevision",
+        "start": 0,
+        "fragment": "Magnitud",
+        "instruction": "Precisar",
+        "requestId": "a",
+        "authorized": false
+      }
+    }
+  },
+  {
+    "operation": "request_assistance",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "baseRevisionId": "r",
+        "targetBlockId": "b",
+        "provider": "fixture",
+        "operation": "proposeRevision",
+        "start": 0,
+        "fragment": "Magnitud",
+        "instruction": "Precisar",
+        "requestId": "a",
+        "authorized": true,
+        "apiKey": "forbidden"
+      }
+    }
+  },
+  {
+    "operation": "list_assistance",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "interventions": [
+          {
+            "notebookId": "n",
+            "baseRevisionId": "r",
+            "targetBlockId": "b",
+            "provider": "fixture",
+            "operation": "proposeRevision",
+            "start": 0,
+            "fragment": "Magnitud",
+            "instruction": "Precisar",
+            "interventionId": "i",
+            "createdAt": "2026-12-22T10:00:00Z",
+            "model": "test-v1",
+            "instructionVersion": "umf-text-v1",
+            "status": "completed",
+            "proposalId": "p",
+            "text": "Magnitud física",
+            "reason": "Precisión"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "cancel_assistance",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "cancel",
+        "notebookId": "n",
+        "interventionId": "i"
+      }
+    }
+  },
+  {
+    "operation": "create_collection",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "c",
+        "kind": "course",
+        "title": "Física",
+        "description": ""
+      }
+    }
+  },
+  {
+    "operation": "create_element",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "e",
+        "collectionId": "c",
+        "name": "Carga",
+        "notebookId": "n",
+        "sectionId": "s",
+        "revisionId": "r"
+      }
+    }
+  },
+  {
+    "operation": "link_element",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "share",
+        "collectionId": "other",
+        "elementId": "e"
+      }
+    }
+  },
+  {
+    "operation": "get_graph",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "collections": [],
+        "elements": [],
+        "placements": [],
+        "relations": [],
+        "locations": []
+      }
+    }
+  },
+  {
+    "operation": "create_relation",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "edge",
+        "sourceElementId": "e",
+        "targetElementId": "f",
+        "relationType": "dependsOn",
+        "justification": ""
+      }
+    }
+  },
+  {
+    "operation": "create_relation",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "edge",
+        "sourceElementId": "e",
+        "targetElementId": "f",
+        "relationType": "parent",
+        "justification": ""
+      }
+    }
+  },
+  {
+    "operation": "create_notebook",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "r1",
+        "workspaceId": "b00",
+        "title": "Campos",
+        "location": {
+          "kind": "course",
+          "title": "Electromagnetismo"
+        }
+      }
+    }
+  },
+  {
+    "operation": "locate_notebook",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "r1",
+        "notebookId": "n",
+        "location": {
+          "kind": "discipline",
+          "title": "Física"
+        }
+      }
+    }
+  },
+  {
+    "operation": "locate_notebook",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "r1",
+        "notebookId": "n",
+        "location": {
+          "collectionId": "c",
+          "kind": "research"
+        }
+      }
+    }
+  },
+  {
+    "operation": "unlink_notebook",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "r1",
+        "notebookId": "n",
+        "collectionId": "c"
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "r1",
+        "notebookId": "n",
+        "expectedRevisionId": "r",
+        "changes": [
+          {
+            "operation": "insertBlock",
+            "blockId": "local-b",
+            "index": 0,
+            "sectionId": "s",
+            "newContent": {
+              "type": "equation",
+              "format": "typst",
+              "source": "a/b"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "r1",
+        "notebookId": "n",
+        "expectedRevisionId": "r",
+        "changes": [
+          {
+            "operation": "insertBlock",
+            "blockId": "local-b",
+            "index": 0,
+            "sectionId": "s",
+            "newContent": {
+              "type": "image",
+              "assetId": "x",
+              "caption": "Campo"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "r1",
+        "notebookId": "n",
+        "expectedRevisionId": "r",
+        "changes": [
+          {
+            "operation": "insertBlock",
+            "blockId": "local-b",
+            "index": 0,
+            "sectionId": "s",
+            "newContent": {
+              "type": "image",
+              "assetId": "/tmp/foo",
+              "caption": "Campo"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "r1",
+        "notebookId": "n",
+        "expectedRevisionId": "r",
+        "changes": [
+          {
+            "operation": "insertBlock",
+            "blockId": "local-b",
+            "index": 0,
+            "sectionId": "s",
+            "newContent": {
+              "type": "note",
+              "role": "hypothesis",
+              "text": "Campo uniforme"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "find_impacts",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "rootElementId": "p",
+        "previousRevisionId": "r1",
+        "sourceRevisionId": "r2",
+        "maxDepth": 2,
+        "maxResults": 3
+      }
+    }
+  },
+  {
+    "operation": "find_impacts",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "rootElementId": "p",
+        "previousRevisionId": "r1",
+        "sourceRevisionId": "r2",
+        "maxDepth": -1,
+        "maxResults": 3
+      }
+    }
+  },
+  {
+    "operation": "find_impacts",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "rootName": "Premisa",
+        "change": "edited",
+        "candidates": [],
+        "references": [],
+        "truncated": false,
+        "referencesTruncated": false,
+        "headRevisionId": "r2"
+      }
+    }
+  },
+  {
+    "operation": "record_impact_review",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "q",
+        "rootElementId": "p",
+        "previousRevisionId": "r1",
+        "sourceRevisionId": "r2",
+        "expectedRevisionId": "r2",
+        "expectedReviewId": null,
+        "affectedElementId": "a",
+        "decision": "reviewRequired",
+        "relationIds": [
+          "edge"
+        ]
+      }
+    }
+  },
+  {
+    "operation": "record_impact_review",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "q",
+        "rootElementId": "p",
+        "previousRevisionId": "r1",
+        "sourceRevisionId": "r2",
+        "expectedRevisionId": "r2",
+        "expectedReviewId": null,
+        "affectedElementId": "a",
+        "decision": "invalidated",
+        "relationIds": [
+          "edge"
+        ]
+      }
+    }
+  },
+  {
+    "operation": "get_learning_profile",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "attempts": []
+      }
+    }
+  },
+  {
+    "operation": "start_activity",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "q",
+        "notebookId": "n",
+        "revisionId": "r1",
+        "sectionId": "s",
+        "template": "potential"
+      }
+    }
+  },
+  {
+    "operation": "request_hint",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "q",
+        "notebookId": "n",
+        "attemptId": "a",
+        "expectedEntries": 0,
+        "kind": "hint"
+      }
+    }
+  },
+  {
+    "operation": "request_hint",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "q",
+        "notebookId": "n",
+        "attemptId": "a",
+        "expectedEntries": 0,
+        "kind": "hint",
+        "text": "pista falsa"
+      }
+    }
+  },
+  {
+    "operation": "submit_attempt",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "q",
+        "notebookId": "n",
+        "attemptId": "a",
+        "expectedEntries": 0,
+        "response": {
+          "answer": "-2",
+          "reasoning": "Diferencia de potencial"
+        },
+        "helpUsed": "no",
+        "externalHelp": "unknown"
+      }
+    }
+  },
+  {
+    "operation": "submit_attempt",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "q",
+        "notebookId": "n",
+        "attemptId": "a",
+        "expectedEntries": 0,
+        "score": 1,
+        "externalHelp": "unknown"
+      }
+    }
+  },
+  {
+    "operation": "assess_attempt",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "q",
+        "notebookId": "n",
+        "attemptId": "a",
+        "expectedEntries": 0,
+        "criterion": "initial"
+      }
+    }
+  },
+  {
+    "operation": "challenge_assessment",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "q",
+        "notebookId": "n",
+        "attemptId": "a",
+        "expectedEntries": 0,
+        "assessmentId": "x",
+        "text": "Otra convención"
+      }
+    }
+  },
+  {
+    "operation": "assess_attempt",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "x",
+        "notebookId": "n",
+        "attemptId": "a",
+        "expectedEntries": 2,
+        "criterion": "sign"
+      }
+    }
+  },
+  {
+    "operation": "assess_attempt",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "x",
+        "notebookId": "n",
+        "attemptId": "a",
+        "expectedEntries": 2,
+        "criterion": "globalScore"
+      }
+    }
+  },
+  {
+    "operation": "diagnose_attempt",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "d",
+        "notebookId": "n",
+        "attemptId": "a",
+        "assessmentId": "v"
+      }
+    }
+  },
+  {
+    "operation": "diagnose_attempt",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "d",
+        "notebookId": "n",
+        "attemptId": "a",
+        "assessmentId": "v",
+        "cause": "careless"
+      }
+    }
+  },
+  {
+    "operation": "get_diagnosis",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "diagnosis": null
+      }
+    }
+  },
+  {
+    "operation": "answer_contrast",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "c",
+        "notebookId": "n",
+        "attemptId": "a",
+        "assessmentId": "v",
+        "diagnosisId": "d",
+        "expectedContrasts": 0,
+        "first": "a",
+        "second": "b",
+        "consulted": true,
+        "helpUsed": "unknown",
+        "reflection": "Revisé el despeje"
+      }
+    }
+  },
+  {
+    "operation": "answer_contrast",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "c",
+        "notebookId": "n",
+        "attemptId": "a",
+        "assessmentId": "v",
+        "diagnosisId": "d",
+        "expectedContrasts": 0,
+        "first": "correct",
+        "second": "b",
+        "consulted": true,
+        "helpUsed": "unknown",
+        "reflection": "Revisé el despeje"
+      }
+    }
+  },
+  {
+    "operation": "get_draft",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "draft": null,
+        "generation": null
+      }
+    }
+  },
+  {
+    "operation": "save_draft",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "expectedRevisionId": null,
+        "draft": null,
+        "expectedDraftId": null
+      }
+    }
+  },
+  {
+    "operation": "save_draft",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "draft": null,
+        "expectedDraftId": null
+      }
+    }
+  },
+  {
+    "operation": "list_notebooks",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "notebooks": []
+      }
+    }
+  },
+  {
+    "operation": "list_relations",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "elementId": "e",
+        "offset": 0
+      }
+    }
+  },
+  {
+    "operation": "list_relations",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "offset": -1
+      }
+    }
+  },
+  {
+    "operation": "list_notebooks",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "notebooks": [
+          {
+            "notebookId": "n",
+            "title": "Curso",
+            "headRevisionId": "r",
+            "sections": [
+              {
+                "sectionId": "s",
+                "title": "Medida",
+                "searchText": "cinco metros"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "list_notebooks",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "withSections": "all"
+      }
+    }
+  },
+  {
+    "operation": "create_notebook",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "new-profile",
+        "workspaceId": "b00",
+        "title": "Física",
+        "sourceFormat": "typst"
+      }
+    }
+  },
+  {
+    "operation": "create_notebook",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "bad-profile",
+        "workspaceId": "b00",
+        "title": "Física",
+        "sourceFormat": "html"
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "change-style",
+        "notebookId": "nb-1",
+        "expectedRevisionId": null,
+        "changes": [
+          {
+            "operation": "setLayout",
+            "layout": {
+              "format": "latex",
+              "header": "Campo",
+              "footer": "",
+              "columns": 2,
+              "preamble": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "add-code",
+        "notebookId": "nb-1",
+        "expectedRevisionId": null,
+        "changes": [
+          {
+            "operation": "insertBlock",
+            "sectionId": "s",
+            "blockId": "local-x",
+            "index": 0,
+            "newContent": {
+              "type": "resource",
+              "kind": "code",
+              "detail": "cpp",
+              "text": "return 1;"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "rename_notebook",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "nb-1",
+        "requestId": "rename-1",
+        "expectedTitle": "Redes",
+        "title": "Volumen 1"
+      }
+    }
+  },
+  {
+    "operation": "rename_notebook",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "nb-1",
+        "requestId": "rename-1",
+        "expectedTitle": "Redes",
+        "title": " "
+      }
+    }
+  },
+  {
+    "operation": "rename_notebook",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "notebookId": "nb-1",
+        "title": "Volumen 1"
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-1",
+        "notebookId": "nb-1",
+        "expectedRevisionId": null,
+        "changes": [
+          {
+            "operation": "createSection",
+            "sectionId": "local-body",
+            "title": "Texto libre",
+            "parentSectionId": null,
+            "index": 0,
+            "isBody": true
+          },
+          {
+            "operation": "insertBlock",
+            "sectionId": "local-body",
+            "blockId": "local-text",
+            "index": 0,
+            "newContent": {
+              "type": "paragraph",
+              "text": "Redes",
+              "styles": [
+                {
+                  "align": "justify",
+                  "spacing": 1.5,
+                  "indent": 0
+                }
+              ]
+            }
+          },
+          {
+            "operation": "setLayout",
+            "layout": {
+              "format": "typst",
+              "columns": 1,
+              "preamble": "",
+              "header": "",
+              "footer": "",
+              "entries": [
+                {
+                  "path": "sec",
+                  "kind": "folder",
+                  "text": ""
+                },
+                {
+                  "path": "sec/datos.typ",
+                  "kind": "file",
+                  "text": "= Datos"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "folio-1",
+        "notebookId": "nb-1",
+        "expectedRevisionId": null,
+        "changes": [
+          {
+            "operation": "createSection",
+            "sectionId": "local-body",
+            "title": "Texto libre",
+            "parentSectionId": null,
+            "index": 0,
+            "isBody": true,
+            "divisionId": "waves"
+          },
+          {
+            "operation": "insertBlock",
+            "sectionId": "local-body",
+            "blockId": "local-text",
+            "index": 0,
+            "newContent": {
+              "type": "paragraph",
+              "text": "Redes",
+              "styles": [
+                {
+                  "align": "justify",
+                  "spacing": 1.5,
+                  "indent": 0,
+                  "columns": 2
+                }
+              ]
+            }
+          },
+          {
+            "operation": "setLayout",
+            "layout": {
+              "format": "typst",
+              "header": "",
+              "footer": "",
+              "preamble": "",
+              "columns": 1,
+              "baseTab": {
+                "title": "Campos",
+                "color": "blue"
+              },
+              "divisions": [
+                {
+                  "id": "waves",
+                  "title": "Ondas",
+                  "color": "teal",
+                  "layout": {
+                    "format": "typst",
+                    "columns": 1,
+                    "preamble": "",
+                    "header": "",
+                    "footer": "",
+                    "entries": [
+                      {
+                        "path": "sec",
+                        "kind": "folder",
+                        "text": ""
+                      },
+                      {
+                        "path": "sec/datos.typ",
+                        "kind": "file",
+                        "text": "= Datos"
+                      }
+                    ],
+                    "front": {
+                      "cover": true,
+                      "contents": true,
+                      "folios": true,
+                      "author": "A. Díaz"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "folio-1",
+        "notebookId": "nb-1",
+        "expectedRevisionId": null,
+        "changes": [
+          {
+            "operation": "createSection",
+            "sectionId": "local-body",
+            "title": "Texto libre",
+            "parentSectionId": null,
+            "index": 0,
+            "isBody": true
+          },
+          {
+            "operation": "insertBlock",
+            "sectionId": "local-body",
+            "blockId": "local-text",
+            "index": 0,
+            "newContent": {
+              "type": "paragraph",
+              "text": "Redes",
+              "styles": [
+                {
+                  "align": "justify",
+                  "spacing": 1.5,
+                  "indent": 0,
+                  "columns": 7
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "folio-1",
+        "notebookId": "nb-1",
+        "expectedRevisionId": null,
+        "changes": [
+          {
+            "operation": "setLayout",
+            "layout": {
+              "format": "typst",
+              "header": "",
+              "footer": "",
+              "preamble": "",
+              "columns": 1,
+              "baseTab": {
+                "title": "Campos",
+                "color": "blue"
+              },
+              "divisions": [
+                {
+                  "id": "waves",
+                  "title": "Ondas",
+                  "color": "teal",
+                  "layout": {
+                    "format": "typst",
+                    "columns": 1,
+                    "preamble": "",
+                    "header": "",
+                    "footer": "",
+                    "entries": [
+                      {
+                        "path": "sec",
+                        "kind": "folder",
+                        "text": ""
+                      },
+                      {
+                        "path": "sec/datos.typ",
+                        "kind": "file",
+                        "text": "= Datos"
+                      }
+                    ],
+                    "front": {
+                      "cover": true,
+                      "contents": true,
+                      "folios": true,
+                      "author": "A. Díaz"
+                    },
+                    "divisions": []
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "list_notebooks",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "withDivisions": true
+      }
+    }
+  },
+  {
+    "operation": "list_notebooks",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "notebooks": [
+          {
+            "notebookId": "nb-1",
+            "title": "Probabilidades",
+            "headRevisionId": null,
+            "baseTab": {
+              "title": "General",
+              "color": "blue"
+            },
+            "divisions": [
+              {
+                "id": "variables",
+                "title": "Variables aleatorias",
+                "color": "berry"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "list_notebooks",
+    "direction": "response",
+    "valid": false,
+    "value": {
+      "status": "success",
+      "data": {
+        "notebooks": [
+          {
+            "notebookId": "nb-1",
+            "title": "Probabilidades",
+            "headRevisionId": null,
+            "baseTab": {
+              "title": "General",
+              "color": "blue"
+            },
+            "divisions": [
+              {
+                "id": "variables",
+                "title": "Variables aleatorias",
+                "color": "berry",
+                "layout": {
+                  "preamble": "excluido"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "open_workspace",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "workspaceId": "b00",
+        "schemaVersion": 8,
+        "notebookIds": []
+      }
+    }
+  },
+  {
+    "operation": "list_notebooks",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "withFolders": true,
+        "withDivisions": true
+      }
+    }
+  },
+  {
+    "operation": "list_notebooks",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "folders": [
+          {
+            "folderId": "f1",
+            "parentId": null,
+            "title": "Física"
+          },
+          {
+            "folderId": "f2",
+            "parentId": "f1",
+            "title": "Electromagnetismo"
+          }
+        ],
+        "notebooks": [
+          {
+            "notebookId": "n1",
+            "title": "Electrostática",
+            "folderId": "f2",
+            "headRevisionId": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "create_notebook",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-book",
+        "workspaceId": "b00",
+        "title": "Electrostática",
+        "folderId": "f2"
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-folder-0",
+        "change": {
+          "action": "createFolder",
+          "title": "Física",
+          "parentId": null
+        }
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-folder-1",
+        "change": {
+          "action": "editFolder",
+          "folderId": "f2",
+          "expectedTitle": "Campos",
+          "expectedParentId": null,
+          "parentId": "f1",
+          "title": "Electromagnetismo"
+        }
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-folder-2",
+        "change": {
+          "action": "moveNotebook",
+          "notebookId": "n1",
+          "expectedParentId": "f2",
+          "parentId": null
+        }
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-folder-3",
+        "change": {
+          "action": "removeFolder",
+          "folderId": "f2",
+          "expectedTitle": "Campos",
+          "expectedParentId": "f1"
+        }
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-folder-4",
+        "change": {
+          "action": "createFolder",
+          "title": "   ",
+          "parentId": "f1"
+        }
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-folder-5",
+        "change": {
+          "action": "moveNotebook",
+          "notebookId": "n1",
+          "parentId": "f2"
+        }
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "req-folder-6",
+        "change": {
+          "action": "removeFolder",
+          "folderId": "f1",
+          "expectedTitle": "Física",
+          "expectedParentId": null,
+          "recursive": true
+        }
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "itemId": "f2"
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "trash-128",
+        "change": {
+          "action": "trashFolder",
+          "folderId": "f1",
+          "expectedTitle": "Física",
+          "expectedParentId": null,
+          "folderCount": 1,
+          "notebookCount": 2
+        }
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "trash-129",
+        "change": {
+          "action": "trashFolder",
+          "folderId": "f1",
+          "expectedTitle": "Física",
+          "expectedParentId": null
+        }
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "trash-130",
+        "change": {
+          "action": "trashNotebook",
+          "notebookId": "n1",
+          "expectedTitle": "Ondas",
+          "expectedParentId": "f2"
+        }
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "trash-131",
+        "change": {
+          "action": "trashNotebook",
+          "notebookId": "n1",
+          "expectedTitle": "Ondas"
+        }
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "trash-132",
+        "change": {
+          "action": "restoreItem",
+          "trashId": "t1",
+          "title": "Física",
+          "parentId": null
+        }
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "trash-133",
+        "change": {
+          "action": "restoreItem",
+          "trashId": "t2",
+          "parentId": "f1"
+        }
+      }
+    }
+  },
+  {
+    "operation": "organize_library",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "trash-134",
+        "change": {
+          "action": "restoreItem",
+          "notebookId": "n1",
+          "parentId": "f1"
+        }
+      }
+    }
+  },
+  {
+    "operation": "list_notebooks",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "withFolders": true,
+        "withTrash": true
+      }
+    }
+  },
+  {
+    "operation": "list_notebooks",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "notebooks": [],
+        "folders": [],
+        "trash": [
+          {
+            "trashId": "t1",
+            "itemId": "f1",
+            "kind": "folder",
+            "title": "Física",
+            "parentId": null,
+            "deletedAt": "2026-12-23T12:00:00Z",
+            "folderCount": 1,
+            "notebookCount": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "open_workspace",
+    "direction": "response",
+    "valid": true,
+    "value": {
+      "status": "success",
+      "data": {
+        "workspaceId": "b00",
+        "schemaVersion": 9,
+        "notebookIds": []
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "style-1",
+        "notebookId": "nb-1",
+        "expectedRevisionId": "r1",
+        "changes": [
+          {
+            "operation": "styleSection",
+            "sectionId": "s1",
+            "style": {
+              "align": "center",
+              "color": "#1469Aa",
+              "font": "Lato",
+              "spacing": 1.5,
+              "indent": 2,
+              "size": 24,
+              "bold": false,
+              "italic": true,
+              "underline": true
+            }
+          },
+          {
+            "operation": "replaceBlock",
+            "targetBlockId": "b1",
+            "newContent": {
+              "type": "heading",
+              "level": 2,
+              "text": "Magnetostática",
+              "style": {
+                "size": 18
+              }
+            }
+          },
+          {
+            "operation": "setLayout",
+            "layout": {
+              "format": "typst",
+              "columns": 1,
+              "header": "Introducción",
+              "footer": "Notas",
+              "preamble": "",
+              "headerStyle": {
+                "color": "#123456"
+              },
+              "footerStyle": {
+                "align": "right"
+              },
+              "printTitleStyle": {
+                "bold": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "style-2",
+        "notebookId": "nb-1",
+        "expectedRevisionId": "r1",
+        "changes": [
+          {
+            "operation": "styleSection",
+            "sectionId": "s1",
+            "style": {
+              "size": 73
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "style-3",
+        "notebookId": "nb-1",
+        "expectedRevisionId": "r1",
+        "changes": [
+          {
+            "operation": "styleSection",
+            "sectionId": "s1",
+            "style": {
+              "color": "blue"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "style-4",
+        "notebookId": "nb-1",
+        "expectedRevisionId": "r1",
+        "changes": [
+          {
+            "operation": "styleSection",
+            "sectionId": "s1",
+            "style": {
+              "align": "top"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "style-5",
+        "notebookId": "nb-1",
+        "expectedRevisionId": "r1",
+        "changes": [
+          {
+            "operation": "styleSection",
+            "sectionId": "s1",
+            "style": {
+              "font": "Arial"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "expectedRevisionId": "r1",
+        "requestId": "remove-branch",
+        "changes": [
+          {
+            "operation": "removeSection",
+            "sectionId": "sec-1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "save_draft",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "expectedRevisionId": "r1",
+        "expectedDraftId": null,
+        "draft": {
+          "sections": [],
+          "ops": [
+            {
+              "operation": "createSection",
+              "sectionId": "local-test",
+              "title": "Ejemplo",
+              "parentSectionId": null,
+              "index": 0
+            },
+            {
+              "operation": "removeSection",
+              "sectionId": "local-test"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "expectedRevisionId": "r1",
+        "requestId": "missing-id",
+        "changes": [
+          {
+            "operation": "removeSection"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "save_draft",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "expectedRevisionId": "r1",
+        "expectedDraftId": null,
+        "draft": {
+          "sections": [],
+          "ops": [
+            {
+              "operation": "removeSection",
+              "sectionId": "s",
+              "removeChildren": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "expectedRevisionId": "r1",
+        "requestId": "to-body",
+        "changes": [
+          {
+            "operation": "createSection",
+            "sectionId": "local-body",
+            "title": "Texto libre",
+            "isBody": true,
+            "parentSectionId": null,
+            "index": 0
+          },
+          {
+            "operation": "moveBlock",
+            "targetBlockId": "b",
+            "index": 0,
+            "sectionId": "local-body"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "save_draft",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "expectedRevisionId": "r1",
+        "expectedDraftId": null,
+        "draft": {
+          "sections": [
+            {
+              "sectionId": "a",
+              "title": "Inicial",
+              "blocks": []
+            },
+            {
+              "sectionId": "c",
+              "title": "Final",
+              "blocks": [
+                {
+                  "blockId": "b",
+                  "type": "heading",
+                  "content": {
+                    "text": "Enunciado",
+                    "level": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "ops": [
+            {
+              "operation": "moveBlock",
+              "targetBlockId": "b",
+              "index": 0,
+              "sectionId": "c"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "expectedRevisionId": "r1",
+        "requestId": "empty-section",
+        "changes": [
+          {
+            "operation": "moveBlock",
+            "targetBlockId": "b",
+            "index": 0,
+            "sectionId": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "save_draft",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "notebookId": "n",
+        "expectedRevisionId": "r1",
+        "expectedDraftId": null,
+        "draft": {
+          "sections": [],
+          "ops": [
+            {
+              "operation": "moveBlock",
+              "targetBlockId": "b",
+              "index": 0,
+              "sectionId": null
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": true,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "page-columns-6",
+        "notebookId": "nb-1",
+        "expectedRevisionId": null,
+        "changes": [
+          {
+            "operation": "setLayout",
+            "layout": {
+              "format": "typst",
+              "header": "",
+              "footer": "",
+              "columns": 6,
+              "preamble": "",
+              "divisions": [
+                {
+                  "id": "waves",
+                  "title": "Ondas",
+                  "color": "teal",
+                  "layout": {
+                    "format": "typst",
+                    "header": "",
+                    "footer": "",
+                    "columns": 3,
+                    "preamble": ""
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "operation": "commit_revision",
+    "direction": "request",
+    "valid": false,
+    "value": {
+      "contractVersion": 1,
+      "payload": {
+        "requestId": "page-columns-7",
+        "notebookId": "nb-1",
+        "expectedRevisionId": null,
+        "changes": [
+          {
+            "operation": "setLayout",
+            "layout": {
+              "format": "typst",
+              "header": "",
+              "footer": "",
+              "columns": 7,
+              "preamble": ""
+            }
+          }
+        ]
+      }
+    }
+  }
+]

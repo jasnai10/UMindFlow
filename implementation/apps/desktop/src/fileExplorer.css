@@ -1,0 +1,154 @@
+.desk .file-explorer {
+  position: relative;
+  padding: 11px 0 14px;
+  flex: 1 0 auto;
+  min-width: 0;
+  margin-block: 17px 0;
+}
+.desk .file-explorer > .row {
+  padding: 0 10px;
+  min-height: 36px;
+}
+.desk .file-explorer > .row .label {
+  margin-block: 0;
+  letter-spacing: 1.2px;
+  font: 800 11px/1.5 var(--font);
+}
+#project-add > summary,
+#project-entries .node-menu > summary {
+  display: grid;
+  place-items: center;
+  list-style: none;
+  width: 30px;
+  height: 30px;
+  color: var(--text);
+  border-radius: 7px;
+}
+#project-add > summary::-webkit-details-marker,
+#project-entries .node-menu > summary::-webkit-details-marker {
+  display: none;
+}
+#project-add[open] > summary,
+#project-add > summary:hover,
+#project-entries .node-menu[open] > summary,
+#project-entries .node-menu > summary:hover {
+  color: var(--purple);
+  background: var(--hover);
+}
+#project-add > div,
+#project-entries .node-menu > div {
+  position: absolute;
+  top: 46px;
+  right: 4px;
+  z-index: 6;
+  border-radius: 10px;
+  box-shadow: var(--shade);
+  padding: 5px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  width: min(212px, calc(100% - 8px));
+}
+#project-entries .node-menu > div {
+  top: 32px;
+}
+#project-entries .node-menu button,
+#project-add > div button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  padding: 7px 10px;
+  width: 100%;
+  white-space: normal;
+  background: transparent;
+  color: var(--text);
+  font: 500 14px/1.4 var(--font);
+  text-align: left;
+}
+#project-entries .node-menu button:last-child,
+.desk .file-form [role="alert"] {
+  color: var(--red);
+}
+#project-add > div .tree-root {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+#project-add > div button:hover:enabled,
+#project-entries .node-menu button:hover {
+  background: var(--hover);
+  color: var(--purple);
+}
+#project-entries {
+  min-height: 0;
+  margin: 1px 0 0;
+}
+#project-entries .children {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+#project-entries .file-row,
+#project-entries .main-file {
+  border-radius: 7px;
+}
+#project-entries .file-row > button,
+#project-entries .main-file {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 9px;
+  min-height: 36px;
+  gap: 9px;
+  font: 400 14.5px/1.4 var(--font);
+  width: 100%;
+  background: transparent;
+  color: var(--ink);
+}
+#project-entries .file-row > button {
+  padding-right: 32px;
+}
+#project-entries .file-row > button > svg,
+#project-entries .main-file svg {
+  flex: none;
+  color: var(--muted);
+}
+#project-entries .file-row:hover,
+#project-entries .main-file:hover,
+#project-entries .file-row:has(.folder-selected) {
+  background: var(--hover);
+}
+#project-entries .file-row > button[aria-current="true"],
+#project-entries .main-file[aria-current="true"] {
+  color: var(--purple);
+  background: var(--tint);
+  font-weight: 700;
+}
+#project-entries .node-menu > summary {
+  position: absolute;
+  right: 2px;
+  top: 3px;
+  padding: 0;
+  font-size: 10px;
+}
+@media (hover: hover) {
+  #project-entries
+    .file-row:not(:hover, :focus-within)
+    .node-menu:not([open])
+    > summary {
+    opacity: 0;
+  }
+}
+.desk .file-explorer .file-form {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 10px;
+  background: var(--canvas);
+}
+.desk .file-explorer .file-form input {
+  width: 100%;
+  border-color: var(--edge);
+  background: var(--panel);
+  color: var(--ink);
+}

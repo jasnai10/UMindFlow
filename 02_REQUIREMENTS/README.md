@@ -32,7 +32,7 @@ Su finalidad consiste en proporcionar una referencia compartida para producto, d
 | [LEARNING_AND_ASSESSMENT.md](functional/LEARNING_AND_ASSESSMENT.md) | Actividades, evidencias, diagnóstico y evaluación. |
 | [ARTIFICIAL_INTELLIGENCE.md](functional/ARTIFICIAL_INTELLIGENCE.md) | Intervenciones, contexto, control y utilización de modelos. |
 | [EXPLORATION_AND_COLLABORATION.md](functional/EXPLORATION_AND_COLLABORATION.md) | Preguntas, posibilidades, proyectos, colaboración y proyección. |
-| [SCIENTIFIC_WORKSPACE.md](functional/SCIENTIFIC_WORKSPACE.md) | REQ-0290 a 0313 y AC-SW-01 a 09 para elegir ubicación, escribir, revisar y publicar. |
+| [SCIENTIFIC_WORKSPACE.md](functional/SCIENTIFIC_WORKSPACE.md) | REQ-0290 a 0328 y AC-SW-01 a 18 para elegir ubicación, escribir, revisar y publicar. |
 
 ## 4. Calidad y restricciones
 

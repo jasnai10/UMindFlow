@@ -52,8 +52,13 @@ Las referencias podrán individualizarse conforme se desarrollen los contratos y
 | Escritura científica | NEED-007 a NEED-010 | REQ-0295 a REQ-0303 | P-01, P-02, P-06, P-13 |
 | Consulta y revisión guiadas | NEED-011, NEED-025, NEED-044 | REQ-0304 a REQ-0308 | P-02, P-09, P-13 |
 | Edición para publicar | NEED-009, NEED-036, NEED-045 | REQ-0309 a REQ-0313 | P-06, P-13 |
+| Perfiles, código y recursos | NEED-007 a NEED-010, NEED-036 | REQ-0314 a REQ-0319 | P-01, P-02, P-06, P-13 |
+| Biblioteca, párrafos y archivos | NEED-002, NEED-006 a NEED-010, NEED-036 | REQ-0320 a REQ-0324 | P-01, P-02, P-06, P-10, P-13 |
+| Retorno a Visual, divisiones y publicación | NEED-002, NEED-006 a NEED-010, NEED-036 | REQ-0325 a REQ-0328 | P-01, P-02, P-06, P-10, P-13 |
 
-Los [casos AC-SW-01 a 09](../functional/SCIENTIFIC_WORKSPACE.md) desarrollan las cuatro últimas filas. Consultar [resultados por caso](../../07_VERIFICATION/STUDIO_RESULTS.md) y distinguir criterios parcialmente ensayados de requisitos aceptados.
+Los [casos AC-SW-13 a 15](../functional/SCIENTIFIC_WORKSPACE.md) se contrastan con el [informe de biblioteca](../../07_VERIFICATION/LIBRARY_RESULTS.md). Los [casos AC-SW-10 a 12](../functional/SCIENTIFIC_WORKSPACE.md) tienen un [informe independiente de escritura](../../07_VERIFICATION/WRITER_RESULTS.md).
+
+Los [casos AC-SW-01 a 09](../functional/SCIENTIFIC_WORKSPACE.md) desarrollan las cuatro filas anteriores a perfiles. Consultar [resultados por caso](../../07_VERIFICATION/STUDIO_RESULTS.md) y distinguir criterios parcialmente ensayados de requisitos aceptados.
 
 ### Necesidades que precisan correspondencia específica
 

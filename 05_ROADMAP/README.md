@@ -36,7 +36,15 @@ También se probó una propuesta real de GPT en LAB-06. Los recorridos sintétic
 
 ## Trabajo posterior a los doce laboratorios
 
-1. Revisar con el estudiante los flujos de escritura, organización y asistencia. Observar dónde necesita cambiar de modo, cómo coloca y corrige las fórmulas y cómo reconoce la selección enviada. Usar el [protocolo de escritura científica](../08_RESEARCH/SCIENTIFIC_WRITING_STUDY.md).
+El primer incremento aborda [escritura y publicación](../04_DESIGN/WRITING_PROFILES.md). Prioriza el perfil científico Typst, una barra común de edición visual, el proyecto de fuentes y la vista junto al texto. Markdown y LaTeX tienen perfiles propios. Verificar la fidelidad de cada uno y la conservación de los cuadernos anteriores antes de ampliar la compatibilidad.
+
+En [0.9.0](../07_VERIFICATION/LIBRARY_RESULTS.md) se ha ensayado crear con un nombre, organizar por colecciones, comenzar con una página en blanco y componer desde un árbol de archivos propio.
+
+En [0.10.0](../07_VERIFICATION/FOLIO_RESULTS.md) se ensaya mantener el cuaderno al crear divisiones y publicar cada una por separado. El control del párrafo actúa sobre el texto seleccionado y la vista de páginas utiliza Typst.
+
+En [0.10.1](../07_VERIFICATION/TREE_RESULTS.md) cada cuaderno despliega sus divisiones en la biblioteca. En [0.11.0](../07_VERIFICATION/FOLDERS_RESULTS.md) la organización por carpetas es opcional e independiente de la clasificación académica. En [0.12.0](../07_VERIFICATION/TRASH_RESULTS.md) se amplía el ensayo a la reorganización directa y a la recuperación desde la papelera. El siguiente contraste debe observar si un estudiante identifica el alcance de una eliminación y distingue las carpetas, los libros, sus divisiones y los vínculos del mapa al reorganizar sus apuntes. También se comprobará cómo conserva el ancho de una tabla entre regiones de columnas y si anticipa qué contenidos recuperará al restaurar el cuaderno completo.
+
+1. Contrastar el [primer incremento de escritorio](../07_VERIFICATION/MENTOR_RESULTS.md) con las [maquetas del cuaderno, mentor e historial](../04_DESIGN/notebook_mockups/README.md) en claro y oscuro. Observar cómo se pide más o menos ayuda, se reconoce la selección enviada y se decide qué integrar. Usar el [protocolo de escritura científica](../08_RESEARCH/SCIENTIFIC_WRITING_STUDY.md) para distinguir decisiones conceptuales de trámites. Evaluar la continuidad del [diálogo por texto y después la voz](../04_DESIGN/notebook_mockups/AGENT_PLAN.md). Reservar el rediseño del mapa para el final de las seis capacidades prioritarias, conservando sus pruebas actuales.
 2. Revisar REL-001 a REL-028 con los [resultados](../07_VERIFICATION/README.md), incluidos teclado, accesibilidad y una sesión completa de trabajo en escritorio con información sintética. Mantener separados la consulta a GPT y los pasos controlados del recorrido integrado.
 3. Ensayar documentos muy extensos, concentraciones de enlaces, composición editorial y recuperación entre equipos. Evaluar una estrategia de conservación y protección de las copias antes de confiarles el archivo personal.
 4. Mantener el sistema de créditos y la colaboración simultánea sin implementar. Solo se reconsiderarán al terminar todo lo demás y mediante decisión expresa.

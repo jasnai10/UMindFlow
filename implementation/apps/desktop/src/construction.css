@@ -1,0 +1,379 @@
+/* El asa pertenece al lienzo de escritura. La biblioteca y el espejo
+   conservan su tamaño al abrir o cerrar las herramientas. */
+.desk .construction-host,
+.desk .construction-host ~ :is(#paper-stage, #paper-scrollbar) {
+  --dock-left: 12px;
+  --dock-width: 84px;
+  --dock-panel: 252px;
+  --dock-gap: 10px;
+}
+.desk .construction-host {
+  position: sticky;
+  top: var(--visual-tools-height, var(--tools-height));
+  z-index: 4;
+  height: 0;
+  font: 400 13px/1.4 var(--font);
+}
+.desk .construction-host:empty {
+  display: none;
+}
+.desk .construction-dock {
+  position: absolute;
+  top: 16px;
+  left: var(--dock-left);
+  --dock-height: calc(
+    var(--height) - var(--visual-tools-height, var(--tools-height)) - 48px
+  );
+}
+.desk .construction-tools {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dock-gap);
+}
+/* Dejar sitio para la flecha incluso al ampliar el papel. En la lectura
+   paralela se reparte el mismo espacio entre ambos lados del espejo. */
+.desk .workspace:has(.construction-host) {
+  --toggle-space: 20px;
+}
+.desk .construction-host ~ :is(#paper-stage, #paper-scrollbar) {
+  --dock-space: var(--toggle-space);
+  margin-inline-start: var(--dock-space);
+}
+.desk
+  .workspace:has(.construction-host)
+  .mirror-body
+  > :is(.paper-stage, .paper-scrollbar) {
+  margin-inline: calc(var(--toggle-space) / 2);
+}
+.desk
+  .construction-host:has(.construction-toggle[aria-expanded="true"])
+  ~ :is(#paper-stage, #paper-scrollbar) {
+  --dock-space: calc(var(--dock-left) + var(--dock-width));
+}
+.desk
+  .construction-host:has(.construction-tools:not([hidden]) .construction-panel)
+  ~ :is(#paper-stage, #paper-scrollbar) {
+  --dock-space: calc(
+    var(--dock-left) + var(--dock-width) + var(--dock-gap) + var(--dock-panel)
+  );
+}
+/* Absorber primero el margen libre sin descentrar el papel. La medida de la
+   zona restante alimenta el ajuste automático de zoom y la barra de scroll. */
+.desk .construction-host ~ #paper-stage > .paper-document {
+  margin-inline: max(
+      0px,
+      (100% - var(--document-width) - var(--dock-space)) / 2
+    )
+    0;
+}
+.desk .construction-host button {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  min-height: 28px;
+  color: var(--text);
+  font: inherit;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.desk .construction-host button:not(:disabled):hover {
+  background: var(--tint);
+  color: var(--purple);
+}
+
+.desk .construction-tabs,
+.desk .construction-panel,
+.desk .construction-dock .construction-toggle[aria-expanded="false"] {
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow:
+    0 3px 10px #1724450a,
+    var(--soft);
+}
+.desk .construction-dock .construction-toggle {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: var(--dock-width);
+  height: 34px;
+  color: var(--muted);
+}
+.desk .construction-dock .construction-toggle[aria-expanded="false"] {
+  left: calc(6px - var(--dock-left));
+  border-color: var(--edge);
+  width: 24px;
+  height: 40px;
+  border-radius: 7px;
+  color: var(--purple);
+}
+.desk .construction-dock .construction-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.desk .construction-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 35px 4px 5px;
+  width: var(--dock-width);
+}
+.desk .construction-tabs::before {
+  content: "";
+  height: 1px;
+  margin-inline: 5px;
+  background: var(--line);
+}
+.desk .construction-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.15;
+  color: var(--muted);
+  border-radius: 8px;
+}
+.desk .construction-tabs button[aria-expanded="true"] {
+  color: var(--purple);
+  background: var(--tint);
+}
+.desk .construction-panel {
+  width: var(--dock-panel);
+  max-height: var(--dock-height);
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  padding: 0 10px 10px;
+}
+.desk .construction-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+  padding: 8px 0 8px 5px;
+  font: 600 14px/1.3 var(--font);
+}
+.desk .construction-heading button {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.desk .construction-panel p {
+  margin: 6px 4px 9px;
+  font: 400 12px/1.45 var(--font);
+  color: var(--muted);
+}
+.desk .construction-panel details {
+  margin: 0;
+  padding: 4px 0;
+}
+.desk .construction-panel details + details {
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+}
+.desk .construction-panel summary,
+.desk .page-design legend {
+  padding: 6px 4px;
+  cursor: pointer;
+  color: var(--muted);
+  font: 700 11px/1.3 var(--font);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+.desk .construction-panel summary::marker {
+  color: var(--muted);
+  font-size: 10px;
+}
+.desk .construction-panel .piece {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  overflow-wrap: anywhere;
+}
+.desk .construction-panel .piece-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  width: 24px;
+  height: 23px;
+  font: 600 13px/1 var(--font);
+  color: var(--purple);
+  border: 1px solid var(--edge);
+  background: var(--canvas);
+}
+.drag-dots {
+  display: block;
+  width: 10px;
+  height: 15px;
+  opacity: 0.75;
+  background: radial-gradient(circle, var(--muted) 1px, transparent 1.3px) 0
+    0/5px 5px;
+}
+.desk
+  .construction-host
+  :is(
+    .in-use,
+    .save-template,
+    .insert-before,
+    .compare-presets,
+    .name-template button[type="submit"]
+  ) {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--purple);
+}
+.desk .construction-host .save-template {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.desk .construction-host .insert-before {
+  margin-left: 9px;
+}
+.desk .construction-host .template-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.desk .construction-host .confirm-template {
+  grid-column: 1/-1;
+  padding: 4px;
+}
+.desk .construction-host .remove-template {
+  color: var(--muted);
+}
+.desk .construction-host .page-design {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.desk .construction-host .page-design legend {
+  cursor: auto;
+}
+.desk
+  .construction-host
+  :is(.name-template input, .page-design > select, .page-label > input) {
+  width: 100%;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  margin: 2px 0;
+  font: inherit;
+  color: var(--text);
+  background: var(--canvas);
+  border: 1px solid var(--edge);
+}
+.desk .construction-host .page-label > label {
+  font: inherit;
+}
+.desk .construction-host .page-label-tools {
+  font-size: 12px;
+  grid-template-columns: minmax(40px, 1fr) repeat(4, 26px);
+}
+.desk .construction-host .page-label-tools button {
+  padding: 1px 2px;
+}
+.desk .construction-warning {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  background: var(--canvas);
+  border: 1px solid var(--edge);
+  padding: 6px;
+  border-radius: 6px;
+}
+.desk .workspace .item-actions .block-grip {
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+}
+.placing-block,
+.placing-block * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+.placement-line,
+.placement-hint {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+}
+.placement-line {
+  height: 3px;
+  transform: translateY(-50%);
+  background: #6659f1;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px #8077f729;
+}
+.placement-line::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  height: 9px;
+  width: 9px;
+  background: #6659f1;
+  border-radius: 50%;
+}
+.placement-hint {
+  font: 600 13px/1.3 var(--font);
+  color: white;
+  padding: 7px 12px;
+  border-radius: 7px;
+  box-shadow: 0 4px 18px #1a1f4724;
+  max-width: 205px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: #5448df;
+}
+.placement-hint[data-allowed="false"] {
+  background: #596581;
+}
+@container editor (max-width: 850px) {
+  .desk .construction-host,
+  .desk .construction-host ~ :is(#paper-stage, #paper-scrollbar) {
+    --dock-left: 8px;
+    --dock-width: 46px;
+    --dock-gap: 6px;
+    --dock-panel: 224px;
+  }
+  .desk .construction-tabs button span {
+    display: none;
+  }
+}
+@container editor (max-width: 580px) {
+  .desk .construction-host,
+  .desk .construction-host ~ :is(#paper-stage, #paper-scrollbar) {
+    --dock-panel: 192px;
+  }
+  .desk .construction-panel {
+    padding-inline: 6px;
+  }
+  .desk .construction-panel .piece {
+    gap: 4px;
+    padding-inline: 2px;
+  }
+}
+.desk .construction-host input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}

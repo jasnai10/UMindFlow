@@ -1,0 +1,59 @@
+/* La barra nativa quedaría debajo de la última página, fuera de la vista. */
+.desk .paper-stage {
+  scrollbar-width: none;
+}
+.desk .paper-stage::-webkit-scrollbar {
+  display: none;
+}
+.source-proof .source-paper:has(+ .paper-scrollbar) {
+  scrollbar-width: auto;
+}
+.source-proof .source-paper::-webkit-scrollbar:horizontal {
+  display: none;
+  height: 0;
+}
+.desk .paper-stage:has(+ #paper-scrollbar) {
+  min-height: calc(var(--height) - var(--tools-height) - 18px);
+}
+.desk > main:has(#paper-scrollbar) {
+  scroll-padding-bottom: 18px;
+}
+.paper-scrollbar {
+  position: sticky;
+  bottom: 0;
+  height: 18px;
+  z-index: 3;
+  border-top: 1px solid var(--line);
+  background: var(--aside);
+  user-select: none;
+  touch-action: none;
+}
+/* El visor mide su imagen en función del alto disponible. Superponer la barra
+   en su margen inferior evita que su aparición cambie el tamaño de la imagen. */
+.source-proof > .paper-scrollbar {
+  position: absolute;
+  inset-inline: 0;
+}
+.paper-scrollbar:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: -2px;
+}
+.paper-scroll-thumb {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  padding: 4px;
+  background: var(--muted);
+  background-clip: content-box;
+  border-radius: 9px;
+  cursor: grab;
+}
+.paper-scrollbar:focus-visible .paper-scroll-thumb,
+.paper-scroll-thumb:hover,
+.paper-scrollbar:active .paper-scroll-thumb {
+  background-color: var(--purple);
+}
+.paper-scrollbar:active,
+.paper-scrollbar:active .paper-scroll-thumb {
+  cursor: grabbing;
+}

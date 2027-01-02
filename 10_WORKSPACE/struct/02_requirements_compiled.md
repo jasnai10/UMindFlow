@@ -40,7 +40,7 @@ Su finalidad consiste en proporcionar una referencia compartida para producto, d
 | [LEARNING_AND_ASSESSMENT.md](../../02_REQUIREMENTS/functional/LEARNING_AND_ASSESSMENT.md) | Actividades, evidencias, diagnóstico y evaluación. |
 | [ARTIFICIAL_INTELLIGENCE.md](../../02_REQUIREMENTS/functional/ARTIFICIAL_INTELLIGENCE.md) | Intervenciones, contexto, control y utilización de modelos. |
 | [EXPLORATION_AND_COLLABORATION.md](../../02_REQUIREMENTS/functional/EXPLORATION_AND_COLLABORATION.md) | Preguntas, posibilidades, proyectos, colaboración y proyección. |
-| [SCIENTIFIC_WORKSPACE.md](../../02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md) | REQ-0290 a 0313 y AC-SW-01 a 09 para elegir ubicación, escribir, revisar y publicar. |
+| [SCIENTIFIC_WORKSPACE.md](../../02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md) | REQ-0290 a 0328 y AC-SW-01 a 18 para elegir ubicación, escribir, revisar y publicar. |
 
 ## 4. Calidad y restricciones
 
@@ -233,7 +233,7 @@ La prioridad indica horizonte y necesidad dentro de la entrega. La importancia d
 
 Revisión del 22 de diciembre de 2026 conforme a DEC-0015. REQ-0020 (referencia compartida entre dos cursos exigida por REL-022), REQ-0117 a REQ-0119 y REQ-0170 a REQ-0174 pasan de P1 a P0. REQ-0175 pasa de P2 a P0 para permitir distinguir explicaciones alternativas con una actividad acotada. REQ-0176 y REQ-0177 siguen en P2. Se conservan los identificadores y los 136 P0 anteriores. El mínimo reúne 110 requisitos funcionales y 36 de calidad. Existen resultados parciales por versión en los [informes de verificación](../../07_VERIFICATION/README.md). La aceptación de la experiencia integrada sigue abierta.
 
-El [perfil de escritura científica](../../02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md) incorpora 24 propuestas P1 y P2. El inventario pasa de 289 a 313 requisitos funcionales, además de 76 de calidad y 38 restricciones. La realización técnica se registra aparte en el [ensayo 0.5.0](../../07_VERIFICATION/STUDIO_RESULTS.md). El [ensayo de LAB-08 y LAB-09](../../07_VERIFICATION/LAB08_09_RESULTS.md) incorpora evidencia sobre las obligaciones existentes, sin alterar el inventario. Rige la exclusión del sistema de créditos y la colaboración simultánea establecida por [DEC-0017](../../00_GOVERNANCE/DECISION_LOG.md).
+El [perfil de escritura científica](../../02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md) incorpora 39 propuestas P1 y P2. Las quince últimas desarrollan los perfiles, los recursos, la biblioteca, el texto libre, los archivos del proyecto, las divisiones y la composición local. El inventario pasa de 289 a 328 requisitos funcionales, además de 76 de calidad y 38 restricciones. La realización técnica se registra aparte en los ensayos de [0.5.0](../../07_VERIFICATION/STUDIO_RESULTS.md), [0.8.0](../../07_VERIFICATION/WRITER_RESULTS.md), [0.9.0](../../07_VERIFICATION/LIBRARY_RESULTS.md), [0.10.0](../../07_VERIFICATION/FOLIO_RESULTS.md) y [0.11.0](../../07_VERIFICATION/FOLDERS_RESULTS.md). La revisión de REQ-0320 distingue las carpetas libres de las colecciones académicas e incluye el [ensayo de traslado y recuperación de 0.12.0](../../07_VERIFICATION/TRASH_RESULTS.md). El [ensayo de LAB-08 y LAB-09](../../07_VERIFICATION/LAB08_09_RESULTS.md) incorpora evidencia sobre las obligaciones existentes, sin alterar el inventario. Rige la exclusión del sistema de créditos y la colaboración simultánea establecida por [DEC-0017](../../00_GOVERNANCE/DECISION_LOG.md).
 
 Una capacidad P2 puede conservar una importancia estratégica considerable para la visión integral.
 
@@ -933,6 +933,8 @@ El producto deberá conservar la posibilidad de utilizar proveedores y mecanismo
 
 La participación de una IA deberá poder distinguirse de la actuación del estudiante cuando esa diferencia sea relevante.
 
+**Orientación de uso.** DEC-0019 y DEC-0020 sitúan la asistencia en la actividad del estudiante. Los [recorridos del mentor](../../04_DESIGN/CONVERSATIONAL_MENTOR.md) ilustran cómo aprovechar una selección, graduar la ayuda y alternar voz y chat. La conversación continua queda pendiente de diseño técnico y verificación. Siguen vigentes los límites de contexto y autorización de [REQ-0304 a REQ-0307](../../02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md).
+
 ## 2. Contexto de intervención
 
 | ID | Prioridad | Requisito |
@@ -1499,7 +1501,7 @@ Original [02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md](../../02_REQUIREME
 
 # Escritura científica, organización y publicación
 
-**Propuesta de especificación del 22 de diciembre de 2026.** Estado de definición `PROPOSED`. Esta extensión desarrolla la [memoria 0.4](../../000_UMindFlow_v0.4.md), capítulos 15 a 21, 41, 54, 61, 62, 80 a 87 y 91. Las prioridades siguen la [especificación](../../02_REQUIREMENTS/REQUIREMENTS_SPECIFICATION.md). Los mínimos P0, como REQ-0058 o REQ-0206, continúan vigentes con su prioridad original. Los casos de aceptación de esta propuesta permiten detectar si los cumple la experiencia real. La [revisión del corpus](../../07_VERIFICATION/SCIENTIFIC_WORKSPACE_REVIEW.md) explica qué falta y el [ensayo](../../07_VERIFICATION/STUDIO_RESULTS.md) registra la realización del subconjunto experimental.
+**Propuesta de especificación revisada el 23 de diciembre de 2026.** Estado de definición `PROPOSED`. Esta extensión desarrolla la [memoria 0.4](../../000_UMindFlow_v0.4.md), capítulos 15 a 21, 41, 54, 61, 62, 80 a 87 y 91. Las prioridades siguen la [especificación](../../02_REQUIREMENTS/REQUIREMENTS_SPECIFICATION.md). Los mínimos P0, como REQ-0058 o REQ-0206, continúan vigentes con su prioridad original. Los casos de aceptación de esta propuesta permiten detectar si los cumple la experiencia real. La [revisión del corpus](../../07_VERIFICATION/SCIENTIFIC_WORKSPACE_REVIEW.md) explica qué falta y el [ensayo](../../07_VERIFICATION/STUDIO_RESULTS.md) registra la realización del subconjunto experimental.
 
 ## 1. ¿Qué voy a crear y dónde lo encontraré?
 
@@ -1507,7 +1509,7 @@ Original [02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md](../../02_REQUIREME
 
 | Identificador | Prioridad | Comportamiento observable |
 |---|---|---|
-| REQ-0290 | P1 | Al crear, ofrecer una elección explícita entre cuaderno independiente, curso, proyecto, disciplina, investigación y una colección ya creada. Permitir que curso y cuaderno compartan título o que sean distintos. |
+| REQ-0290 | P1 | Permitir crear con solo un nombre. Ofrecer clasificación opcional en disciplina, curso, proyecto o investigación. Una colección nueva puede tomar ese nombre. Permitir elegir una existente y distinguir su nombre del de cada cuaderno. |
 | REQ-0291 | P1 | Si el estudiante solicita una colección nueva al crear el cuaderno, confirmar todo en una sola operación. Un reintento de la misma solicitud tras perder la respuesta devolverá la creación original. |
 | REQ-0292 | P1 | Mostrar en el mapa todo cuaderno del espacio autorizado, incluso sin revisiones, sin colección o sin concepto vinculado. Permitir asignarlo después, abrir su estructura guardada y volver a una sección por identidad. |
 | REQ-0293 | P1 | Vincular el mismo cuaderno a varias colecciones y quitar una ubicación sin retirar la colección, cambiar el contenido, sus revisiones ni los vínculos de cada concepto. Indicar la diferencia entre estas acciones. |
@@ -1559,7 +1561,7 @@ Original [02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md](../../02_REQUIREME
 
 | Identificador | Prioridad | Comportamiento observable |
 |---|---|---|
-| REQ-0309 | P1 | Identificar el origen de la edición como borrador, revisión actual o histórica. Componer portada, autoría opcional, resumen opcional, índice con páginas, títulos, ecuaciones numeradas, pies de figura y paginación. Omitir el índice de figuras si está vacío. |
+| REQ-0309 | P1 | Identificar el origen de la edición como borrador, revisión actual o histórica. Permitir elegir portada, título impreso, autoría, resumen e índice con páginas. Componer los títulos, ecuaciones numeradas, pies de figura y paginación. Omitir el índice de figuras si está vacío. |
 | REQ-0310 | P1 | Renderizar las páginas del mismo PDF que se guarda. Al cambiar metadatos o fallar la composición, distinguir el último resultado de la edición solicitada y bloquear la publicación inadvertida de una edición anterior. |
 | REQ-0311 | P1 | Exportar con una lista explícita de inclusiones y pérdidas. La publicación y la fuente editable excluirán consultas, credenciales, estados de evaluación, borradores ajenos y datos internos del historial. Las figuras seleccionadas deberán viajar con su pie. |
 | REQ-0312 | P2 | Ofrecer referencias cruzadas estables a secciones, tablas, ecuaciones, figuras y bibliografía. Tras mover una figura, actualizar números y destinos. Si el destino falta, identificar la referencia rota en origen y vista previa. |
@@ -1569,7 +1571,89 @@ Original [02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md](../../02_REQUIREME
 
 **AC-SW-09.** Introducir texto con marcas de programa, ecuación inválida e imagen ausente. Exigir salida literal con aviso localizado o error visible. Retirar el compilador durante una actualización. Mantener la última vista identificada y recuperar la edición sin perder contenido. Probar además referencias rotas y una copia personal incompleta cuando existan esas capacidades.
 
-## 5. Criterio de utilidad pendiente
+## 5. Perfiles de escritura y recursos del cuaderno
+
+**Extensión propuesta después de LAB-12.** [Guía de interacción y fidelidad](../../04_DESIGN/WRITING_PROFILES.md). Complementa REQ-0299 y REQ-0303. Elegir un perfil y editar su fuente generada es un alcance más acotado que importar cualquier proyecto preexistente.
+
+| Identificador | Prioridad | Comportamiento observable |
+|---|---|---|
+| REQ-0314 | P1 | Ofrecer Visual y Código fuente sobre un mismo borrador. Identificar Markdown, Typst y LaTeX en Formato. Recomendar Typst al crear y permitir escoger los otros perfiles independientemente de la ubicación académica. |
+| REQ-0315 | P1 | Mantener una barra compartida. Aplicar tamaño, color y subrayado donde el perfil lo admita. Identificar si la inserción añade un recurso o cambia el índice. |
+| REQ-0316 | P1 | Ofrecer un archivo principal y una jerarquía de archivos independiente del índice. Permitir editar el texto del archivo activo con el resultado del principal al lado, señalar si se trata de una aproximación y localizar errores sin perder la fuente. |
+| REQ-0317 | P1 | Conservar la identidad de las secciones y los bloques no afectados. Mostrar las consecuencias antes de cambiar de perfil, permitir cancelar y deshacer, mantener la fuente libre que no admita reconstrucción visual. |
+| REQ-0318 | P1 | Insertar tabla editable, enlace y código legible que se pueda copiar. Adjuntar audio o video local, reproducir una selección temporal y recuperar el recurso al restaurar la copia. El código de los ejemplos queda inerte. |
+| REQ-0319 | P1 | Elegir de una a seis columnas en la división o para los párrafos de una hoja, además del encabezado y pie desde Visual. Identificar la edición de libro y el PDF de fuente, verificar el archivo mostrado y separar el proyecto exportado de la copia privada. |
+
+**AC-SW-10.** Crear un cuaderno de Ondas. Resaltar «frecuencia», insertar una tabla de dos columnas y una muestra de código. Ajustar el pie y crear una subsección. Verificar que el cambio de modo no altera el historial, editar una parte de la fuente, deshacer y comprobar las identidades al reabrir.
+
+**AC-SW-11.** Compilar el proyecto Typst con el resultado al lado. Introducir una función inexistente, detectar el diagnóstico, bloquear la publicación obsoleta y conservar la página anterior. Corregir la expresión. Extraer del PDF el pie y la primera sección. Contrastar la lectura de Markdown y la indicación de alcance en LaTeX. Cancelar un cambio y deshacer otro.
+
+**AC-SW-12.** Adjuntar audio y video. Seleccionar inicio y fin, probar límites inválidos y reabrir desde copia. Distinguir el archivo multimedia completo, el intervalo de reproducción y su referencia en el PDF. Comprobar que otro cuaderno no puede consultar esos bytes.
+
+## 6. Biblioteca, texto libre y archivos
+
+| ID | Prioridad | Comportamiento verificable |
+|---|---|---|
+| REQ-0320 | P1 | Ofrecer carpetas opcionales con nombre libre y subcarpetas. Crear un cuaderno en una carpeta o en el primer nivel sin exigir clasificación académica. Mover y renombrar libros o carpetas conservando identidades, descendientes, borradores, revisiones y asociaciones del mapa. Ofrecer arrastre, menú contextual y acciones de teclado. Excluir destinos circulares y colisiones entre carpetas hermanas. Confirmar la retirada de un cuaderno o una carpeta, incluidos sus descendientes activos, y permitir su recuperación desde la papelera. Permitir volúmenes independientes. |
+| REQ-0321 | P1 | Abrir un documento en blanco listo para escribir en Visual o Código fuente. Mantener el índice vacío hasta que el estudiante elija una sección numerada. Excluir nombres de biblioteca y rótulos internos del contenido, encabezado y portada automáticos. |
+| REQ-0322 | P1 | Aplicar alineación, justificado, interlineado y sangría a los párrafos seleccionados en los perfiles compatibles. Elegir viñeta o numeración, continuar y salir de la lista con el teclado. Conservar los cambios al reabrir y distinguir las limitaciones de cada salida. |
+| REQ-0323 | P1 | Crear carpetas anidadas y archivos auxiliares, importar texto e imágenes, cambiar rutas y confirmar eliminaciones. Conservar carpetas vacías. Distinguir agregar un archivo de incluirlo en la composición. Impedir colisiones, salidas de la raíz y acceso a recursos de otro cuaderno. |
+| REQ-0324 | P1 | Reabrir, comparar y recuperar la jerarquía y sus recursos con la revisión correspondiente. Compilar el principal Typst con sus referencias relativas y comprobar la misma composición en el proyecto exportado. |
+
+**AC-SW-13.** Crear un cuaderno con un nombre y pulsar Enter. Escribir y guardar sin sección. Comprobar que el índice sigue vacío y el nombre no aparece en el PDF. Crear el curso «Redes de Computadoras», cambiar el nombre del cuaderno a «Volumen 1», agregar «Volumen 2» con **Nuevo cuaderno** y elegir el curso existente y reabrir. Verificar que ambos tienen la misma ubicación y conservan identidades diferentes.
+
+**AC-SW-14.** Justificar el primer párrafo, aplicar interlineado 1,5 y sangría, crear una lista cuadrada y otra numerada, salir con Enter y guardar. Reabrir y comparar los estilos. Usar Ctrl+A y Ctrl+B sobre un párrafo guardado. Comprobar el texto y la revisión siguiente. Revisar los saltos de línea y la legibilidad del PDF.
+
+**AC-SW-15.** Crear `sec/base/intro.typ` y `figs/enlace.png`. Verificar la ausencia de cambios en el índice y en el documento compuesto antes de incluir. Añadir `#include "sec/base/intro.typ"` en `main.typ`. Verificar texto e imagen, cambiar una ruta y revisar referencias. Probar un destino fuera del proyecto y otro ya usado. Compilar en una carpeta independiente, restaurar la copia privada y contrastar rutas, revisión y recursos.
+
+## 7. Divisiones y composición por párrafo
+
+| ID | Prioridad | Comportamiento verificable |
+|---|---|---|
+| REQ-0325 | P1 | Volver de Código fuente a Visual conservando los párrafos, tamaños, negritas, listas y disposición reconocibles. Si una instrucción libre excede la conversión verificable, preservar el original y ofrecer acceso al archivo. Mantener visibles los ejemplos de programación. |
+| REQ-0326 | P1 | Usar **+** junto a cualquier cuaderno para crear una división con nombre y color en ese mismo cuaderno. Admitirla también sin colección. Mostrar cada división bajo su cuaderno en un árbol desplegable. Distinguir las carpetas de biblioteca, los cuadernos y las divisiones. Permitir explorar varias ramas sin cambiar de documento y abrir una división con una pulsación. Separar texto, índice, archivos y publicación por división y conservar un historial común. Respetar los cuadernos que ya existen. |
+| REQ-0327 | P1 | Separar inserción, estructura y formato. Ofrecer carátula, resumen, índices y esquemas de texto opcionales. Antes de insertar secciones presentar la lista resultante. Conservar lo escrito y permitir deshacer el conjunto. Calcular páginas, numeración y referencias desde la composición. |
+| REQ-0328 | P1 | Permitir en Typst de una a seis columnas para los párrafos seleccionados, conservando el ancho de los párrafos vecinos y de las tablas independientes. Mostrar las hojas compiladas junto al editor visual. Exportar la composición vigente. |
+
+**AC-SW-16.** Abrir una explicación con «Repaso de Matlab» a 18 puntos, una introducción a 12 y una lista con etiquetas en negrita. Alternar Visual y fuente dos veces, modificar una palabra, guardar y reabrir. Contrastar con un recurso antiguo, una instrucción libre y un ejemplo de programación. Comprobar que cambiar de vista conserva el original y que la edición modifica solo lo elegido.
+
+**AC-SW-17.** Pulsar **+** junto a un cuaderno vacío sin clasificar y junto a un cuaderno de curso ya escrito. Conservar la cantidad de cuadernos. Nombrar y distinguir dos divisiones por color y texto. Desplegar las ramas de dos cuadernos sin alterar la edición activa. Abrir «General» en el cuaderno elegido aunque otro tenga una división homónima. Comprobar el cambio de nombre y el color bajo el padre correcto, también después de cambiar de cuaderno y de sesión. Distinguir una carpeta con dos cuadernos de un cuaderno con dos divisiones. Verificar índices y archivos independientes y restaurar una revisión del conjunto. Rechazar un padre de otra división.
+
+**AC-SW-18.** Preparar una práctica con carátula, resumen, índice y seis secciones. Añadir texto A, B y C y una tabla. Dividir solo B. Comprobar en las páginas y en el PDF el título, las entradas de índice, los folios, la continuidad a todo el ancho y la ausencia de contenido de otras divisiones. Variar el número de columnas con texto suficiente. Deshacer el esquema y contrastar el texto anterior.
+
+**AC-SW-19.** Crear «Probabilidades» sin elegir carpeta. Crear «Física» y dentro «Electromagnetismo», con dos cuadernos independientes, «Electrostática» y «Magnetostática». Insertar dos divisiones en el primero. Crear «Sexto ciclo» con un cuaderno directamente dentro. Trasladar un libro con borrador y devolverlo a su ubicación. Mover una carpeta con su contenido. Verificar al reiniciar la jerarquía y la independencia respecto al mapa. Rechazar mover una carpeta dentro de sí misma o de una descendiente. Eliminar una carpeta vacía previa confirmación.
+
+**AC-SW-20.** Arrastrar un cuaderno en edición sobre una carpeta cerrada y devolverlo al primer nivel. Mover una rama completa y rechazar el intento de soltarla sobre su descendiente. Comprobar el mismo resultado con el selector. Renombrar una carpeta y un cuaderno desde la biblioteca. Cancelar una eliminación. Enviar el último cuaderno a la papelera y recuperar el texto recién escrito. Eliminar una carpeta con contenido después de revisar los recuentos. Tras reiniciar, restaurarla con las mismas identidades, divisiones, revisiones, borradores y vínculos. Respetar las eliminaciones independientes anteriores. Simular un conflicto de nombre o la ausencia del destino original y comprobar que se puede elegir otro sin sobrescribir ningún elemento.
+
+## 8. Estructura y límites del papel
+
+**AC-SW-21.** Abrir un cuaderno vacío y escribir texto libre. La biblioteca sigue disponible y el panel de estructura se mantiene oculto. Crear un encabezado local, navegar hasta él y cambiar su nombre. Comprobar que el árbol sigue el contenido de la división y de la revisión visible. Cambiar de cuaderno y volver. Quitar el último encabezado ocultará el panel cuando tampoco haya secciones. La estructura de navegación es independiente de insertar un índice al publicar.
+
+**AC-SW-22.** Alternar entre papel continuo y paginado en ambos temas. Comprobar el contorno incluso en blanco. Escribir suficientes párrafos para ocupar varias hojas. Acercar, alejar, ajustar el ancho y mostrar la página entera sin perder contenido, cambiar la numeración ni añadir revisiones. Verificar que cada párrafo siga dentro del papel y que deshacer actúe sobre la escritura. Contrastar el resultado editorial mediante la vista de Typst.
+
+**AC-SW-23.** Comparar la misma división de Typst en Visual y en la composición paginada. Al mismo porcentaje las dos hojas tienen el mismo ancho de referencia y los títulos conservan su jerarquía. Seleccionar texto, cambiar su tamaño en puntos y comprobar el resultado en la composición. Cambiar el tamaño de un nivel de títulos, deshacer y comprobar que los demás niveles se conservan. Localizar en la barra las acciones del bloque activo. Cerrar el menú al pulsar fuera o con Esc.
+
+**AC-SW-24.** Aumentar al 200 % y alcanzar los dos extremos horizontales sin bajar hasta el final del cuaderno. Ajustar el ancho y comprobar que la barra desaparece cuando la hoja cabe. Redistribuir el espacio entre biblioteca, cuaderno, vista previa y Mentor con puntero o teclado. Recuperar el reparto inicial y comprobar que estos ajustes conservan el contenido y el historial.
+
+**AC-SW-25.** Hacer clic en un encabezado local y seleccionar después el de una sección. Cambiar el tamaño, la negrita, la cursiva, el subrayado, el color y la alineación de cada uno desde la barra. Mantener el texto, el nivel, la numeración y los demás títulos. Restablecer el estilo heredado, deshacer y revisar los cambios guardados. Poder eliminar un bloque real con una papelera, sin menús superpuestos en el papel.
+
+**AC-SW-26.** Distinguir el nombre de biblioteca del título impreso. Dar formato propio a este, a la cabecera y al pie. Ver el mismo contenido de la división con su tipografía y alineación en el editor y en la vista paginada. Revisar la composición del PDF explícitamente y comprobar que los cambios sobreviven a una restauración.
+
+**AC-SW-27.** En una división que comienza por una sección, insertar texto antes del título sin crear una sección numerada. Repetir con un encabezado que ya existe dentro de la sección, subiéndolo con la flecha. Comprobar que se puede devolver a su lugar, que las secciones se mueven con sus descendientes y que los identificadores, formatos y otras divisiones se conservan.
+
+**AC-SW-28.** Editar un título directamente en la hoja. Mostrar las flechas y la papelera junto a las secciones y los bloques existentes. Informar de la extensión de la rama antes de eliminarla. Cancelar, confirmar y deshacer. Comprobar que se puede seguir escribiendo al retirar el último contenido, recuperar una revisión anterior y consultar la procedencia de los vínculos.
+
+**AC-SW-29.** Escribir tamaños y porcentajes desde el teclado, cancelar una entrada y comprobar que un valor fuera de rango conserva el anterior. Abrir el panel desde la barra superior y cerrarlo con la cruz del visor. Pasar un encabezado generado de 17 a 35 pt en Fuente y volver a Visual sin perder su texto, estilo ni identidad. Contrastar las medidas y los rótulos de la composición normal con el PDF de Typst respetando los estilos explícitos.
+
+**AC-SW-30.** En Visual con Typst, cambiar de párrafo a sección y encabezado sin abrir menús para localizar las cuatro alineaciones, la sangría y el interlineado. Comprobar la indicación de alineación activa. Cambiar la fuente, revisar el resultado en paralelo, guardar y reabrir. Volver a la familia original. Localizar recursos en Insertar. Comprobar que la barra de construcción comienza recogida en el margen entre el árbol y la hoja. Desplegar los accesos en vertical, abrir un panel, recoger la barra y recuperar el panel al desplegarla. Comprobar que el texto conserva los saltos de línea. Verificar el acceso con paneles abiertos y con una ventana estrecha.
+
+**AC-SW-31.** Con una división vacía, comprobar que Insertar y Formato esperan un destino de escritura. Activarlos al entrar en un párrafo. Insertar ofrece figura, tabla, código, ecuación, enlace y multimedia. Al salir del editor, evitar que las herramientas sigan actuando sobre una selección antigua.
+
+**AC-SW-32.** Arrastrar una sección, colocar un encabezado antes de ella, crear una subsección y reordenar bloques conservando su identidad. Cancelar sin modificar el borrador. Plegar por separado las plantillas personales y las de la plataforma. Insertar un ejemplo de índice y un esquema propio sin duplicar apuntes ni adjuntos. Deshacer un esquema completo en un paso, guardar y reabrir.
+
+**AC-SW-33.** Elegir tres columnas generales, una para A y dos para B. Comprobar que C hereda tres. Aplicar una distribución a los párrafos que empiezan en la hoja activa, verificar que las demás hojas conserven sus estilos, deshacer y volver a abrir la revisión. Comprobar que un párrafo pueda volver al ancho completo y después heredar de la división.
+
+## 9. Criterio de utilidad pendiente
 
 Probar con personas que solo conocen un procesador de textos y con personas que ya trabajan en escritura científica. Pedir a cada una organizar el mismo argumento, localizar un supuesto y publicar su explicación sin ayuda del moderador. Registrar la primera acción, retrocesos, pérdidas, aciertos de ubicación, errores de interpretación del envío y decisiones sobre el índice. Repetir con un proyecto experimental. Contrastar resultados por experiencia previa y disciplina antes de recomendar una orientación exclusiva.
 
@@ -1633,6 +1717,8 @@ Original [02_REQUIREMENTS/functional/WORKSPACE_AND_KNOWLEDGE.md](../../02_REQUIR
 | REQ-0029 | P2 | El sistema deberá permitir dividir y combinar elementos conservando antecedentes pertinentes. |
 
 ## 5. Relaciones
+
+**Criterio de interacción de DEC-0019.** Elegir qué elementos conectar y explicar el vínculo puede ser el objetivo del estudio. Conservar la posibilidad de construirlo sin sugerencias. Si el estudiante ya señaló los extremos, aprovechar esa selección y permitir rectificarla sin obligarlo a completar dos fichas. Ver el [recorrido del mapa](../../04_DESIGN/CONVERSATIONAL_MENTOR.md).
 
 | ID | Prioridad | Requisito |
 |---|---|---|
@@ -2286,7 +2372,15 @@ Leer junto al [alcance y criterios REL](../../02_REQUIREMENTS/management/INITIAL
 
 En [0.6.0](../../07_VERIFICATION/LAB08_09_RESULTS.md) hay evidencia de REL-023 por sección vinculada y de REL-014 a 017 por intento. El servicio de asistencia de actividad usa pistas y soluciones preparadas. Las pruebas de la corrección completa controlan la respuesta del proveedor. El [corte 0.7.0](../../07_VERIFICATION/LAB10_12_RESULTS.md) añade una propuesta real de GPT, REL-021 en instrumentos acotados, NFR-063 a NFR-066 y dos recorridos de REL-028. Se verificó la recuperación de las decisiones tras R13 con una propuesta manual y una explicación controlada. Sigue abierta la integración de una intervención remota sobre varios bloques en una misma solicitud. Los resultados educativos requieren estudio independiente.
 
-El [ensayo de escritura 0.5.0](../../07_VERIFICATION/STUDIO_RESULTS.md) comprueba REQ-0058 al crear y clasificar de forma atómica. Sus pruebas de edición, selección, reapertura e intercambio aportan evidencia parcial a REQ-0001 a 0003, 0013 a 0015, 0059 a 0065, 0071 a 0072 y 0198 a 0201. Los [nuevos casos](../../02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md) amplían la verificación de REL-001, 003, 004, 007, 019, 022, 025, 026 y 027. Permanecen abiertos el último contexto efectivo y los estudios de teclado y lectores de pantalla sobre el recorrido completo.
+El [ensayo de escritura 0.5.0](../../07_VERIFICATION/STUDIO_RESULTS.md) comprueba REQ-0058 al crear y clasificar de forma atómica. Sus pruebas de edición, selección, reapertura e intercambio aportan evidencia parcial a REQ-0001 a 0003, 0013 a 0015, 0059 a 0065, 0071 a 0072 y 0198 a 0201. Los [nuevos casos](../../02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md) amplían la verificación de REL-001, 003, 004, 007, 019, 022, 025, 026 y 027. El [ensayo de 0.9.0](../../07_VERIFICATION/LIBRARY_RESULTS.md) aporta evidencia parcial a AC-SW-13 a 15 con dos volúmenes, texto libre, estilos de párrafo, proyecto Typst, actualización y recuperación. El [ensayo de 0.10.0](../../07_VERIFICATION/FOLIO_RESULTS.md) aporta evidencia parcial a AC-SW-16 a 18 sobre recuperación visual, alcance de las divisiones, plantillas y columnas. El [ensayo de 0.11.0](../../07_VERIFICATION/FOLDERS_RESULTS.md) aporta evidencia a AC-SW-19 sobre carpetas opcionales y conservación de los cuadernos. El [ensayo de 0.12.0](../../07_VERIFICATION/TRASH_RESULTS.md) amplía la cobertura de REQ-0320 con AC-SW-20 sobre arrastre, cambio de nombre y recuperación de eliminaciones independientes. La [verificación de 0.13.2](../../07_VERIFICATION/PAPER_RESULTS.md) añade evidencia parcial de AC-SW-21 y AC-SW-22 sobre la estructura automática, los límites del papel y la escala de escritura. El [ensayo de 0.13.3](../../07_VERIFICATION/LAYOUT_RESULTS.md) añade evidencia parcial de AC-SW-23 y AC-SW-24 sobre escala, tipografía y ajuste de paneles. Permanecen abiertos el último contexto efectivo y los estudios de teclado y lectores de pantalla sobre el recorrido completo.
+
+Los [ensayos de 0.15.0 y 0.15.1](../../07_VERIFICATION/COMPOSER_RESULTS.md) cubren AC-SW-30 a AC-SW-33, incluida la disposición vertical de las herramientas y la conservación del espacio del árbol.
+
+El [ensayo de 0.14.2](../../07_VERIFICATION/TOOLBAR_RESULTS.md) registra la cobertura de AC-SW-30 y los límites de exportación.
+
+El [ensayo de 0.14.1](../../07_VERIFICATION/TYPOGRAPHY_RESULTS.md) cubre AC-SW-27 a AC-SW-29 en el editor de escritorio con material sintético. La comprobación de composición abarca títulos generados y reglas locales reconocidas. Queda pendiente observar su uso sin instrucciones.
+
+El [ensayo de formato 0.14.0](../../07_VERIFICATION/STYLE_RESULTS.md) cubre parcialmente AC-SW-23 a AC-SW-26. Incluye la barra contextual, la comparación de las dos superficies, la publicación y la persistencia en el historial. Queda pendiente comprobar con estudiantes si distinguen la vista del cuaderno del PDF que se publicará.
 
 ## Comprobaciones existentes y experimentos
 
@@ -2372,8 +2466,13 @@ Las referencias podrán individualizarse conforme se desarrollen los contratos y
 | Escritura científica | NEED-007 a NEED-010 | REQ-0295 a REQ-0303 | P-01, P-02, P-06, P-13 |
 | Consulta y revisión guiadas | NEED-011, NEED-025, NEED-044 | REQ-0304 a REQ-0308 | P-02, P-09, P-13 |
 | Edición para publicar | NEED-009, NEED-036, NEED-045 | REQ-0309 a REQ-0313 | P-06, P-13 |
+| Perfiles, código y recursos | NEED-007 a NEED-010, NEED-036 | REQ-0314 a REQ-0319 | P-01, P-02, P-06, P-13 |
+| Biblioteca, párrafos y archivos | NEED-002, NEED-006 a NEED-010, NEED-036 | REQ-0320 a REQ-0324 | P-01, P-02, P-06, P-10, P-13 |
+| Retorno a Visual, divisiones y publicación | NEED-002, NEED-006 a NEED-010, NEED-036 | REQ-0325 a REQ-0328 | P-01, P-02, P-06, P-10, P-13 |
 
-Los [casos AC-SW-01 a 09](../../02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md) desarrollan las cuatro últimas filas. Consultar [resultados por caso](../../07_VERIFICATION/STUDIO_RESULTS.md) y distinguir criterios parcialmente ensayados de requisitos aceptados.
+Los [casos AC-SW-13 a 15](../../02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md) se contrastan con el [informe de biblioteca](../../07_VERIFICATION/LIBRARY_RESULTS.md). Los [casos AC-SW-10 a 12](../../02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md) tienen un [informe independiente de escritura](../../07_VERIFICATION/WRITER_RESULTS.md).
+
+Los [casos AC-SW-01 a 09](../../02_REQUIREMENTS/functional/SCIENTIFIC_WORKSPACE.md) desarrollan las cuatro filas anteriores a perfiles. Consultar [resultados por caso](../../07_VERIFICATION/STUDIO_RESULTS.md) y distinguir criterios parcialmente ensayados de requisitos aceptados.
 
 ### Necesidades que precisan correspondencia específica
 

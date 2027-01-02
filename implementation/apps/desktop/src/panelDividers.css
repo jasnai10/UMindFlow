@@ -1,0 +1,48 @@
+/* Las asas cubren el borde sin quitar espacio a las columnas. El lector
+   del documento y la barra inferior conservan su desplazamiento propio. */
+.shell.desk,
+.desk .workspace.with-pages,
+.desk .source-pair {
+  position: relative;
+}
+.shell.desk .workspace.with-pages {
+  grid-template-columns: minmax(0, 1fr) var(--proof-width, 1fr);
+}
+.desk [data-resize] {
+  position: absolute;
+  z-index: 11;
+  inset-block: 0;
+  right: var(--proof-width);
+  width: 10px;
+  transform: translateX(50%);
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.desk [data-resize="library"] {
+  right: auto;
+  left: var(--library);
+  transform: translateX(-50%);
+}
+.desk [data-resize="side"] {
+  right: var(--side-width);
+  inset-block: var(--top) var(--bottom);
+}
+.desk [data-resize]::before {
+  content: "";
+  position: absolute;
+  inset: 0 3px;
+  background: transparent;
+  transition: background-color 100ms;
+}
+.desk [data-resize]:is(:hover, :focus-visible, :active)::before {
+  background: var(--purple);
+}
+.desk :is(.live-preview, .source-pair) .source-proof .source-strip strong {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
